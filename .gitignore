@@ -1,0 +1,13 @@
+# Local secrets written by `elevenlabs onboard`
+/.env
+.env
+.env.*
+*.env
+
+# Installed packages, tool caches and system files
+node_modules
+.wrangler/
+.DS_Store
+
+# Unpublished drafts
+drafts/

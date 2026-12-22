@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-3d",
+  "private": true,
+  "type": "commonjs",
+  "description": "Builds ../lab3d.js from the 3D sources in this folder.",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=iife --target=es2019 --legal-comments=inline --outfile=../lab3d.js"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
