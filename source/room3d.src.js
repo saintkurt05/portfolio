@@ -26,7 +26,7 @@ window.KurtRoom = function (cv, { screens, phone, still = false, onLamp, onSay, 
   // screens: [{el, main, accent}], the first one is the main TV
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: phone ? 'default' : 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, phone ? 1.75 : 2)); renderer.toneMapping = THREE.NeutralToneMapping;
-  const scene = new THREE.Scene(), FOV = 34, cam = new THREE.PerspectiveCamera(FOV, 1, .05, 80);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, .05, 80); let FOV = 34;
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
   const hemi = new THREE.HemisphereLight('#dbe8f7', '#0b1018', 1), key = new THREE.DirectionalLight('#ffffff', 1); key.position.set(-3, 7, 9); scene.add(hemi, key);
 
@@ -72,6 +72,7 @@ window.KurtRoom = function (cv, { screens, phone, still = false, onLamp, onSay, 
 
   const build = () => {
     const view = cv.getBoundingClientRect(); W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return false;
+    FOV = W < 900 ? Math.min(34, 2 * Math.atan(.3 * H / W) / D2R) : 34; cam.fov = FOV;   // step back on phones held sideways, or perspective hides the outer frames
     D = H / 200 / Math.tan(FOV / 2 * D2R); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
     const wallZ = -D - 3.2, wide = (D + 3.2) / D, fy = -H / 200 * 1.08;
     wall.scale.set(W / 100 * wide * 1.5, H / 100 * wide * 1.5, 1); wall.position.set(0, 0, wallZ); floor.scale.set(W / 100 * wide * 1.5, 14, 1); floor.position.set(0, fy, wallZ + 7);

@@ -90,7 +90,7 @@ nav.main a.cta:hover{background:var(--btn-hover)}
   #menu-btn{display:inline-flex}
   #theme-btn{margin-left:auto}
   nav.main{position:absolute;left:0;right:0;top:100%;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}
-  nav.main.open{display:block}
+  nav.main.open{display:block;max-height:calc(100dvh - 100%);overflow:auto;overscroll-behavior:contain}
   nav.main ul{flex-direction:column;padding:8px clamp(16px,4vw,40px) 16px}
   nav.main a{min-height:48px;font-size:16px}
   nav.main a.cta{margin:8px 0 0;justify-content:center}
@@ -946,7 +946,7 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
 .scr-tabs [role=tab][aria-selected=true] .n{background:#bfe3fb;color:#0b3a5c}
 .scr-bar :focus-visible{outline:3px solid #f5c542;outline-offset:2px}
 .scr-bar .to-room:focus-visible{outline-color:#fff}
-.js .scr-body{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scroll-padding:16px;border-radius:0 0 6px 6px}
+.js .scr-body{position:relative;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scroll-padding:16px;border-radius:0 0 6px 6px}
 .js .scr-body h2:focus,.js .scr-body h3:focus{outline:none}
 .js .scr-body section.band,.js .scr-body .hero{min-height:100%;padding-block:clamp(22px,3.4vw,48px) clamp(28px,4vw,56px)}
 .js .scr-body .page,.js .scr-body section{min-height:0}
@@ -980,7 +980,10 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
   .js .room-foot{padding:14px 10px 10px}
 }
 @media(max-width:560px) and (max-height:780px){.js .net-svg{display:none}}
-@media(min-width:561px) and (max-width:899px){.js .room-set{margin-block:auto;padding-top:30px;gap:34px 30px}.js .main-tv{min-height:32vh;padding:56px 32px 20px}.js .tv-link{min-height:clamp(80px,9.5vh,150px)}.js .room-foot{padding:26px 14px 16px}}
+@media(max-width:899px){.scr-tabs .tabs{flex-wrap:wrap}.scr-tabs [role=tab]{flex:1 1 auto}}
+@media(max-width:360px){#tw-play{max-width:100%;padding-inline:12px;font-size:14px;white-space:normal}}
+@media(max-height:600px){.contact-card{align-items:start}}
+@media(min-width:561px) and (max-width:899px){.js .room-set{margin-block:auto;padding-top:30px;gap:34px 30px}.js .main-tv{min-height:28vh;padding:56px 32px 20px}.js .tv-link{min-height:clamp(80px,9.5vh,150px)}.js .room-foot{padding:26px 14px 16px}}
 /* phones held sideways: main TV on the left, the eight section TVs beside it */
 @media(max-height:480px){
   .js .room-view{min-height:100%}
@@ -1219,7 +1222,7 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
             <h3 id="lab-title">Two checks before anyone is present</h3>
             <p>A card alone can be tapped by a friend. SEATRACK also checks that someone is in the seat. Try one without the other.</p>
             <div class="lab-act"><button class="btn pri" type="button" id="lab-card" aria-pressed="false">Tap ID card</button><button class="btn sec" type="button" id="lab-sit" aria-pressed="false">Take the seat</button></div>
-            <dl class="lab-read"><div><dt>RFID card</dt><dd id="lr-card"></dd></div><div><dt>Seat sensor</dt><dd id="lr-seat"></dd></div><div class="res"><dt>Attendance</dt><dd id="lr-res" role="status"></dd></div></dl>
+            <dl class="lab-read"><div><dt>RFID card</dt><dd id="lr-card"></dd></div><div><dt>Seat sensor</dt><dd id="lr-seat"></dd></div><div class="res"><dt>Attendance</dt><dd><span id="lr-res" role="status"></span></dd></div></dl>
             <p class="note">Simplified demo. It doesn’t use real student data.</p>
           </div>
           <div id="lab-quercetin" hidden>
@@ -1865,7 +1868,7 @@ let dlgAt = 0, dlgFrom = null;
 function showStudy(i) {
   dlgAt = (i + studies.length) % studies.length; const c = studies[dlgAt];
   dlg.className = 'study-dlg ' + c.tone; dlgKind.textContent = c.area;
-  dlgBody.innerHTML = studyDetail(c); dlg.scrollTop = 0;
+  dlgBody.innerHTML = studyDetail(c); dlgBody.querySelectorAll('h4').forEach(h => h.setAttribute('aria-level', 3)); dlg.scrollTop = 0;
   history.replaceState(history.state, '', '#' + c.id);
 }
 function openStudy(id, from) {
@@ -2368,9 +2371,13 @@ document.addEventListener('click', e => {
   const i = cur.s === 'room' ? tvLinks.findIndex(t => t.hash === '#' + r.s) : -1;
   if (room3d && i >= 0 && !motionOff()) { const n = diving = Date.now(); room3d.dive(i + 1, () => { if (diving === n) { diving = 0; open(); } }); } else open();   // fly to that TV first
 });
+// the browser's own jump to an address can drop focus after we set it: put it back a moment later
+const keepFocus = () => { const e = document.activeElement; if (e && e !== document.body) setTimeout(() => { if (document.activeElement !== document.body) return;
+  const t = e.getClientRects().length ? e : [...scrBody.querySelectorAll('h2,h3')].find(h => h.getClientRects().length); if (!t) return;
+  if (t.matches('h2,h3')) t.setAttribute('tabindex', '-1'); t.focus({preventScroll:true}); }, 60); };
 addEventListener('popstate', () => {
-  diving = 0; const r = resolve(location.hash.slice(1)); if (!r) return;
-  if (cur.s === r.s && cur.p === r.p && !phase) { if (dlg.open && !r.study) { dlg.quiet = true; dlg.close(); (dlgFrom || document.querySelector(`[data-study="${studies[dlgAt].id}"]`))?.focus({preventScroll:true}); } else if (r.study) openStudy(r.study); return; }
+  diving = 0; const r = resolve(location.hash.slice(1)) || {s:'room'};
+  if (cur.s === r.s && cur.p === r.p && !phase) { if (dlg.open && !r.study) { dlg.quiet = true; dlg.close(); (dlgFrom || document.querySelector(`[data-study="${studies[dlgAt].id}"]`))?.focus({preventScroll:true}); } else if (r.study) openStudy(r.study); else keepFocus(); return; }
   go(r, spot[keyOf(r)] || 0);
 });
 
@@ -2378,7 +2385,7 @@ const bar = document.getElementById('progress');
 const prog = () => { const max = scrBody.scrollHeight - scrBody.clientHeight; bar.style.transform = `scaleX(${cur && cur.s !== 'room' && max > 4 ? scrBody.scrollTop / max : 0})`; };
 scrBody.addEventListener('scroll', prog, {passive:true});
 
-showScreen(resolve(location.hash.slice(1)) || {s:'room'}, {focus:location.hash.length > 1});
+showScreen(resolve(location.hash.slice(1)) || {s:'room'}, {focus:location.hash.length > 1}); keepFocus();
 }
 </script>
 <script>
