@@ -1,4 +1,4 @@
-// 3D models for the portfolio's Research section (SEATRACK chair, quercetin molecule, shallot).
+// 3D models for the portfolio's Research section (SEATRACK chair, quercetin molecule, shallot, QuakEscape floor).
 // Built with three.js. Bundled into lab3d.js, which index.html loads on demand.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -159,26 +159,104 @@ function shallot() {
   } };
 }
 
+// QuakEscape: a sample school floor. index.html works out the route and passes it in; this draws it.
+function floor() {
+  const g = new THREE.Group(), top = new THREE.Group(); top.add(g); g.position.y = -.2;
+  const wall = mat('#dfe9f3', { roughness: .7 }), slab = mat('#27425e', { roughness: .8 }), hall = mat('#8fa9c2', { roughness: .85 }), wood = mat('#c98f55', { roughness: .7 }), leaf = mat('#4f9a57', { roughness: .8 });
+  const put = (w, h, d, m, x, z, y = h / 2) => { const b = box(w, h, d, m, x, y, z, .03); g.add(b); return b; };
+  put(10.3, .2, 6.5, slab, 0, 0, -.12); put(9.9, .02, 3.1, hall, 0, 0, -.005);
+  const H = .62, t = .1, spin = new THREE.Object3D();
+  for (const s of [-1, 1]) {
+    put(10.1, H, t, wall, 0, s * 3.1);
+    // side walls, with a gap for the exit
+    put(t, H, 1.4, wall, s * 5, s * -2.4 + 0); put(t, H, 1.4, wall, s * 5, s * 2.4); put(t, H, 1.1, wall, s * 5, s * -1.1);
+    for (const x of [-3, -1, 1, 3]) put(t, H, 1.5, wall, x, s * 2.35);
+    for (const x of [-4, -2, 0, 2, 4]) for (const k of [-1, 1]) put(.66, H, t, wall, x + k * .67, s * 1.65);
+    // planted court in the middle
+    put(3, .16, 1.24, wall, s * 2, 0); put(2.84, .18, 1.08, leaf, s * 2, 0);
+    for (const k of [-.85, .85]) { put(.1, .5, .1, wood, s * 2 + k, 0, .4); const c = new THREE.Mesh(new THREE.IcosahedronGeometry(.34, 1), leaf); c.position.set(s * 2 + k, .85, 0); g.add(c); }
+  }
+  const rooms = [], desks = new THREE.InstancedMesh(new RoundedBoxGeometry(.34, .2, .22, 2, .02), wood, 40); g.add(desks);
+  const sprite = (text, w, bg, fg) => {
+    const c = document.createElement('canvas'); c.width = 128 * w; c.height = 128; const x = c.getContext('2d'); x.fillStyle = bg; x.beginPath(); x.roundRect(4, 4, c.width - 8, 120, 34); x.fill();
+    x.fillStyle = fg; x.font = '800 78px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, c.width / 2, 68);
+    const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: m, depthTest: false })); s.renderOrder = 5; s.scale.set(.52 * w, .52, 1); return s;
+  };
+  for (let i = 0; i < 10; i++) {
+    const x = i % 5 * 2 - 4, z = i < 5 ? -2.35 : 2.35, m = mat('#4d7298', { roughness: .8 }); rooms.push(m); put(1.9, .03, 1.4, m, x, z, .005);
+    [[-.62, -.3], [.62, -.3], [-.62, .32], [.62, .32]].forEach(([a, b], k) => { spin.position.set(x + a, .12, z + b); spin.updateMatrix(); desks.setMatrixAt(i * 4 + k, spin.matrix); });
+    const n = sprite(String(i + 1), i === 9 ? 1.3 : 1, '#0b1626', '#ffffff'); n.position.set(x, .85, z + (i < 5 ? -.62 : .62)); g.add(n);
+  }
+  for (const s of [-1, 1]) { put(1.1, .06, 1.7, leaf, s * 5.7, s * 1.1, -.12); const e = sprite('EXIT', 2.3, '#12805c', '#ffffff'); e.position.set(s * 5.1, 1.05, s * 1.1); g.add(e); }
+  // hallway spots that can hold smoke or a crowd: same order as HALLS in index.html
+  const spots = []; for (const z of [-1.1, 1.1]) for (const x of [-3, -1, 1, 3]) spots.push([x, z]); for (const x of [-4, 0, 4]) spots.push([x, 0]); spots.push([-4.65, -1.1], [4.65, 1.1]);
+  const ringG = new THREE.RingGeometry(.13, .19, 28), rings = spots.map(([x, z]) => { const r = new THREE.Mesh(ringG, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .55 })); r.rotation.x = -Math.PI / 2; r.position.set(x, .025, z); g.add(r); return r; });
+  const inst = (geo, m, n) => { const q = new THREE.InstancedMesh(geo, m, n); q.count = 0; q.frustumCulled = false; g.add(q); return q; };
+  const smoke = inst(new THREE.SphereGeometry(.3, 14, 10), new THREE.MeshStandardMaterial({ color: '#59616b', transparent: true, opacity: .62, depthWrite: false, roughness: 1 }), 13 * 7);
+  const body = new THREE.CapsuleGeometry(.085, .2, 4, 12), ball = new THREE.SphereGeometry(.085, 14, 10), skin = mat('#f2c9a1');
+  const crowdB = inst(body, mat('#f0524f'), 13 * 6), crowdH = inst(ball, skin, 13 * 6), menB = inst(body, mat('#38bdf8', { emissive: '#0c5c86', emissiveIntensity: .5 }), 8), menH = inst(ball, skin, 8);
+  const tri = new THREE.Shape(); tri.moveTo(.14, 0); tri.lineTo(-.1, .13); tri.lineTo(-.03, 0); tri.lineTo(-.1, -.13);
+  const arrows = inst(new THREE.ShapeGeometry(tri).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffd23f', side: THREE.DoubleSide }), 90), dots = inst(new THREE.CircleGeometry(.055, 12).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffffff' }), 120);
+  const o = new THREE.Object3D(), set = (q, i, x, y, z, sc = 1, ry = 0, sy = 1) => { o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.set(sc, sc * sy, sc); o.updateMatrix(); q.setMatrixAt(i, o.matrix); };
+  const along = pts => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { len: L[L.length - 1], at(s) { let i = 1; while (i < pts.length - 1 && s > L[i]) i++; const [a, b] = [pts[i - 1], pts[i]], k = Math.max(0, Math.min(1, (s - L[i - 1]) / (L[i] - L[i - 1] || 1))); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(-(b[1] - a[1]), b[0] - a[0])]; } }; };
+  let P = { start: 0, haz: [], path: [[0, 0], [1, 0]], short: null }, way = along(P.path), alt = null, walks = [], run = -1, was = 0, hot = null, done = null; const SHAKE = 1.5, SPEED = 2.6;
+  const men = (i, p, duck = 1, bob = 0) => { set(menB, i, p[0], .19 * duck + bob, p[1], 1, 0, duck); set(menH, i, p[0], .43 * duck + bob, p[1]); };
+  return {
+    group: top, view: { yaw: -.24, pitch: .94, dist: 22.6, sway: .1 },
+    plan(p) {
+      P = p; run = -1; way = along(p.path); alt = p.short && along(p.short); const c = p.path[0], end = p.path[p.path.length - 1];
+      walks = Array.from({ length: 8 }, (_, i) => along([[c[0] + (i % 4 - 1.5) * .26, c[1] + (i < 4 ? -.12 : .16)], ...p.path.slice(1, -1), [end[0] + (i % 2 - .5) * .5, end[1] + (Math.floor(i / 2) - 1.5) * .36]]));
+      rooms.forEach((m, i) => m.color.set(i === p.start ? '#e0a92a' : '#4d7298'));
+      let s = 0, k = 0; p.haz.forEach((h, i) => { const [x, z] = spots[i]; rings[i].visible = !h;
+        if (h === 2) for (let j = 0; j < 6; j++, k++) { const a = j * 2.4, r = .12 + j * .045, X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r; set(crowdB, k, X, .19, Z); set(crowdH, k, X, .43, Z); } if (h === 1) s++; });
+      crowdB.count = crowdH.count = k; smoke.count = s * 7; for (const q of [crowdB, crowdH]) q.instanceMatrix.needsUpdate = true;
+      dots.count = alt ? Math.min(120, Math.floor(alt.len / .22)) : 0; for (let i = 0; i < dots.count; i++) { const a = alt.at(i * .22); set(dots, i, a[0], .03, a[1]); } dots.instanceMatrix.needsUpdate = true;
+    },
+    drill(cb) { run = 0; done = cb; },
+    // which room or hallway is at this point of the floor
+    pick(x, z) {
+      z = z || 0; if (Math.abs(x) > 5.3 || Math.abs(z) > 3.4) return null;
+      if (Math.abs(z) > 1.65) return 'room:' + ((z > 0 ? 5 : 0) + Math.max(0, Math.min(4, Math.round((x + 4) / 2))));
+      if (Math.abs(z) < .6) { const c = [-4, 0, 4].findIndex(v => Math.abs(x - v) < .62); return c < 0 ? null : 'hall:' + (8 + c); }
+      if (z < 0 && x < -4.3) return 'hall:11'; if (z > 0 && x > 4.3) return 'hall:12';
+      return 'hall:' + ((z > 0 ? 4 : 0) + Math.max(0, Math.min(3, Math.floor((x + 4) / 2))));
+    },
+    hover(p) { hot = p; }, y: -.2,
+    pose(t) {
+      const dt = t === null ? 0 : Math.max(0, Math.min(.05, t - was)); was = t || 0; const T = t || 0;
+      if (run >= 0) run = t === null ? 1e3 : run + dt;
+      const sh = run >= 0 && run < SHAKE && t !== null ? Math.sin(run / SHAKE * Math.PI) * .07 : 0; g.position.x = Math.sin(T * 47) * sh; g.position.z = Math.cos(T * 39) * sh;
+      rooms.forEach((m, i) => { const on = hot === 'room:' + i; m.emissive.set(on ? '#2f7fb8' : '#000000'); });
+      rings.forEach((r, i) => { const on = hot === 'hall:' + i; r.scale.setScalar(on ? 1.7 : 1); r.material.opacity = on ? 1 : .55; });
+      let k = 0; P.haz.forEach((h, i) => { if (h !== 1) return; const [x, z] = spots[i]; for (let j = 0; j < 7; j++, k++) { const a = j * 2.4, r = .08 + j * .055, u = Math.sin(T * 1.3 + j * 1.7 + i); set(smoke, k, x + Math.cos(a + T * .15) * r, .26 + j * .085 + u * .04, z + Math.sin(a + T * .15) * r, .8 + j % 3 * .18 + u * .06); } }); smoke.instanceMatrix.needsUpdate = true;
+      const gap = .42, n = Math.min(90, Math.floor(way.len / gap)); arrows.count = n; for (let i = 0; i < n; i++) { const s = (i + (T * 1.4) % 1) * gap, a = way.at(s); set(arrows, i, a[0], .04, a[1], Math.min(1, s * 3, (way.len - s) * 3 + .01), a[2]); } arrows.instanceMatrix.needsUpdate = true;
+      const go = run - SHAKE, duck = run >= 0 && go < .2 ? .62 : 1; let left = 0;
+      walks.forEach((w, i) => { const s = Math.max(0, go > 0 ? (go - i * .2) * SPEED : 0); if (s < w.len) left++; men(i, w.at(Math.min(s, w.len)), duck, s > 0 && s < w.len ? Math.abs(Math.sin(s * 7)) * .03 : 0); }); menB.count = menH.count = walks.length; menB.instanceMatrix.needsUpdate = menH.instanceMatrix.needsUpdate = true;
+      if (run >= 0 && !left && done) { const f = done; done = null; f(); }
+    }
+  };
+}
+
 window.KurtLab = function (canvas, { still = false, onPart } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = .95;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 50);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .42; pm.dispose();
   const key = new THREE.DirectionalLight('#ffffff', 1.7); key.position.set(3, 5, 4); const rim = new THREE.DirectionalLight('#38bdf8', 1.6); rim.position.set(-4, 3, -4); scene.add(key, rim);
-  const models = { seatrack: chair(), quercetin: molecule(), shallot: shallot() }, S = { card: 0, sit: 0, oh: 0, skin: 0, flesh: 0, roots: 0, shoots: 0 }, T = { ...S };
+  const models = { seatrack: chair(), quercetin: molecule(), shallot: shallot(), quakescape: floor() }, S = { card: 0, sit: 0, oh: 0, skin: 0, flesh: 0, roots: 0, shoots: 0 }, T = { ...S };
   let name = 'seatrack', hide = false, yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, raf = 0, last = 0, shown = false, touched = false, W = 0, H = 0;
   for (const k in models) { models[k].group.visible = k === name; scene.add(models[k].group); }
   const reset = () => { const v = models[name].view; yaw = tYaw = v.yaw; pitch = tPitch = v.pitch; touched = false; };
   const paint = t => {
     const v = models[name].view, d = v.dist * Math.max(1, 1.02 / (W / H || 1));
-    models.seatrack.pose(S.card, S.sit, still ? null : t); models.quercetin.pose(S.oh, hide); models.shallot.pose(S);
+    models.seatrack.pose(S.card, S.sit, still ? null : t); models.quercetin.pose(S.oh, hide); models.shallot.pose(S); if (name === 'quakescape') models.quakescape.pose(still ? null : t);
     cam.position.set(Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d); cam.lookAt(0, 0, 0);
     renderer.render(scene, cam);
   };
   const frame = now => {
     raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
     const k = 1 - Math.exp(-dt * 7);
-    if (!touched) tYaw = name !== 'quercetin' ? models[name].view.yaw + Math.sin(now / 2600) * .32 : tYaw + dt * .35;
+    if (!touched) tYaw = name !== 'quercetin' ? models[name].view.yaw + Math.sin(now / 2600) * (models[name].view.sway ?? .32) : tYaw + dt * .35;
     for (const p in S) S[p] += (T[p] - S[p]) * k;
     yaw += (tYaw - yaw) * k; pitch += (tPitch - pitch) * k;
     paint(now / 1000); if (shown && !still) raf = requestAnimationFrame(frame);
@@ -187,16 +265,18 @@ window.KurtLab = function (canvas, { still = false, onPart } = {}) {
   const size = () => { W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); paint(0); kick(); };
   new ResizeObserver(size).observe(canvas);
   // on the shallot, a tap (not a drag) picks the part under the pointer
-  const ray = new THREE.Raycaster(), partAt = e => { if (name !== 'shallot') return; const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam); let o = ray.intersectObjects(Object.values(models.shallot.parts), true)[0]?.object; while (o && !o.userData.part) o = o.parent; return o?.userData.part; };
+  const ray = new THREE.Raycaster(), ground = new THREE.Plane(V(0, 1, 0), .2), partAt = e => { if (name !== 'shallot' && name !== 'quakescape') return; const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam); if (name === 'quakescape') { const h = ray.ray.intersectPlane(ground, V(0, 0, 0)); return h && models.quakescape.pick(h.x, h.z); } let o = ray.intersectObjects(Object.values(models.shallot.parts), true)[0]?.object; while (o && !o.userData.part) o = o.parent; return o?.userData.part; };
   let px = 0, py = 0, down = false, sx = 0, sy = 0;
   canvas.addEventListener('pointerdown', e => { down = touched = true; px = sx = e.clientX; py = sy = e.clientY; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => { if (!down) { if (e.pointerType === 'mouse') canvas.style.cursor = partAt(e) ? 'pointer' : ''; return; } tYaw -= (e.clientX - px) * .009; tPitch = Math.max(-.15, Math.min(1.1, tPitch + (e.clientY - py) * .006)); px = e.clientX; py = e.clientY; kick(); });
-  const up = () => { down = false; }; canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - sx, e.clientY - sy) < 7) { const p = partAt(e); if (p) onPart?.(p); } up(); }); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointermove', e => { if (!down) { if (e.pointerType === 'mouse') { const p = partAt(e); canvas.style.cursor = p ? 'pointer' : ''; if (name === 'quakescape') { models.quakescape.hover(p); kick(); } } return; } tYaw -= (e.clientX - px) * .009; tPitch = Math.max(name === 'quakescape' ? .5 : -.15, Math.min(1.1, tPitch + (e.clientY - py) * .006)); px = e.clientX; py = e.clientY; kick(); });
+  const up = () => { down = false; }; canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - sx, e.clientY - sy) < 7) { const p = partAt(e); if (p) onPart?.(p); } up(); }); canvas.addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', () => { models.quakescape.hover(null); kick(); });
   reset(); size();
   return {
     model(n) { name = n; for (const k in models) models[k].group.visible = k === n; reset(); kick(); },
     set(o) { Object.assign(T, o); if (o.skin + o.flesh + o.roots + o.shoots) { models.shallot.view.yaw = o.skin ? -1.75 : -.6; if (name === 'shallot') { touched = false; tPitch = models.shallot.view.pitch; if (still) tYaw = models.shallot.view.yaw; } } kick(); },   // picking the skin turns it to face you
     at(p) { const v = new THREE.Box3().setFromObject(models.shallot.parts[p]).getCenter(V(0, 0, 0)).project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; },
+    plan(p) { models.quakescape.plan(p); kick(); }, drill(cb) { models.quakescape.drill(cb); kick(); },
+    spot(x, z) { const v = V(x, -.2, z).project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; },
     hydrogens(on) { hide = !on; kick(); },
     turn(d) { touched = true; tYaw += d; kick(); },
     still(v) { still = v; if (v) { cancelAnimationFrame(raf); raf = 0; } kick(); },
