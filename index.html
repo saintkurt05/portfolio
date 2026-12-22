@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' fill='%23122036' stroke='%23f5c542' stroke-width='1.8'/%3E%3Cpath d='m8.2 15.500-.9-6 2.700 1.900L12 8l2 3.400 2.700-1.900-.9 6z' fill='%23f5c542'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bodoni+Moda:opsz,wght@6..96,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bodoni+Moda:opsz,wght@6..96,500&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75,700..800&family=Pixelify+Sans:wght@600&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
 /* theme colors: dark first, light below (plain variables, so older phone browsers work) */
 :root{--t1:#070b11;--t2:#0a1119;--t3:#0e1824;--t4:#e7f4ff;--t5:#a9bccd;--t6:#213244;--t7:#7dd3fc;--t8:#38bdf8;--t9:#10263a;--t10:#bae6fd;--t11:#38bdf8;--t12:#05202f;--t13:#7dd3fc;--t14:#6ee7b7;--t15:#fbbf24;--t16:#fca5a5;--t17:#211a08;--t18:#5c4511;--t19:#020407;--t20:#0369a1;--t21:rgb(56 189 248/.14);--t22:#0f3550;--t23:#0b2a40;--t24:rgb(125 211 252/.12);--t25:#0c1f1c;--t26:#1d4a40;--t27:rgb(110 231 183/.06);--t28:rgb(252 165 165/.2);--t29:#05211a;--t30:#0b2436;--t31:#24506f;--t32:#0a1a29;--t33:rgb(125 211 252/.07);--t34:#04121c;--t35:#c4b5fd;--t36:#17132b;--t37:#3b3170;--t38:#140d2e;--t39:rgb(196 181 253/.1);--t40:#7dd3fc;--t41:rgb(125 211 252/.05);--t42:#0c2234;--t43:#ffd23f;--t44:rgb(125 211 252/.55);--t45:rgb(255 210 63/.25);--t46:#0f3550;--t47:#0b2233;--t48:#0b1724;--t49:#03070c;--t50:#020406;--t51:#122233;--t52:#15354f;--t53:rgb(0 0 0/.8);--t54:rgb(125 211 252/.08);--t55:#dce9f5;--t56:#7f9bb5;--t57:#a5e3ff;--t58:#3a2024;--t59:#2b2412;}
@@ -38,7 +38,9 @@
   --key-shadow:var(--t20);
   --glow:var(--t21);
   --frame:0 0 0 4px #020407,0 22px 44px -26px rgb(56 189 248/.35);
-  --display:"Plus Jakarta Sans",system-ui,sans-serif;
+  --display:"Martian Mono",ui-monospace,Menlo,Consolas,monospace; /* headings: terminal */
+  --game:"Pixelify Sans",ui-monospace,monospace;                  /* games */
+  --sport:"Barlow Condensed","Arial Narrow",sans-serif;           /* Strava */
   --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
@@ -905,6 +907,21 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
 [data-study]{--ph:var(--ph-book-open)}
 .acts .btn.sec{--ph:var(--ph-image)}
 #a11y-reset{--ph:var(--ph-arrow-counter-clockwise)}
+
+/* Personal type: terminal headings for security and code, pixel letters for games, race lettering for Strava. Pageants keep --edit. */
+.hero .name,.head h2,.contact-card h2,.feature h3,.main-tv h1,.drivers-top h2,.case-head h3,.study-card h3,.study-card .key b,.study-dlg h2,.tv-link b,.salt-stat b,.stat .num{font-family:var(--display);font-weight:750;font-stretch:75%;letter-spacing:-.055em;overflow-wrap:break-word}
+.main-tv h1{font-size:clamp(26px,4.24vw,61px)}
+.head h2{font-size:clamp(23px,2.9vw,34px);line-height:1.18}
+.hero .name{font-size:clamp(27px,3.9vw,50px)}
+.hero .name .tl2{letter-spacing:-.01em;font-stretch:100%}
+.case-head h3,.study-card h3{font-size:clamp(20px,2.3vw,28px);line-height:1.18}
+.study-dlg h2,.drivers-top h2{font-size:clamp(20px,2.5vw,29px);line-height:1.2}
+.contact-card h2,.feature h3{font-size:clamp(24px,3.2vw,38px)}
+.tv-link b{font-size:clamp(13px,1.24vw,17px)}
+.main-tv .role,.eyebrow{font-family:var(--mono);font-weight:600;letter-spacing:-.02em}
+@media (max-width:480px){.main-tv .role{font-size:clamp(14px,4.3vw,17px)}}
+.play h3{font-family:var(--game);font-weight:600;font-size:clamp(36px,4.6vw,56px);letter-spacing:0;line-height:1}
+.beyond h3.sport{font:italic 800 clamp(36px,4.4vw,58px)/.95 var(--sport);letter-spacing:-.01em}
 </style>
 <script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('kurt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}try{const a=JSON.parse(localStorage.getItem('kurt-a11y')||'{}'),d=document.documentElement.dataset;if(a.text==='lg'||a.text==='xl')d.text=a.text;if(a.contrast)d.contrast='high';if(a.motion===undefined?matchMedia('(prefers-reduced-motion: reduce)').matches:a.motion)d.motion='reduce';if(a.links)d.links='underline'}catch(e){}</script>
 </head>
@@ -1280,7 +1297,7 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
       </div>
       <div class="beyond reveal">
         <div>
-          <h3>Away from the keyboard</h3>
+          <h3 class="sport">Away from the keyboard</h3>
           <p>When I’m not studying or building, I log my activities on Strava.</p>
         </div>
         <a class="btn strava" href="https://strava.app.link/0xeOjSqOV8b" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>View my Strava profile<span class="sr"> (opens in a new tab)</span></a>

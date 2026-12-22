@@ -33,6 +33,7 @@ Last checked: 22 December 2026. Confirm line numbers and sizes before relying on
 - Dark retro security room with 3D TVs, blue glow, and gold crown-in-shield emblem
 - The crown-and-gold pageant section with the serif type. A plain editorial version was tried and rejected as less personal.
 - Actions are Phosphor duotone icons with small labels in equal-width columns, not boxed buttons
+- Type (chosen 22 Dec 2026): Martian Mono for headings (terminal), Pixelify Sans for the game, Barlow Condensed italic for Strava, Bodoni Moda for pageants, Plus Jakarta Sans for reading text
 - Cybersecurity stays the main identity; pageantry and modeling support it
 - Light and dark themes, smooth transitions, sounds off until chosen
 
