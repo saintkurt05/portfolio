@@ -1589,6 +1589,7 @@ const quakescape = {
 Object.assign(research, {tone:'t-life', area:'Life Science', short:'Shallot-derived quercetin', size:'Five students', myRole:'Co-lead',
   question:'Could quercetin from shallots be a research candidate for systemic lupus erythematosus, judged by its predicted binding, pharmacokinetics and laboratory activity?',
   key:['92.78%','anti-inflammatory inhibition, fresh shallot skin (in vitro)']});
+salttech.short = 'SaltTech'; salttech.poster = {full:'img/posters/salttech.webp', thumb:'img/posters/salttech-thumb.webp'};
 seatrack.poster = {full:'img/posters/seatrack.webp', thumb:'img/posters/seatrack-thumb.webp'};
 research.poster = {full:'img/posters/quercetin.webp', thumb:'img/posters/quercetin-thumb.webp', note:'The findings are computational and in vitro only. They don’t show that quercetin treats lupus.'};
 const studies = [seatrack, research, quakescape];
@@ -1689,10 +1690,13 @@ const caseHead = c => `
     </header>`;
 const awardTag = c => `<p class="award"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><span>${esc(c.award.place)}<span class="sr">, </span><small>${esc(c.award.event)}</small></span></p>`;
 const WARN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
+const posterBox = c => c.poster ? `<figure class="poster">
+        <a href="${c.poster.full}" target="_blank" rel="noopener"><img src="${c.poster.thumb}" width="720" height="460" loading="lazy" alt="Top of the ${esc(c.short)} research poster"><span class="cta">View full poster<span class="sr"> for ${esc(c.short)} (opens in a new tab)</span></span></a>
+        ${c.poster.note ? `<figcaption>${esc(c.poster.note)}</figcaption>` : ''}</figure>` : '';
 document.getElementById('cases').innerHTML = `
   <article class="case robotics reveal" id="${salttech.id}" aria-labelledby="${salttech.id}-title">
     ${caseHead(salttech)}
-    ${caseBody(salttech)}
+    ${caseBody(salttech).replace(/<\/div>\s*$/, `<section><h4>Research poster</h4>${posterBox(salttech)}</section></div>`)}
     <aside class="case-side" aria-label="Recognition and reported results">
       ${awardTag(salttech)}
       <div class="salt3d" id="salt3d"><div class="case-art"><svg class="flat" viewBox="0 0 360 230" role="img" aria-labelledby="s-art"><title id="s-art">Blueprint-style top view of the SaltTech robot: a wedge and spiral brush at the front, two motors, an Arduino board and a Bluetooth module.</title>
@@ -1825,9 +1829,6 @@ const STUDY_SIDE = {
         <div class="stat"><span class="lbl">The proposal sets out research questions and a validation plan. No measured results are reported for the proposal or the app, so none are shown here.</span></div>
       </div>`
 };
-const posterBox = c => c.poster ? `<figure class="poster">
-        <a href="${c.poster.full}" target="_blank" rel="noopener"><img src="${c.poster.thumb}" width="720" height="460" loading="lazy" alt="Top of the ${esc(c.short)} research poster"><span class="cta">View full poster<span class="sr"> for ${esc(c.short)} (opens in a new tab)</span></span></a>
-        ${c.poster.note ? `<figcaption>${esc(c.poster.note)}</figcaption>` : ''}</figure>` : '';
 const studyDetail = c => `
   <article class="case ${c.tone}${c.id === 'quercetin' ? ' research' : ''}" aria-labelledby="dlg-title">
     <header class="case-head"><div>
@@ -2372,9 +2373,10 @@ document.addEventListener('click', e => {
   if (room3d && i >= 0 && !motionOff()) { const n = diving = Date.now(); room3d.dive(i + 1, () => { if (diving === n) { diving = 0; open(); } }); } else open();   // fly to that TV first
 });
 // the browser's own jump to an address can drop focus after we set it: put it back a moment later
-const keepFocus = () => { const e = document.activeElement; if (e && e !== document.body) setTimeout(() => { if (document.activeElement !== document.body) return;
+const keepFocus = () => { const e = document.activeElement; if (!e || e === document.body) return; const back = () => { if (document.activeElement !== document.body) return;
   const t = e.getClientRects().length ? e : [...scrBody.querySelectorAll('h2,h3')].find(h => h.getClientRects().length); if (!t) return;
-  if (t.matches('h2,h3')) t.setAttribute('tabindex', '-1'); t.focus({preventScroll:true}); }, 60); };
+  if (t.matches('h2,h3')) t.setAttribute('tabindex', '-1'); t.focus({preventScroll:true}); };
+  setTimeout(back, 60); if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(back, 60), {once:true}); };
 addEventListener('popstate', () => {
   diving = 0; const r = resolve(location.hash.slice(1)) || {s:'room'};
   if (cur.s === r.s && cur.p === r.p && !phase) { if (dlg.open && !r.study) { dlg.quiet = true; dlg.close(); (dlgFrom || document.querySelector(`[data-study="${studies[dlgAt].id}"]`))?.focus({preventScroll:true}); } else if (r.study) openStudy(r.study); else keepFocus(); return; }
