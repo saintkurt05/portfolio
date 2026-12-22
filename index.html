@@ -6,7 +6,7 @@
 <title>Kurt Alvin G. Encarnacion — Cybersecurity portfolio</title>
 <meta name="claude:search" content="A personal portfolio website for a first-year Information Security student in the Philippines. Visitors explore education, experience, projects, scholarships and credentials, play a C card-scoring game in a working terminal window, try a password strength checker and a Caesar cipher, and find contact links. Dark retro style: the page opens on a cartoon room of glowing CRT televisions you drag to look around, each TV a channel that jumps to a section, with an original illustration of a security desk.">
 <meta name="description" content="Kurt Alvin G. Encarnacion — BS Information Security student at De La Salle University, building a career in cybersecurity.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' fill='%23122036' stroke='%23f5c542' stroke-width='1.8'/%3E%3Cpath d='m8.2 15.500-.9-6 2.700 1.900L12 8l2 3.400 2.700-1.900-.9 6z' fill='%23f5c542'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='.7' y='.7' width='22.600' height='22.600' rx='5.500' fill='%23122036' stroke='%23f5c542' stroke-width='1.200'/%3E%3Cg transform='translate%28-.2 1%29'%3E%3Cpath d='M5 9h2.6v10H5zM7.6 13.100 9.900 9h2.900L9.900 14l3 5H10l-2.400-4.100zM14.200 9h5.300v2.300h-2.700v1.600h2.300v2.200h-2.300v1.600h2.700V19h-5.300z' fill='%23fff'/%3E%3Cpath d='M6.300 7.500 5.700 3.700l2 1.400L8.900 2.900l1.200 2.200 2-1.400-.6 3.800z' fill='%23f5c542'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bodoni+Moda:opsz,wght@6..96,500&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75,700..800&family=Pixelify+Sans:wght@600&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
@@ -457,10 +457,10 @@ html.dlg-open{overflow:hidden}
 /* logo: back to the TV room */
 .brand{position:relative;z-index:2}
 .brand .mark{position:relative;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
-.brand:hover .mark,.brand:focus-visible .mark{transform:rotate(0deg) scale(1.1);box-shadow:3px 3px 0 var(--sun-ink),0 0 0 4px var(--t45)}
-.brand:active .mark{transform:rotate(0deg) scale(.95);box-shadow:1px 1px 0 var(--sun-ink)}
+.brand:hover .mark,.brand:focus-visible .mark{transform:scale(1.08);box-shadow:0 0 0 4px var(--t45)}
+.brand:active .mark{transform:scale(.95);box-shadow:none}
 .brand:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:12px}
-.brand .tip{position:absolute;top:calc(100% + 12px);left:0;white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 13px/1.2 var(--sans);opacity:0;translate:0 -4px;pointer-events:none;transition:opacity .2s,translate .2s;transform:rotate(10deg);transform-origin:0 0}
+.brand .tip{position:absolute;top:calc(100% + 12px);left:0;white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 13px/1.2 var(--sans);opacity:0;translate:0 -4px;pointer-events:none;transition:opacity .2s,translate .2s}
 .brand .tip::before{content:"";position:absolute;left:14px;top:-5px;width:10px;height:10px;background:inherit;rotate:45deg}
 .brand:hover .tip,.brand:focus-visible .tip{opacity:1;translate:0 0;transform:none}
 @media(hover:none){.brand .tip{display:none}}
@@ -581,7 +581,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;fo
 }
 
 /* ===== retro CRT layer ===== */
-.mark{background:var(--sun);color:var(--sun-ink);border:2px solid var(--sun-ink);border-radius:50%;transform:rotate(-10deg);box-shadow:2px 2px 0 var(--sun-ink)}
+.mark{width:40px;height:40px;background:#122036;border:1.5px solid #f5c542;border-radius:10px}
 .hero .name,.head h2,.contact-card h2,.feature h3,.play h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .head h2,.contact-card h2{font-size:clamp(28px,3.6vw,42px)}
 .hero .name{font-size:clamp(32px,4.6vw,54px);margin:20px 0 16px}
@@ -678,7 +678,7 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
 .net-svg .halo{fill:rgb(74 168 255/.1);stroke:none}
 .net-svg .sh{fill:#1a3352;stroke:var(--el);stroke-width:2.5}
 .net-svg .sh2{stroke:rgb(74 168 255/.4);stroke-width:1.5}
-.net-svg .ck{stroke:var(--gold);stroke-width:2.6;fill:rgb(245 197 66/.24)}
+.net-svg .kt{fill:#fff9ea}.net-svg .ck{fill:var(--gold)}
 .net-svg .sig{stroke-width:2.5}
 .net-svg .sig path{stroke:#8fcbff;stroke-dasharray:7 200;stroke-dashoffset:8;animation:signal 7.8s linear var(--d) infinite}
 @keyframes signal{0%{stroke-dashoffset:8}28%,100%{stroke-dashoffset:-101}}
@@ -1029,7 +1029,7 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#room" aria-label="Kurt Encarnacion: back to the TV room">
-      <span class="mark"><span class="tip" aria-hidden="true">Back to the TV room</span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m8.2 15.500-.9-6 2.700 1.900L12 8l2 3.400 2.700-1.900-.9 6z" fill="currentColor" stroke-width="1"/></svg></span>
+      <span class="mark"><span class="tip" aria-hidden="true">Back to the TV room</span><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(-.2 1)"><path d="M5 9h2.6v10H5zM7.6 13.100 9.900 9h2.900L9.900 14l3 5H10l-2.400-4.100zM14.200 9h5.300v2.300h-2.700v1.600h2.300v2.200h-2.300v1.600h2.700V19h-5.300z" fill="#fff"/><path d="M6.300 7.500 5.700 3.700l2 1.400L8.900 2.900l1.200 2.200 2-1.400-.6 3.800z" fill="#f5c542"/></g></svg></span>
       Kurt Encarnacion
     </a>
     <nav class="main" id="nav" aria-label="Main">
@@ -1082,7 +1082,7 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
         <div class="main-tv" id="main-tv">
           <div class="dash" aria-hidden="true"><span class="dash-n">Kurt’s security studio</span><span class="fw"><i></i><span class="s1">Firewall Active</span><span class="s2">Network Secure</span></span></div>
           <span class="bf-spot" aria-hidden="true"></span>
-          <svg class="net-svg" viewBox="0 0 600 120" aria-hidden="true"><g class="tr"><path d="M0 20H96L122 46H232"/><path d="M0 60H70L82 60H232"/><path d="M0 100H120L146 74H232"/><path d="M368 46H470L496 20H600"/><path d="M368 60H600"/><path d="M368 74H446L472 100H600"/></g><g class="sig"><path pathLength="100" style="--d:0s" d="M0 20H96L122 46H232"/><path pathLength="100" style="--d:2.6s" d="M0 60H70L82 60H232"/><path pathLength="100" style="--d:5.1s" d="M0 100H120L146 74H232"/><path pathLength="100" style="--d:1.3s" d="M368 46H470L496 20H600"/><path pathLength="100" style="--d:3.9s" d="M368 60H600"/><path pathLength="100" style="--d:6.4s" d="M368 74H446L472 100H600"/></g><g class="nd"><circle cx="96" cy="20" r="4"/><circle cx="70" cy="60" r="4"/><circle cx="120" cy="100" r="4"/><circle cx="496" cy="20" r="4"/><circle cx="520" cy="60" r="4"/><circle cx="472" cy="100" r="4"/></g><circle class="halo" cx="300" cy="60" r="56"/><path class="sh" d="M300 10 260 25v32c0 26 17 43 40 54 23-11 40-28 40-54V25z"/><path class="sh2" d="M300 21 270 32v25c0 20 12 33 30 42 18-9 30-22 30-42V32z"/><path class="ck" d="m285 70-4-24 11 8 8-15 8 15 11-8-4 24zM286 77h28"/></svg>
+          <svg class="net-svg" viewBox="0 0 600 120" aria-hidden="true"><g class="tr"><path d="M0 20H96L122 46H232"/><path d="M0 60H70L82 60H232"/><path d="M0 100H120L146 74H232"/><path d="M368 46H470L496 20H600"/><path d="M368 60H600"/><path d="M368 74H446L472 100H600"/></g><g class="sig"><path pathLength="100" style="--d:0s" d="M0 20H96L122 46H232"/><path pathLength="100" style="--d:2.6s" d="M0 60H70L82 60H232"/><path pathLength="100" style="--d:5.1s" d="M0 100H120L146 74H232"/><path pathLength="100" style="--d:1.3s" d="M368 46H470L496 20H600"/><path pathLength="100" style="--d:3.9s" d="M368 60H600"/><path pathLength="100" style="--d:6.4s" d="M368 74H446L472 100H600"/></g><g class="nd"><circle cx="96" cy="20" r="4"/><circle cx="70" cy="60" r="4"/><circle cx="120" cy="100" r="4"/><circle cx="496" cy="20" r="4"/><circle cx="520" cy="60" r="4"/><circle cx="472" cy="100" r="4"/></g><circle class="halo" cx="300" cy="60" r="56"/><rect class="sh" x="256" y="16" width="88" height="88" rx="18"/><rect class="sh2" x="262" y="22" width="76" height="76" rx="13"/><g transform="translate(258.400 21.500) scale(3.420)"><path class="kt" d="M5 9h2.6v10H5zM7.6 13.100 9.900 9h2.900L9.900 14l3 5H10l-2.400-4.100zM14.200 9h5.300v2.300h-2.700v1.600h2.300v2.200h-2.300v1.600h2.700V19h-5.300z"/><path class="ck" d="M6.300 7.500 5.700 3.700l2 1.400L8.900 2.900l1.200 2.200 2-1.400-.6 3.800z"/></g></svg>
           <h1 id="room-title" tabindex="-1">Kurt Encarnacion</h1>
           <p class="role">Information Security Student</p>
           <p class="intro">First-year at De La Salle University, developing my cybersecurity skills through research, robotics and code.</p>
@@ -1601,6 +1601,7 @@ const quakescape = {
 Object.assign(research, {tone:'t-life', area:'Life Science', short:'Shallot-derived quercetin', size:'Five students', myRole:'Co-lead',
   question:'Could quercetin from shallots be a research candidate for systemic lupus erythematosus, judged by its predicted binding, pharmacokinetics and laboratory activity?',
   key:['92.78%','anti-inflammatory inhibition, fresh shallot skin (in vitro)']});
+salttech.short = 'SaltTech'; salttech.poster = {full:'img/posters/salttech.webp', thumb:'img/posters/salttech-thumb.webp'};
 seatrack.poster = {full:'img/posters/seatrack.webp', thumb:'img/posters/seatrack-thumb.webp'};
 research.poster = {full:'img/posters/quercetin.webp', thumb:'img/posters/quercetin-thumb.webp', note:'The findings are computational and in vitro only. They don’t show that quercetin treats lupus.'};
 const studies = [seatrack, research, quakescape];
@@ -1707,7 +1708,7 @@ const posterBox = c => c.poster ? `<figure class="poster">
 document.getElementById('cases').innerHTML = `
   <article class="case robotics reveal" id="${salttech.id}" aria-labelledby="${salttech.id}-title">
     ${caseHead(salttech)}
-    ${caseBody(salttech)}
+    ${caseBody(salttech).replace(/<\/div>\s*$/, `<section><h4>Research poster</h4>${posterBox(salttech)}</section></div>`)}
     <aside class="case-side" aria-label="Recognition and reported results">
       ${awardTag(salttech)}
       <div class="salt3d" id="salt3d"><div class="case-art"><svg class="flat" viewBox="0 0 360 230" role="img" aria-labelledby="s-art"><title id="s-art">Blueprint-style top view of the SaltTech robot: a wedge and spiral brush at the front, two motors, an Arduino board and a Bluetooth module.</title>
@@ -1751,8 +1752,8 @@ document.getElementById('cases').innerHTML = `
         </div></div>
       <div class="results">
         <h4><span>Reported results, average of 5 trials</span></h4>
-        <div class="stat"><span class="num">95.58%</span><span class="lbl">Average salt recovery rate</span>
-          <div class="bars" aria-hidden="true"><div class="bar"><span>Recovered</span><span>95.58%</span><i style="--w:95.58%"></i></div></div></div>
+        <div class="stat"><span class="num">80.58%</span><span class="lbl">Average salt recovery rate</span>
+          <div class="bars" aria-hidden="true"><div class="bar"><span>Recovered</span><span>80.58%</span><i style="--w:80.58%"></i></div></div></div>
         <div class="stat"><span class="num">154 <small>seconds</small></span><span class="lbl">Average harvest time, 7 × 4 ft pan with 1 kg of salt</span></div>
       </div>
     </aside>
