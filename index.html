@@ -454,15 +454,6 @@ html.dlg-open{overflow:hidden}
 .chan-fx b::after{content:"";display:block;height:2px;margin-top:14px;background:linear-gradient(90deg,transparent,#e3b34c,transparent);transform:scaleX(0)}
 .chan-fx.on b::after{transform:none;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 
-/* back to the room: always in reach once the room is out of view */
-.to-room{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:#18222f;color:#f2f6fa;border:1px solid rgb(255 255 255/.22);font:600 14px/1 var(--sans);text-decoration:none;box-shadow:0 6px 20px rgb(0 0 0/.3);transition:background .2s,opacity .25s,translate .25s,visibility .25s}
-.to-room:hover{background:#26364a}
-.to-room.away{opacity:0;translate:0 10px;visibility:hidden}
-.to-room:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.to-room .r-short{display:none}
-@media(max-width:700px){.to-room .r-long{display:none}.to-room .r-short{display:inline}.to-room{right:12px;bottom:12px;padding:0 14px 0 10px}}
-@media print{.to-room{display:none}}
-
 /* logo: back to the TV room */
 .brand{position:relative;z-index:2}
 .brand .mark{position:relative;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
@@ -713,8 +704,6 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
 .main-tv a:focus-visible,.tv-link:focus-visible,.room-foot a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .room-foot{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 24px;margin-top:auto;padding:0 20px 24px;pointer-events:none}
 .room-foot>*{pointer-events:auto}
-.skip-room{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--foot-bg);border:1px solid var(--foot-line);color:var(--foot);font:600 15px/1 var(--sans);text-decoration:none;transition:border-color .2s}
-.skip-room:hover{border-color:var(--gold)}
 .fun{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px;margin:0;padding:0 16px;border-radius:999px;background:var(--foot-bg);color:var(--foot);font:500 14px/1.3 var(--sans)}
 .fun a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px}
 .fun a:hover{text-decoration-color:var(--gold);text-decoration-thickness:2px}
@@ -789,8 +778,8 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
 @media(max-width:520px){.top .wrap{gap:10px}#a11y-btn,#theme-btn,#sound-btn{margin-left:0}#a11y-btn{margin-left:auto}#menu-btn{margin-left:0;width:44px;padding:0;justify-content:center}#menu-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
 /* user settings from the panel */
-:root[data-text=lg] #main>:not(#room),:root[data-text=lg] footer{zoom:1.12}
-:root[data-text=xl] #main>:not(#room),:root[data-text=xl] footer{zoom:1.25}
+:root[data-text=lg] #scr-body>*{zoom:1.12}
+:root[data-text=xl] #scr-body>*{zoom:1.25}
 :root[data-contrast=high]{--muted:var(--t55);--line:var(--t56);--brand:var(--t57)}
 :root[data-contrast=high] #net{opacity:.35}
 :root[data-links=underline] a:not(.brand):not(.skip){text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
@@ -922,13 +911,104 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
 @media (max-width:480px){.main-tv .role{font-size:clamp(14px,4.3vw,17px)}}
 .play h3{font-family:var(--game);font-weight:600;font-size:clamp(36px,4.6vw,56px);letter-spacing:0;line-height:1}
 .beyond h3.sport{font:italic 800 clamp(36px,4.4vw,58px)/.95 var(--sport);letter-spacing:-.01em}
+
+/* ---------- one TV room: the page never scrolls; each section opens on its own TV screen ---------- */
+.off{display:none!important}
+.scr-bar{display:none}
+.js,.js body{height:100%;overflow:hidden}
+.js body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.js header.top{position:relative;flex:none}
+.js #main{position:relative;flex:1;min-height:0}
+.js #room,.js .screen{position:absolute;inset:0}
+.js #room{overflow:hidden auto}
+.js #room[inert],.js .screen[inert]{visibility:hidden}
+.js .room-view{min-height:100%}
+@media(min-width:900px){.js .room-view{min-height:max(100%,520px)}}
+.js .screen{--wall:#0c131d;--pool:#22344b;--case:#2a3441;display:flex;padding:clamp(6px,1.5vw,20px) clamp(6px,2.2vw,32px) clamp(8px,1.9vw,26px);background:radial-gradient(ellipse 60% 70% at 50% 42%,var(--pool),var(--wall))}
+:root[data-theme=light] .screen{--wall:#b9c6d4;--pool:#eef3f8;--case:#3b4859}
+.js .scr-tv{position:relative;isolation:isolate;flex:1;min-width:0;display:flex;flex-direction:column;max-width:1480px;margin:0 auto;border:clamp(4px,.8vw,11px) solid var(--case);border-radius:clamp(12px,1.5vw,20px);background:var(--bg);box-shadow:0 0 0 1px rgb(245 197 66/.55),0 0 44px rgb(74 168 255/.2),0 20px 44px rgb(0 0 0/.35)}
+.js .scr-tv::after{content:"";position:absolute;left:50%;bottom:calc(-1*clamp(4px,.8vw,11px)/2 - 1px);width:30px;height:3px;margin-left:-15px;border-radius:2px;background:#f5c542}
+.scr-clip{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:6px;pointer-events:none}
+.scr-clip #net{position:absolute;inset:0 auto auto 0;width:100vw;height:100vh;z-index:0}
+.js .scr-bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;background:#13202f;color:#f2f6fa;border-bottom:1px solid rgb(74 168 255/.3);border-radius:6px 6px 0 0}
+.to-room{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:10px;background:#f5c542;color:#121c28;font:700 15px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:background .2s}
+.to-room:hover{background:#ffd666}
+.to-room svg{transition:transform .2s}.to-room:hover svg{transform:translateX(-3px)}
+.scr-name{display:flex;align-items:center;gap:9px;margin:0;font:600 15px/1.2 var(--mono);color:#a9d6ff}
+.scr-name i{width:8px;height:8px;border-radius:50%;background:#4aa8ff;box-shadow:0 0 0 3px rgb(74 168 255/.22)}
+.scr-tabs{margin-left:auto;min-width:0;max-width:100%}
+.scr-tabs .tabs{margin:0;padding:4px;gap:4px;width:auto;flex-wrap:nowrap;background:rgb(255 255 255/.07);border-color:rgb(255 255 255/.16);scrollbar-width:none}
+.scr-tabs .tabs::-webkit-scrollbar{display:none}
+.scr-tabs [role=tab]{flex:none;padding:0 14px;color:#c6d2de;white-space:nowrap}
+.scr-tabs [role=tab]:hover{color:#fff}
+.scr-tabs [role=tab][aria-selected=true]{background:#e7f4ff;color:#0b3a5c;box-shadow:none}
+.scr-tabs [role=tab] .n{background:rgb(74 168 255/.24);color:#dff0ff}
+.scr-tabs [role=tab][aria-selected=true] .n{background:#bfe3fb;color:#0b3a5c}
+.scr-bar :focus-visible{outline:3px solid #f5c542;outline-offset:2px}
+.scr-bar .to-room:focus-visible{outline-color:#fff}
+.js .scr-body{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scroll-padding:16px;border-radius:0 0 6px 6px}
+.js .scr-body h2:focus,.js .scr-body h3:focus{outline:none}
+.js .scr-body section.band,.js .scr-body .hero{min-height:100%;padding-block:clamp(22px,3.4vw,48px) clamp(28px,4vw,56px)}
+.js .scr-body .page,.js .scr-body section{min-height:0}
+.js .scr-body section .page>:last-child{margin-bottom:0}
+.js .scr-body .page>.lab,.js .scr-body .page>.beyond:first-child{margin-top:0}
+.js .scr-body section.bf{border-block:0}
+.js .scr-body .head{margin-bottom:28px}
+.js .scr-body .head .eyebrow{display:none}
+.js .scr-body .bf-pair{margin-top:0}
+:root[data-text=lg] #dlg-body{zoom:1.12}
+:root[data-text=xl] #dlg-body{zoom:1.25}
+.proof a.wait{position:relative}
+.proof a.wait::before{content:"Loading certificate…";position:absolute;inset:0;display:grid;place-items:center;background:var(--tint);color:var(--ink);font-weight:600}
+.cred-grid.g-cert .wide{grid-row:span 2}
+.cred-grid.g-cert>:not(.wide){grid-column:span 4}
+.cred-grid.g-sch .rank{grid-column:1/-1}
+@media(max-width:960px){.cred-grid.g-cert .wide,.cred-grid.g-cert>:not(.wide){grid-column:1/-1;grid-row:auto}}
+.js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}     /* the screen change is the entrance */
+.js .scr-body #drivers{display:flex;flex-direction:column;justify-content:center}
+.js .scr-body #drivers>.wrap{width:100%}
+#repos{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.own{margin:28px auto 0;color:var(--muted);font-size:14px}
+.js .scr-body .hero .eyebrow{display:none}
+/* phones: the main TV and all eight section TVs fit on one screen */
+@media(max-width:560px){
+  .js .room-set{padding:16px 22px 0;gap:20px 20px;margin-block:auto}
+  .js .main-tv{padding:48px 16px 10px}
+  .js .main-tv .intro{font-size:15px;line-height:1.45;margin-top:8px}.js .main-tv .role{margin-top:4px}
+  .js .tv-btns{margin-top:8px}
+  .js .tv-link{min-height:clamp(50px,8vh,84px);padding:3px 2px;gap:3px}
+  .js .room-foot{padding:14px 10px 10px}
+}
+@media(max-width:560px) and (max-height:780px){.js .net-svg{display:none}}
+@media(min-width:561px) and (max-width:899px){.js .room-set{margin-block:auto;padding-top:30px;gap:34px 30px}.js .main-tv{min-height:32vh;padding:56px 32px 20px}.js .tv-link{min-height:clamp(80px,9.5vh,150px)}.js .room-foot{padding:26px 14px 16px}}
+/* phones held sideways: main TV on the left, the eight section TVs beside it */
+@media(max-height:480px){
+  .js .room-view{min-height:100%}
+  .js .room-set{flex:1;max-width:none;max-height:none;margin:0 auto;padding:18px 24px 0;gap:20px 22px;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(40px,1fr))}
+  .js .main-tv{--bz:8px;grid-area:1/1/5/2;min-height:0;padding:34px 14px 4px}
+  .js .main-tv>.dash{height:28px;font-size:12px}.js .net-svg,.js .tv-link .sub,.js .tv-link .ico{display:none}
+  .js .main-tv h1{font-size:clamp(22px,3.4vw,32px)}.js .main-tv .role{margin-top:2px;font-size:14px}.js .main-tv .intro{margin-top:4px;font-size:14px;line-height:1.35}
+  .js .tv-btns{margin-top:2px;flex-wrap:nowrap;gap:0;width:100%}.js .tv-btns .tv-btn{flex:1 1 0;padding:0 2px;min-width:0;font-size:13px}
+  .js .channels li:nth-child(n){grid-area:auto/2}.js .channels li:nth-child(even){grid-column:3}
+  .js .tv-link{--bz:7px;min-height:40px;padding:2px 8px;align-items:center}.js .tv-link b{font-size:14px}
+  .js .room-foot{padding:14px 10px 4px}
+}
+@media(max-width:340px){.tv-link b{font-size:11.5px}}
+@media(max-width:760px){
+  .js .scr-bar{padding:6px 8px;gap:6px 10px}
+  .scr-name{margin-left:auto;padding-right:6px;font-size:14px}
+  .scr-tabs{flex:1 0 100%;margin:0}
+  .scr-tabs [role=tab]{flex:1 0 auto;justify-content:center;padding:0 12px;font-size:14px}
+  .scr-tabs [role=tab] .n{display:none}
+  .js .scr-body .wrap{padding-inline:14px}
+}
+@media(max-height:520px){.js .top .wrap{min-height:52px}.js .scr-bar{flex-wrap:nowrap;padding:4px 8px}.scr-tabs{flex:0 1 auto;margin-left:auto}.scr-tabs .tabs{padding:0}}
+@media print{.js,.js body,.js #main,.js .screen,.js .scr-tv,.js .scr-body{display:block;position:static;height:auto;overflow:visible}.js .screen[inert]{visibility:visible}.scr-bar,header.top,.js #room{display:none!important}.scr-body .off{display:block!important}.js .reveal{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('kurt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}try{const a=JSON.parse(localStorage.getItem('kurt-a11y')||'{}'),d=document.documentElement.dataset;if(a.text==='lg'||a.text==='xl')d.text=a.text;if(a.contrast)d.contrast='high';if(a.motion===undefined?matchMedia('(prefers-reduced-motion: reduce)').matches:a.motion)d.motion='reduce';if(a.links)d.links='underline'}catch(e){}</script>
 </head>
 <body>
-<canvas id="net" aria-hidden="true"></canvas>
 <div class="chan-fx" id="chan-fx" aria-hidden="true"><b></b></div>
-<a class="to-room" id="to-room" href="#room" data-to-room aria-label="Back to the room" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span class="r-long">Back to the room</span><span class="r-short">Room</span></a>
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="top">
@@ -1009,13 +1089,22 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
         </ul></nav>
       </div>
       <div class="room-foot">
-        <a class="skip-room" href="#about">Skip the room <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m7-7-7 7-7-7"/></svg></a>
         <p class="fun">Just for fun: <a href="#balatro" data-tv data-name="Play Balatro">Play my Balatro</a> <a href="#playground" data-tv data-name="Playground">Crack a cipher</a></p>
         <p class="motion-note" id="motion-note" hidden>Your device has animations turned off. <button type="button" id="motion-on">Turn them on here</button></p>
       </div>
     </div>
   </section>
 
+  <!-- THE BIG SCREEN: every section opens in here -->
+  <div class="screen" id="screen">
+  <div class="scr-tv" id="scr-tv">
+  <div class="scr-clip" aria-hidden="true"><canvas id="net"></canvas></div>
+  <div class="scr-bar">
+    <a class="to-room" href="#room"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>Back to TV Room</a>
+    <p class="scr-name"><i aria-hidden="true"></i><span id="scr-name"></span></p>
+    <div class="scr-tabs" id="scr-tabs"></div>
+  </div>
+  <div class="scr-body" id="scr-body">
   <!-- ABOUT -->
   <section class="hero" id="about" aria-labelledby="hero-title">
     <div class="wrap">
@@ -1343,15 +1432,12 @@ section.alt{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 84%,tr
         </div>
       </div>
     </div>
+    <p class="wrap own">© Kurt Alvin G. Encarnacion · Imus, Calabarzon, Philippines</p>
   </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© Kurt Alvin G. Encarnacion · Imus, Calabarzon, Philippines</span>
-    <a href="#room" data-to-room>Back to top</a>
   </div>
-</footer>
+  </div>
+  </div>
+</main>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1555,21 +1641,20 @@ const tablist = document.getElementById('tabs'), panels = document.getElementByI
 tablist.innerHTML = TABS.map((t,i) => `<button role="tab" id="tab-${t.id}" aria-controls="panel-${t.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${t.label}<span class="n" aria-hidden="true">${t.count}</span></button>`).join('');
 panels.innerHTML = TABS.map((t,i) => `<div role="tabpanel" id="panel-${t.id}" aria-labelledby="tab-${t.id}" tabindex="0" ${i?'hidden':''}>${t.render()}</div>`).join('');
 const tabEls = [...tablist.querySelectorAll('[role=tab]')];
-function selectTab(id, {focus=false, scroll=false} = {}) {
+function selectTab(id, {focus=false} = {}) {
   const idx = TABS.findIndex(t => t.id === id);
   if (idx < 0) return false;
   tabEls.forEach((b,i) => { const on = i === idx; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
   TABS.forEach((t,i) => { const p = document.getElementById('panel-'+t.id); p.hidden = i !== idx; if (i === idx) { p.classList.remove('fade'); void p.offsetWidth; p.classList.add('fade'); } });
   if (focus) tabEls[idx].focus();
-  if (scroll) document.getElementById('background').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
   return true;
 }
-tablist.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) { selectTab(b.id.slice(4)); history.replaceState(null,'','#'+b.id.slice(4)); } });
+tablist.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) { openTab(b.id.slice(4)); } });
 tablist.addEventListener('keydown', e => {
   const i = tabEls.indexOf(document.activeElement); if (i < 0) return;
   const n = {ArrowRight:(i+1)%tabEls.length, ArrowLeft:(i-1+tabEls.length)%tabEls.length, Home:0, End:tabEls.length-1}[e.key];
   if (n === undefined) return;
-  e.preventDefault(); selectTab(TABS[n].id, {focus:true}); history.replaceState(null,'','#'+TABS[n].id);
+  e.preventDefault(); openTab(TABS[n].id, true);
 });
 const expList = document.getElementById('exp-list');
 document.querySelector('.filters').addEventListener('click', e => {
@@ -1781,7 +1866,7 @@ function showStudy(i) {
   dlgAt = (i + studies.length) % studies.length; const c = studies[dlgAt];
   dlg.className = 'study-dlg ' + c.tone; dlgKind.textContent = c.area;
   dlgBody.innerHTML = studyDetail(c); dlg.scrollTop = 0;
-  history.replaceState(null, '', '#' + c.id);
+  history.replaceState(history.state, '', '#' + c.id);
 }
 function openStudy(id, from) {
   const i = studies.findIndex(c => c.id === id); if (i < 0) return false;
@@ -1790,14 +1875,15 @@ function openStudy(id, from) {
   document.getElementById('dlg-close').focus();
   return true;
 }
-document.getElementById('studies').addEventListener('click', e => { const b = e.target.closest('[data-study]'); if (b) openStudy(b.dataset.study, b); });
+document.getElementById('studies').addEventListener('click', e => { const b = e.target.closest('[data-study]'); if (b) { history.pushState({study:1}, '', '#' + b.dataset.study); openStudy(b.dataset.study, b); } });
 document.getElementById('dlg-close').addEventListener('click', () => dlg.close());
 document.getElementById('dlg-prev').addEventListener('click', () => showStudy(dlgAt - 1));
 document.getElementById('dlg-next').addEventListener('click', () => showStudy(dlgAt + 1));
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // click on the backdrop
 dlg.addEventListener('close', () => {
   document.documentElement.classList.remove('dlg-open');
-  history.replaceState(null, '', '#research');
+  if (dlg.quiet) { dlg.quiet = false; return; }                                     // closed because the visitor went somewhere else
+  if (history.state?.study) history.back(); else history.replaceState(null, '', '#research');
   (dlgFrom || document.querySelector(`[data-study="${studies[dlgAt].id}"]`))?.focus({preventScroll:true});
 });
 
@@ -1863,7 +1949,7 @@ document.getElementById('cred').innerHTML = `
 
 /* ---------- certificate drop-downs: animate height both ways ---------- */
 // The picture downloads only when its panel is first opened. Its width and height attributes reserve the space.
-const loadProof = d => d.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+const loadProof = d => d.querySelectorAll('img[data-src]').forEach(i => { const a = i.parentElement, done = () => a.classList.remove('wait'); a.classList.add('wait'); i.onload = i.onerror = done; i.src = i.dataset.src; i.removeAttribute('data-src'); });
 document.addEventListener('toggle', e => { if (e.target.open && e.target.matches('.proof')) loadProof(e.target); }, true);   // opened without a click, e.g. by find in page
 document.addEventListener('click', e => {
   const sum = e.target.closest('.proof > summary'); if (!sum) return;
@@ -1935,13 +2021,13 @@ document.addEventListener('click', e => {
     }
     draw(); raf = requestAnimationFrame(step);
   };
-  const run = () => { cancelAnimationFrame(raf); if (motionOff()) draw(); else raf = requestAnimationFrame(step); };
+  const run = () => { cancelAnimationFrame(raf); if (document.documentElement.classList.contains('in-room')) return; if (motionOff()) draw(); else raf = requestAnimationFrame(step); };
   size(); readColor(); run();
   addEventListener('resize', () => {
     if (innerWidth === W && Math.abs(innerHeight - H) < 160) return;   // a phone's address bar sliding away isn't a real resize
     size(); if (motionOff()) draw();
   });
-  addEventListener('a11ychange', run);
+  addEventListener('a11ychange', run); addEventListener('screenchange', run);
   new MutationObserver(() => { readColor(); if (motionOff()) draw(); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 })();
 
@@ -2095,48 +2181,7 @@ syncTheme();
 const view = document.getElementById('room-view'), roomSet = document.getElementById('room-set');
 const tvLinks = [...roomSet.querySelectorAll('.tv-link')];
 let room3d = null;   // set once the 3D version is running; until then (or without WebGL) the flat layout is used
-// moving between the room and a section: fade over, jump while covered, fade in (no long scroll past everything)
-const fx = document.getElementById('chan-fx');
-let tuning = false;
-function tuneTo(id, title) {
-  const target = document.getElementById(id); if (!target || tuning) return false;
-  window.sfx?.play('channel');
-  tuning = true;
-  fx.querySelector('b').textContent = title; fx.classList.add('on');
-  const cover = fx.animate([{opacity:0}, {opacity:1}], {duration:260, easing:'ease-out', fill:'forwards'});
-  cover.onfinish = () => {
-    target.querySelectorAll('.reveal').forEach(el => { el.classList.add('in'); revealObserver.unobserve(el); });
-    if (target.classList.contains('reveal')) { target.classList.add('in'); revealObserver.unobserve(target); }
-    if (id === 'room') scrollTo({top:0, behavior:'instant'}); else target.scrollIntoView({behavior:'instant', block:'start'});
-    history.pushState(null, '', '#' + id);
-    setTimeout(() => {
-      const out = fx.animate([{opacity:1}, {opacity:0}], {duration:420, easing:'ease-out', fill:'forwards'});
-      target.animate([{opacity:.4, transform:'translateY(14px)'}, {opacity:1, transform:'none'}], {duration:620, easing:'cubic-bezier(.22,1,.36,1)'});
-      out.onfinish = () => {
-        fx.classList.remove('on'); cover.cancel(); out.cancel(); tuning = false;
-        const h = target.querySelector('h1,h2,h3');
-        if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
-      };
-    }, 120);
-  };
-  return true;
-}
 const plainClick = e => !(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);   // let new-tab clicks through
-view.addEventListener('click', e => {
-  const a = e.target.closest('a[data-tv]'); if (!a || motionOff() || !plainClick(e) || tuning) return;
-  const id = a.getAttribute('href').slice(1), i = tvLinks.findIndex(t => t.hash === '#' + id), title = i < 0 ? a.dataset.name : tvLinks[i].querySelector('b').textContent;
-  if (!document.getElementById(id)) return;
-  e.preventDefault();
-  // fly to that TV, then open its section
-  if (room3d && i >= 0) room3d.dive(i + 1, () => { tuneTo(id, title); setTimeout(() => room3d?.reset(), 700); }); else tuneTo(id, title);
-});
-// the logo and "Back to top" take you back to the TV room
-const toRoom = e => {
-  if (!plainClick(e)) return;
-  if (reduce || scrollY < 120) { e.preventDefault(); scrollTo({top:0}); history.pushState(null,'','#room'); document.getElementById('room').querySelector('h1')?.focus({preventScroll:true}); return; }
-  if (tuneTo('room', 'The TV room')) e.preventDefault();
-};
-document.querySelectorAll('.brand,[data-to-room]').forEach(a => a.addEventListener('click', toRoom));
 /* ---------- the 3D room (three.js): replaces the flat one once it is ready ---------- */
 let lab3d;   // the 3D file is shared with the models in Research
 window.load3d = () => lab3d ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lab3d.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
@@ -2158,20 +2203,14 @@ window.load3d = () => lab3d ||= new Promise((ok, no) => { const s = document.cre
       a.addEventListener('focus', () => { if (a.matches(':focus-visible')) room3d?.hover(i + 1, true); });
       a.addEventListener('blur', () => room3d?.hover(i + 1, false));
     });
-    let near = true; const show = () => room3d?.show(near && !document.hidden);
+    let near = true; const show = () => room3d?.show(near && !document.hidden && root.classList.contains('in-room'));
+    addEventListener('screenchange', show);
     new IntersectionObserver(e => { near = e[e.length - 1].isIntersecting; show(); }).observe(view);
     document.addEventListener('visibilitychange', show); show();
     addEventListener('a11ychange', () => room3d?.still(motionOff()));
     new MutationObserver(() => room3d?.theme(!isDark())).observe(root, {attributes:true, attributeFilter:['data-theme']});
   } catch (e) { console.warn('3D room:', e); flat(); }
 })();
-// "Back to the room" shows up once the room has scrolled away
-const toRoomBtn = document.getElementById('to-room'); toRoomBtn.hidden = false; toRoomBtn.classList.add('away');
-{ // hidden while the room, or the footer link that does the same thing, is on screen
-  const seen = new Set(), io = new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target)); toRoomBtn.classList.toggle('away', seen.size > 0); });
-  io.observe(view); io.observe(document.querySelector('footer [data-to-room]'));
-}
-
 /* ---------- beyond the firewall ---------- */
 {
   const crown = '<path d="M36 40 31 17l12 8 7-14 7 14 12-8-5 23zM36 45h28"/>';
@@ -2214,33 +2253,132 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
 document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('header')) closeMenu(); });
 
 const navLinks = [...nav.querySelectorAll('a')];
-const navObserver = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#'+en.target.id)); });
-}, {rootMargin:'-45% 0px -50% 0px'});
-['room','about','background','research','projects','credentials','playground','beyond','contact'].forEach(id => navObserver.observe(document.getElementById(id)));
 
-const fromHash = () => { const h = location.hash.slice(1); if (TABS.some(t => t.id === h)) selectTab(h, {scroll:true}); else if (studies.some(c => c.id === h)) { document.getElementById('research').scrollIntoView(); openStudy(h); } };
-addEventListener('hashchange', fromHash); fromHash();
-// a shared link such as /#beyond: line the section up again once the page has finished loading, unless the visitor already moved
-{
-  const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); let moved = false;
-  if (t && t.matches('main>section:not(#room)')) {
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, () => { moved = true; }, {once:true, passive:true}));
-    const line = () => { if (!moved) t.scrollIntoView({behavior:'instant'}); };
-    const ready = () => [60, 400, 1000, 2000, 3200].forEach(ms => setTimeout(line, ms));   // fonts and pictures can still shift the page for a moment
-    if (document.readyState === 'complete') ready(); else addEventListener('load', ready, {once:true});
+/* ---------- screens: the room is home, and every section opens on the big TV ----------
+   Each page is [address, tab label, what it shows]. Every address works as a link and with Back and Forward. */
+const SCREENS = {
+  about:      {name:'About', pages:[['about','Profile',['#about']], ['drivers','Daily drivers',['#drivers']]]},
+  background: {name:'Background', tabs:tablist},
+  research:   {name:'Research', pages:[['research','Studies',['#research .head','#studies']], ['models','3D models',['#lab']]]},
+  projects:   {name:'Projects', pages:[['projects','SaltTech',['#projects .head','#cases']], ['balatro','Balatro Assist',['#balatro']], ['photosynthesis','PHOTOSYNTHESIS',['#feature']], ['tools','GitHub tools',['#repos']]]},
+  credentials:{name:'Credentials', pages:[['credentials','Certificates & learning',['#cred']], ['scholarships','Scholarships & standing',['#cred-sch']]]},
+  playground: {name:'Playground'},
+  beyond:     {name:'Beyond', pages:[['beyond','Pageants',['.bf-top','.bf-plates','.bf-wins']], ['modeling','Modeling & more',['.bf-pair','.beyond']]]},
+  contact:    {name:'Contact'}
+};
+const $id = id => document.getElementById(id), rootEl = document.documentElement;
+const roomEl = $id('room'), scr = $id('screen'), scrBody = $id('scr-body'), scrTabs = $id('scr-tabs'), sections = [...scrBody.querySelectorAll(':scope > section')];
+{ // credentials: two groups
+  const a = $id('cred'), b = document.createElement('div'); b.id = 'cred-sch'; b.className = 'cred-grid g-sch'; a.classList.add('g-cert');
+  b.append(...a.querySelectorAll('.rank,.sch')); a.after(b);
+}
+scrTabs.append(tablist);
+document.body.append(dlg);      // outside the text-size zoom, so Close always stays on screen
+Object.entries(SCREENS).forEach(([s, S]) => {
+  if (!S.pages) return;
+  S.tabs = document.createElement('div'); S.tabs.className = 'tabs'; S.tabs.setAttribute('role', 'tablist'); S.tabs.setAttribute('aria-label', S.name);
+  S.pages.forEach(([id, label, parts]) => {
+    const p = document.createElement('div'), els = parts.map(q => document.querySelector(q)); p.className = 'page'; p.id = 'page-' + id;
+    p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'pt-' + id); els[0].before(p); p.append(...els);
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'pt-' + id; b.dataset.page = id; b.textContent = label; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id); S.tabs.append(b);
+  });
+  S.tabs.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) openTab(b.dataset.page); });
+  S.tabs.addEventListener('keydown', e => {
+    const all = [...S.tabs.children], i = all.indexOf(document.activeElement), n = {ArrowRight:(i + 1) % all.length, ArrowLeft:(i - 1 + all.length) % all.length, Home:0, End:all.length - 1}[e.key];
+    if (i < 0 || n === undefined) return; e.preventDefault(); openTab(all[n].dataset.page, true);
+  });
+  scrTabs.append(S.tabs);
+});
+
+// an address -> which screen, which page, and what to line up
+function resolve(id) {
+  if (!id || id === 'room') return {s:'room'};
+  if (TABS.some(t => t.id === id)) return {s:'background', p:id};
+  if (id === 'background') return {s:'background', p:TABS[0].id};
+  if (studies.some(c => c.id === id)) return {s:'research', p:'research', study:id};
+  if (id === 'guess' || id === 'lab') return {s:'research', p:'models'};
+  for (const [s, S] of Object.entries(SCREENS)) { if (S.pages?.some(p => p[0] === id)) return {s, p:id}; }
+  if (SCREENS[id]) return {s:id, p:id};
+  const el = $id(id), sec = el && sections.find(s => s.contains(el)), pg = el?.closest('.page');
+  if (!sec) return null;
+  return {s:sec.id === 'drivers' ? 'about' : sec.id, p:pg ? pg.id.slice(5) : sec.id, at:el};
+}
+const homeTitle = document.title, spot = {};      // spot remembers how far down each page was read
+let cur = null, lastTv = null;
+const keyOf = r => r.s + '/' + r.p;
+const pageName = r => SCREENS[r.s].pages?.find(p => p[0] === r.p)?.[1] || TABS.find(t => t.id === r.p)?.label || '';
+
+function showScreen(r, {focus = true, y = 0} = {}) {
+  if (cur && cur.s !== 'room') spot[keyOf(cur)] = scrBody.scrollTop;
+  if (dlg.open && !r.study) { dlg.quiet = true; dlg.close(); }
+  const inRoom = r.s === 'room', S = SCREENS[r.s]; cur = r;
+  rootEl.classList.toggle('in-room', inRoom); roomEl.inert = !inRoom; scr.inert = inRoom;
+  navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + r.s));
+  document.title = inRoom ? homeTitle : S.name + ' · ' + homeTitle;
+  room3d?.reset();
+  if (!inRoom) {
+    $id('scr-name').textContent = S.name; lastTv = tvLinks.find(a => a.hash === '#' + r.s) || lastTv;
+    sections.forEach(e => e.classList.toggle('off', e.id !== (r.p === 'drivers' ? 'drivers' : r.s)));
+    scrBody.querySelectorAll('.page').forEach(e => e.classList.toggle('off', !!S.pages?.some(p => 'page-' + p[0] === e.id) && e.id !== 'page-' + r.p));
+    [...scrTabs.children].forEach(t => t.classList.toggle('off', t !== S.tabs)); scrTabs.classList.toggle('off', !S.tabs);
+    if (S.pages) [...S.tabs.children].forEach(b => { const on = b.dataset.page === r.p; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); else if (S.tabs) selectTab(r.p);
+    const tab = S.tabs?.querySelector('[aria-selected=true]'); if (tab) S.tabs.scrollLeft = tab.offsetLeft - S.tabs.offsetLeft - 40;
+    scrBody.scrollTop = y; if (r.at) r.at.scrollIntoView({block:'start', behavior:'instant'});
+  }
+  if (!inRoom) requestAnimationFrame(() => scrBody.querySelectorAll('.reveal:not(.in)').forEach(e => { if (e.getClientRects().length) e.classList.add('in'); }));
+  prog(); dispatchEvent(new Event('screenchange'));
+  if (r.study && !dlg.open) openStudy(r.study);
+  else if (focus) {
+    const t = inRoom ? (lastTv || $id('room-title')) : [...scrBody.querySelectorAll('h2,h3')].find(e => e.getClientRects().length);
+    if (t) { if (!t.matches('a') && !t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({preventScroll:true}); }
   }
 }
+// changing channel: the picture fades over, swaps while covered, then fades in
+const fx = $id('chan-fx'); let phase = '', want = null, wantY = 0;
+function go(r, y = 0) {
+  want = r; wantY = y;
+  if (reduce || motionOff()) { showScreen(r, {y}); return; }
+  if (phase === 'cover') return;                      // the screen is covered already: it will open on the newest choice
+  if (phase === 'open') { showScreen(r, {y}); return; }
+  phase = 'cover'; window.sfx?.play('channel');
+  fx.querySelector('b').textContent = r.s === 'room' ? 'TV Room' : SCREENS[r.s].name; fx.classList.add('on');
+  const cover = fx.animate([{opacity:0}, {opacity:1}], {duration:220, easing:'ease-out', fill:'forwards'});
+  setTimeout(() => {
+    phase = 'open'; showScreen(want, {y:wantY});
+    const out = fx.animate([{opacity:1}, {opacity:0}], {duration:380, delay:90, easing:'ease-out', fill:'both'});
+    if (want.s !== 'room') $id('scr-tv').animate([{transform:'scale(.965)'}, {transform:'none'}], {duration:520, easing:'cubic-bezier(.22,1,.36,1)'});
+    setTimeout(() => { fx.classList.remove('on'); cover.cancel(); out.cancel(); phase = ''; }, 480);
+  }, 240);
+}
+// tabs swap in place and don't add a step to Back, so Back always leaves the screen
+function openTab(id, focus) {
+  history.replaceState(null, '', '#' + id); showScreen(resolve(id), {focus:false, y:spot[cur.s + '/' + id] || 0});
+  const b = $id((cur.s === 'background' ? 'tab-' : 'pt-') + id); if (focus) b.focus();
+  if (!motionOff()) scrBody.animate([{opacity:.25}, {opacity:1}], {duration:260, easing:'ease-out'});
+}
+let diving = 0;
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || !plainClick(e)) return;
+  const id = a.hash.slice(1);
+  if (id === 'main') { e.preventDefault(); showScreen(cur, {y:scrBody.scrollTop}); return; }
+  const r = resolve(id); if (!r) return;
+  e.preventDefault(); closeMenu(); if (diving) return;
+  if (cur.s === r.s && cur.p === r.p && !r.study) { showScreen(r); return; }
+  const open = () => { history.pushState(null, '', '#' + id); go(r); };
+  const i = cur.s === 'room' ? tvLinks.findIndex(t => t.hash === '#' + r.s) : -1;
+  if (room3d && i >= 0 && !motionOff()) { const n = diving = Date.now(); room3d.dive(i + 1, () => { if (diving === n) { diving = 0; open(); } }); } else open();   // fly to that TV first
+});
+addEventListener('popstate', () => {
+  diving = 0; const r = resolve(location.hash.slice(1)); if (!r) return;
+  if (cur.s === r.s && cur.p === r.p && !phase) { if (dlg.open && !r.study) { dlg.quiet = true; dlg.close(); (dlgFrom || document.querySelector(`[data-study="${studies[dlgAt].id}"]`))?.focus({preventScroll:true}); } else if (r.study) openStudy(r.study); return; }
+  go(r, spot[keyOf(r)] || 0);
+});
 
 const bar = document.getElementById('progress');
-const prog = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; bar.style.transform = `scaleX(${max > 0 ? h.scrollTop/max : 0})`; };
-addEventListener('scroll', prog, {passive:true}); prog();
+const prog = () => { const max = scrBody.scrollHeight - scrBody.clientHeight; bar.style.transform = `scaleX(${cur && cur.s !== 'room' && max > 4 ? scrBody.scrollTop / max : 0})`; };
+scrBody.addEventListener('scroll', prog, {passive:true});
 
-/* ---------- reveal on scroll ---------- */
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); } });
-}, {rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in') : revealObserver.observe(el));
+showScreen(resolve(location.hash.slice(1)) || {s:'room'}, {focus:location.hash.length > 1});
 }
 </script>
 <script>
@@ -2275,8 +2413,8 @@ document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in
     lab?.model(m);
   }));
   // a link to #guess opens the game
-  const toGame = () => { if (location.hash === '#guess') { box.querySelector('[data-model=shallot]').click(); const go = () => box.scrollIntoView({behavior:'instant'}); go(); if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(go, 60), {once:true}); } };
-  addEventListener('hashchange', toGame); toGame();
+  const toGame = () => { if (location.hash === '#guess') box.querySelector('[data-model=shallot]').click(); };
+  addEventListener('screenchange', toGame); toGame();
   read();
   const show = () => lab?.show(near && !document.hidden);
   const load = () => {
