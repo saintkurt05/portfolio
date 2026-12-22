@@ -33,7 +33,7 @@ Last checked: 22 December 2026. Confirm line numbers and sizes before relying on
 - Dark retro security room with 3D TVs, blue glow, and gold crown-in-shield emblem
 - The crown-and-gold pageant section with the serif type. A plain editorial version was tried and rejected as less personal.
 - Actions are Phosphor duotone icons with small labels in equal-width columns, not boxed buttons
-- One TV room, no scrolling homepage (22 Dec 2026): each TV opens its section on the big screen, "Back to TV Room" stays at the top left, long sections use tabs, and only the inside of a screen scrolls. Screens, tabs and addresses live in `SCREENS` in index.html.
+- One TV room, no scrolling homepage. One central TV with eight 3D objects on shelves, four each side (23 Dec 2026): Projects robotic arm, Research microscope, About ID card, Playground controller, Contact envelope, Background cap and diploma, Credentials medal, Beyond crown. Each object opens its section on the big screen, "Back to TV Room" stays at the top left, long sections use tabs, and only the inside of a screen scrolls. Screens, tabs and addresses live in `SCREENS` in index.html.
 - Type (chosen 22 Dec 2026): Martian Mono for headings (terminal), Pixelify Sans for the game, Barlow Condensed italic for Strava, Bodoni Moda for pageants, Plus Jakarta Sans for reading text
 - Cybersecurity stays the main identity; pageantry and modeling support it
 - Light and dark themes, smooth transitions, sounds off until chosen

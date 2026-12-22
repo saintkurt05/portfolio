@@ -3,6 +3,8 @@
 `lab3d.js`, in the folder above, is generated from the sources here. Don't edit it by hand.
 
 - `room3d.src.js`: the 3D room on the home screen
+- `icons3d.src.js`: the eight objects on the shelves around the main TV
+- `sprite.src.js`: draws `img/room-objects.webp`, the picture of those objects shown before the 3D loads or where it can't run. It isn't part of `lab3d.js`; redraw it if the objects change
 - `lab3d.src.js`: the 3D lab demos
 - `salt3d.src.js`: the 3D salt harvester
 - `entry.js`: joins the three together

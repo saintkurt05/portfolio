@@ -1,11 +1,12 @@
 // The 3D TV room on the front page. Built with three.js and bundled into lab3d.js.
 //
 // The page's HTML decides where every screen goes and holds all the text and links.
-// This file builds a TV around each of those boxes and keeps the HTML pinned to its screen,
-// so text stays sharp and every TV is a normal link. 1 unit here = 100 px on the page.
+// This file builds the main TV and, around it, a shelf with an object above each section's label.
+// The HTML stays pinned in place, so text stays sharp and every object is a normal link. 1 unit here = 100 px on the page.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { makeIcons } from './icons3d.src.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), D2R = Math.PI / 180;
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .5, metalness: .1, ...o });
@@ -22,8 +23,8 @@ const pin = (w, h, [a, b, c, d]) => {
   return `matrix3d(${[(b[0] - a[0] + g * b[0]) / w, (b[1] - a[1] + g * b[1]) / w, 0, g / w, (d[0] - a[0] + k * d[0]) / h, (d[1] - a[1] + k * d[1]) / h, 0, k / h, 0, 0, 1, 0, a[0], a[1], 0, 1].map(n => +n.toFixed(7)).join()})`;
 };
 
-window.KurtRoom = function (cv, { screens, phone, still = false, onLamp, onSay, onFx, onFail }) {
-  // screens: [{el, main, accent}], the first one is the main TV
+window.KurtRoom = function (cv, { screens, phone, photo, still = false, onLamp, onSay, onFx, onFail }) {
+  // screens: [{el, main, accent, icon}], the first one is the main TV; icon names an object in icons3d.src.js, shown on a shelf where the page's .ico box is
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: phone ? 'default' : 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, phone ? 1.75 : 2)); renderer.toneMapping = THREE.NeutralToneMapping;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, .05, 80); let FOV = 34;
@@ -58,6 +59,9 @@ window.KurtRoom = function (cv, { screens, phone, still = false, onLamp, onSay, 
   let W = 0, H = 0, D = 10, props = null, light = false;
   const sets = screens.map(s => ({ ...s, g: new THREE.Group(), hov: 0, want: 0, base: new THREE.Color(s.main ? '#1d3250' : '#1c2f47'), hot: new THREE.Color('#2d5782'), bezel: mat('#0a0f16', { roughness: .4 }), glass: new THREE.MeshBasicMaterial({ map: glassTex, toneMapped: false }), led: new THREE.MeshBasicMaterial({ toneMapped: false }), glow: glowMat(s.main) }));
   sets.forEach(s => scene.add(s.g));
+  const icons = makeIcons(scene.environment, { photo, onReady: () => { if (W && !raf) place(); } });
+  sets.forEach((s, i) => { if (!icons[s.icon]) return; const [o, rot] = icons[s.icon], bb = new THREE.Box3(); o.rotation.set(...rot); o.updateMatrixWorld(true); bb.setFromObject(o, true); s.ob = { o, rot, i, bb, box: s.el.querySelector('.ico'), hold: new THREE.Group(), t: 0 }; });
+  const shelf = mat('#35577f', { roughness: .36, metalness: .45 });
   const furniture = new THREE.Group(), wires = new THREE.Group(), pulses = []; scene.add(furniture, wires);
   const clear = g => { g.traverse(o => o.geometry?.dispose()); g.clear(); };
 
@@ -77,17 +81,23 @@ window.KurtRoom = function (cv, { screens, phone, still = false, onLamp, onSay, 
     const wallZ = -D - 3.2, wide = (D + 3.2) / D, fy = -H / 200 * 1.08;
     wall.scale.set(W / 100 * wide * 1.5, H / 100 * wide * 1.5, 1); wall.position.set(0, 0, wallZ); floor.scale.set(W / 100 * wide * 1.5, 14, 1); floor.position.set(0, fy, wallZ + 7);
     for (const s of sets) {
-      const el = s.el; s.w = el.offsetWidth; s.h = el.offsetHeight; s.left = el.offsetLeft; s.top = el.offsetTop; clear(s.g);
+      const el = s.el; s.w = el.offsetWidth; s.h = el.offsetHeight; s.left = el.offsetLeft; s.top = el.offsetTop; s.ob?.hold.remove(s.ob.o); clear(s.g);
       const w = s.w / 100, h = s.h / 100, b = (parseFloat(getComputedStyle(el).getPropertyValue('--bz')) || 10) / 100, cx = (s.left + s.w / 2 - W / 2) / 100, cy = (H / 2 - s.top - s.h / 2) / 100, d = s.main ? .34 : .24;
-      s.at = V(cx, cy, -D); s.turn = s.main || W < 900 ? 0 : -Math.sign(cx) * 13 * D2R;
+      s.at = V(cx, cy, -D); if (!s.main) continue;
       s.g.add(box(w + 2 * b, h + 2 * b, d, shell, 0, 0, -d / 2 - .012, Math.min(.2, b * 1.7)), box(w * .8, h * .8, d * 1.3, shell, 0, 0, -d * 1.4, .16), box(w + b * .5, h + b * .5, .05, s.bezel, 0, 0, -.026, b * .9), mesh(new THREE.PlaneGeometry(w, h), s.glass), box(s.main ? .26 : .16, .028, .01, s.led, 0, -h / 2 - b * .62, .0, .004));
       if (s.main) s.g.add(box(w + b * .5 + .045, h + b * .5 + .045, .05, trim, 0, 0, -.032, b));
       s.g.add(mesh(new THREE.PlaneGeometry(w * 1.5 + .6, h * 1.6 + .6), shadowMat, 0, -.25, -1.6), mesh(new THREE.PlaneGeometry(w + (s.main ? 2.6 : 1.5), h + (s.main ? 2.2 : 1.5)), s.glow, 0, 0, -d * 2.2));
     }
-    // network traces from the main TV to every side TV, each with one small signal
-    clear(wires); pulses.length = 0; { const m = sets[0], mx = m.w / 200, my = m.h / 200, zz = -D - .3; sets.slice(1).forEach((s, i) => {
-      const a = s.at, pts = W < 900 ? [V(a.x, m.at.y - my, zz), V(a.x, a.y + s.h / 200, zz)] : (() => { const q = Math.sign(a.x), x0 = m.at.x + q * mx, x1 = a.x - q * s.w / 200, dy = [.45, .15, -.15, -.45][i >> 1], mid = (x0 + x1) / 2; return [V(x0, a.y - dy, zz), V(mid - q * .12, a.y - dy, zz), V(mid + q * .12, a.y, zz), V(x1, a.y, zz)]; })();
-      wires.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat)); if (W >= 900) wires.add(mesh(new THREE.SphereGeometry(.035, 12, 8), nodeMat, pts[1].x, pts[1].y, zz));
+    // each section: a slim shelf where the page keeps a space for it, with the object standing on top
+    for (const s of sets) { const { g, ob } = s, w = s.w / 100, h = s.h / 100; if (!ob) continue; const b = ob.box, bw = b.offsetWidth / 100, bh = b.offsetHeight / 100, n = Math.min(bw, bh); ob.n = n; ob.hold.clear(); if (n < .1) continue;
+      const x = b.offsetLeft / 100 + bw / 2 - w / 2, y = h / 2 - b.offsetTop / 100 - bh, th = Math.max(.045, n * .075), z = n * .5, sw = Math.min(bw, n * 1.9), dp = n * .9; ob.th = th; ob.sy = y + th / 2;
+      ob.k = Math.min((n - th) * .97 / (ob.bb.max.y - ob.bb.min.y), Math.min(bw, n * 1.2) / (ob.bb.max.x - ob.bb.min.x)); ob.hold.position.set(x - (s.at.x + x) / D * z, y - (s.at.y + y) / D * z, z);     // moved in a little, so standing nearer doesn't shift it on the page
+      const sh = mesh(new THREE.PlaneGeometry(n * 1.35, n * .85), shadowMat, 0, th + .003, 0); sh.rotation.x = -Math.PI / 2; s.glow.opacity = 0;
+      ob.hold.add(box(sw, th, dp, shelf, 0, th / 2, 0, .02), box(sw * .97, Math.max(.012, th * .24), .012, s.led, 0, th / 2, dp / 2, .004), sh, ob.o, mesh(new THREE.PlaneGeometry(n * 2.5, n * 2.1), s.glow, 0, n * .5, -dp * .6)); g.add(ob.hold); }
+    // network traces from the main TV to every shelf, each with one small signal
+    clear(wires); pulses.length = 0; { const m = sets[0], mx = m.w / 200, my = m.h / 200, zz = -D - .3; if (W >= 900) sets.slice(1).forEach((s, i) => {
+      const a = V(s.at.x, s.at.y + (s.ob?.sy || 0), 0), pts = (() => { const q = Math.sign(a.x), x0 = m.at.x + q * mx, x1 = a.x - q * Math.min(s.w / 200, (s.ob?.n || 1) * .95), dy = [.45, .15, -.15, -.45][i >> 1], mid = (x0 + x1) / 2; return [V(x0, a.y - dy, zz), V(mid - q * .12, a.y - dy, zz), V(mid + q * .12, a.y, zz), V(x1, a.y, zz)]; })();
+      wires.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat)); wires.add(mesh(new THREE.SphereGeometry(.035, 12, 8), nodeMat, pts[1].x, pts[1].y, zz));
       const p = mesh(new THREE.SphereGeometry(.045, 12, 8), pulseMat); p.visible = false; wires.add(p); pulses.push({ p, pts });
     }); }
     // console under the main TV, only where the page leaves room for it
@@ -112,10 +122,14 @@ window.KurtRoom = function (cv, { screens, phone, still = false, onLamp, onSay, 
 
   // ---- drawing: only while something moves
   let raf = 0, last = 0, shown = false, px = 0, py = 0, cx = 0, cy = 0, back = 0, dive = null, beat = 0, timer = 0; const p3 = V(0, 0, 0);
+  const pose = s => {      // resting angle, a turn towards you on hover, a slow sway that fades out, and a small nod when a signal arrives
+    const b = s.ob, h = still ? 0 : s.hov, sway = Math.sin(b.t * 1.9) * Math.max(0, 1 - b.t / 7) * .3 * h, nod = beat && !still ? Math.sin(Math.min(1, Math.max(0, beat * 1.5 - (b.i - 1) % 3 * .2 - .55) * 1.6) * Math.PI) : 0;
+    b.o.rotation.set(b.rot[0], b.rot[1] * (1 - h * 1.2) + sway + nod * .3 * -Math.sign(b.rot[1]), b.rot[2]); b.o.scale.setScalar(b.k * (1 + h * .07)); b.o.position.set(0, b.th - b.bb.min.y * b.k * (1 + h * .07) + h * b.n * .035, 0);
+  };
   const place = () => {
     const e = dive ? ease(dive.p) : 0; cam.position.set(cx * .22, cy * .12, -back * 1.4); cam.quaternion.identity();
-    for (const s of sets) { s.g.position.copy(s.at); s.g.position.z += s.hov * .22; s.g.rotation.y = s.turn * (1 - s.hov * .35); s.glass.color.copy(s.base).lerp(s.hot, s.hov); s.bezel.color.copy(bezelC).lerp(blue, s.main ? 0 : s.hov * .9); s.led.color.set(s.accent || s.main ? '#f5c542' : '#4aa8ff'); s.glow.opacity = s.main ? (light ? .3 : .42) : s.hov * (light ? .6 : .7); s.g.updateMatrixWorld(); }
-    if (dive) { const s = dive.s, fill = Math.max(.9, Math.min(s.w / 100 / cam.aspect, s.h / 100) / 2 / Math.tan(FOV / 2 * D2R)), goal = s.g.localToWorld(V(0, 0, fill)); cam.position.lerp(goal, e); cam.quaternion.slerp(s.g.quaternion, e); }
+    for (const s of sets) { s.g.position.copy(s.at); s.glass.color.copy(s.base).lerp(s.hot, s.hov); s.bezel.color.copy(bezelC).lerp(blue, s.main ? 0 : s.hov * .9); s.led.color.set(s.accent || s.main ? '#f5c542' : '#4aa8ff').multiplyScalar(s.main ? 1 : .72 + s.hov * .28); s.glow.opacity = s.main ? (light ? .3 : .42) : s.hov * (light ? .3 : .38); if (s.ob?.n) pose(s); s.g.updateMatrixWorld(); }
+    if (dive) { const s = dive.s, fill = Math.max(.9, Math.min(s.w / 100 / cam.aspect, s.h / 100) / 2 / Math.tan(FOV / 2 * D2R)), goal = s.ob ? s.ob.hold.localToWorld(V(0, s.ob.n * .5, s.ob.n * 2.2)) : s.g.localToWorld(V(0, 0, fill)); cam.position.lerp(goal, e); cam.quaternion.slerp(s.g.quaternion, e); }
     cam.updateMatrixWorld(); lock.children[0] && (shackle.position.y = .3 + openT * .08, shackle.rotation.y = openT * 1.1);
     for (const s of sets) {
       const quad = []; let behind = false;
@@ -129,11 +143,11 @@ window.KurtRoom = function (cv, { screens, phone, still = false, onLamp, onSay, 
   const step = (v, to, k, eps = .002) => Math.abs(to - v) < eps ? to : v + (to - v) * k;
   const frame = now => {
     raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; const k = 1 - Math.exp(-dt * 9), slow = 1 - Math.exp(-dt * 4.5);
-    cx = step(cx, px, slow); cy = step(cy, py, slow); back = step(back, 0, slow); openT = step(openT, open, k); sets.forEach(s => { s.hov = step(s.hov, s.want, k); });
+    cx = step(cx, px, slow); cy = step(cy, py, slow); back = step(back, 0, slow); openT = step(openT, open, k); sets.forEach(s => { s.hov = step(s.hov, s.want, k); if (s.ob) s.ob.t = s.want || s.hov ? s.ob.t + dt : 0; });
     if (dive && dive.p < 1) dive.p = Math.min(1, Math.max(0, now - dive.t0) / 600);
     if (beat) { beat = Math.min(1, beat + dt / 1.7); pulses.forEach((q, i) => { const t = beat * 1.5 - (i % 3) * .2; q.p.visible = t > 0 && t < 1; if (q.p.visible) { const n = q.pts.length - 1, f = ease(t) * n, j = Math.min(n - 1, f | 0); q.p.position.lerpVectors(q.pts[j], q.pts[j + 1], f - j); } }); if (beat === 1) { beat = 0; pulses.forEach(q => { q.p.visible = false; }); } }
     place(); if (dive && dive.p > .72) land();
-    if (shown && (beat || cx !== px || cy !== py || back || openT !== open || sets.some(s => s.hov !== s.want) || (dive && dive.p < 1))) raf = requestAnimationFrame(frame);
+    if (shown && (beat || cx !== px || cy !== py || back || openT !== open || sets.some(s => s.hov !== s.want || (s.ob && s.want && s.ob.t < 7)) || (dive && dive.p < 1))) raf = requestAnimationFrame(frame);
   };
   const settle = () => { beat = 0; pulses.forEach(q => { q.p.visible = false; }); cx = px = cy = py = back = 0; openT = open; sets.forEach(s => { s.hov = s.want; }); };
   const kick = () => { if (!W) return; if (still) { settle(); place(); } else if (shown && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
@@ -142,7 +156,7 @@ window.KurtRoom = function (cv, { screens, phone, still = false, onLamp, onSay, 
   const tick = () => { clearTimeout(timer); if (shown && !still) timer = setTimeout(() => { if (!dive && W) { beat = .001; kick(); } tick(); }, 5200); };
   const theme = l => {
     light = l; [wallMat.map, floorMat.map] = shades[+l]; wallMat.needsUpdate = floorMat.needsUpdate = true; scene.environmentIntensity = l ? .75 : .45; hemi.intensity = l ? 1.5 : .9; key.intensity = l ? 1.8 : 1.5;
-    shadowMat.opacity = l ? .4 : .8; bulb.color.set(l ? '#fff3c9' : '#5b564a'); beam.opacity = l ? .28 : 0; lineMat.opacity = l ? .75 : .5; lineMat.color.set(l ? '#2f7fc4' : '#4aa8ff'); if (build()) place();
+    shadowMat.opacity = l ? .4 : .8; bulb.color.set(l ? '#fff3c9' : '#5b564a'); beam.opacity = l ? .28 : 0; lineMat.opacity = l ? .75 : .5; lineMat.color.set(l ? '#2f7fc4' : '#4aa8ff'); icons.mats.forEach(m => { m.envMapIntensity = l ? 1.15 : .95; }); if (build()) place();
   };
 
   // ---- pointer: a slight shift with the mouse, plus the two objects. No dragging.
