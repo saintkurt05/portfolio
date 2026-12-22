@@ -1,4 +1,4 @@
-// The eight collectible-style objects around the main TV, one for each section, each made to stand on a shelf.
+// The eight collectible-style objects around the main TV, one for each section, each made to stand on a pedestal.
 // Each is about 1 unit wide. Parts that share a material are merged, so an object costs only a few draw calls.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
