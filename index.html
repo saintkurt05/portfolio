@@ -1589,7 +1589,6 @@ const quakescape = {
 Object.assign(research, {tone:'t-life', area:'Life Science', short:'Shallot-derived quercetin', size:'Five students', myRole:'Co-lead',
   question:'Could quercetin from shallots be a research candidate for systemic lupus erythematosus, judged by its predicted binding, pharmacokinetics and laboratory activity?',
   key:['92.78%','anti-inflammatory inhibition, fresh shallot skin (in vitro)']});
-salttech.short = 'SaltTech'; salttech.poster = {full:'img/posters/salttech.webp', thumb:'img/posters/salttech-thumb.webp'};
 seatrack.poster = {full:'img/posters/seatrack.webp', thumb:'img/posters/seatrack-thumb.webp'};
 research.poster = {full:'img/posters/quercetin.webp', thumb:'img/posters/quercetin-thumb.webp', note:'The findings are computational and in vitro only. They don’t show that quercetin treats lupus.'};
 const studies = [seatrack, research, quakescape];
@@ -1696,7 +1695,7 @@ const posterBox = c => c.poster ? `<figure class="poster">
 document.getElementById('cases').innerHTML = `
   <article class="case robotics reveal" id="${salttech.id}" aria-labelledby="${salttech.id}-title">
     ${caseHead(salttech)}
-    ${caseBody(salttech).replace(/<\/div>\s*$/, `<section><h4>Research poster</h4>${posterBox(salttech)}</section></div>`)}
+    ${caseBody(salttech)}
     <aside class="case-side" aria-label="Recognition and reported results">
       ${awardTag(salttech)}
       <div class="salt3d" id="salt3d"><div class="case-art"><svg class="flat" viewBox="0 0 360 230" role="img" aria-labelledby="s-art"><title id="s-art">Blueprint-style top view of the SaltTech robot: a wedge and spiral brush at the front, two motors, an Arduino board and a Bluetooth module.</title>
