@@ -15,6 +15,8 @@
 
 A paper with an empty `contributions` list is a draft. You see it on your computer, but its page and PDF are never uploaded.
 
+To keep a finished paper off the site for now, add `hold: true,` to its block. Delete that line to publish it.
+
 ## Use a subdomain, such as research.yourdomain.com
 
 The papers already work at `kurt-encarnacion.pages.dev/research/`. A subdomain needs a domain you own; you can't add one to a `pages.dev` address.

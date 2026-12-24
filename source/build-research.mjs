@@ -22,9 +22,9 @@ for (const p of papers) {
   if (!existsSync(join(root, p.pdf))) { console.error(`${p.pdf} is missing`); process.exit(1); }
   if (statSync(join(root, p.pdf)).size > 25e6) { console.error(`${p.pdf} is over Cloudflare’s 25 MB limit`); process.exit(1); }
 }
-const shown = papers.filter(p => !live || p.contributions.length), held = papers.filter(p => !p.contributions.length);
+const ready = p => p.contributions.length && !p.hold, shown = papers.filter(p => !live || ready(p)), held = papers.filter(p => !ready(p));
 const role = p => `<p class="ms-role${p.badge ? ' tag' : ''}">${esc(p.role)}</p>`;
-const mine = p => p.contributions.length ? list(p.contributions) : '<p class="ms-todo">Draft: add your contributions in manuscripts.js. This paper won’t be uploaded until you do.</p>';
+const mine = p => p.contributions.length ? list(p.contributions) + (p.hold ? '<p class="ms-todo">On hold: only you can see this paper. It won’t be uploaded until you remove its hold line in manuscripts.js.</p>' : '') : '<p class="ms-todo">Draft: add your contributions in manuscripts.js. This paper won’t be uploaded until you do.</p>';
 
 // one paper in a list; up is the way back to the main folder, here is the way to the research folder
 const row = (p, up, here, h) => `<article class="ms-row r">
@@ -114,7 +114,7 @@ if (sub) {
   if (!h.includes(a) || !h.includes(b)) { console.error('index.html has lost its research markers'); process.exit(1); }
   writeFileSync(file, h.slice(0, h.indexOf(a) + a.length) + '\n    ' + shown.map(p => row(p, '', 'research/', 'h3')).join('\n    ') + '\n    ' + h.slice(h.indexOf(b)));
   if (live) for (const p of held) rmSync(join(out, p.pdf), {force: true});
-  writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'research/', ...papers.filter(p => p.contributions.length).map(p => `research/${p.slug}/`)].map(u => `  <url><loc>${HOME}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+  writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'research/', ...papers.filter(ready).map(p => `research/${p.slug}/`)].map(u => `  <url><loc>${HOME}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
 if (sub) for (const p of held) rmSync(join(out, p.pdf), {force: true});
-console.log(`${shown.length} research pages built`); for (const p of held) console.log(live ? `Left out: ${p.name} (no contributions added yet)` : `Draft: ${p.name} needs your contributions before it can go live`);
+console.log(`${shown.length} research pages built`); for (const p of held) console.log(live ? `Left out: ${p.name} (${p.hold ? 'on hold' : 'no contributions added yet'})` : `Not live: ${p.name} ${p.hold ? 'is on hold' : 'needs your contributions'}`);

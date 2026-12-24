@@ -9,10 +9,12 @@
 //
 // badge: true shows your role as a solid blue tag.
 //
+// hold: true keeps a paper on your computer only. Delete that line when it's ready to go live.
 // A paper with an empty contributions list is a draft: you see it on your computer, but it is never uploaded.
 module.exports = [
   {
     slug: 'seatrack',
+    hold: true,   // waiting for the corrected reference list. Replace manuscripts/seatrack.pdf using add-paper.sh, then delete this line
     name: 'SEATRACK',
     title: 'SEATRACK: An Automated Classroom Attendance System Integrating Force-Sensitive Resistors (FSR) for Seat Occupancy Detection and RFID-Based Student Identification with Arduino Data Logging',
     year: '2026', date: 'February 2026', field: 'Engineering', type: 'Grade 12 capstone',
