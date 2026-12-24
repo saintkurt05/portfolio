@@ -27,7 +27,7 @@ const role = p => `<p class="ms-role${p.badge ? ' tag' : ''}">${esc(p.role)}</p>
 const mine = p => p.contributions.length ? list(p.contributions) + (p.hold ? '<p class="ms-todo">On hold: only you can see this paper. It won’t be uploaded until you remove its hold line in manuscripts.js.</p>' : '') : '<p class="ms-todo">Draft: add your contributions in manuscripts.js. This paper won’t be uploaded until you do.</p>';
 
 // one paper in a list; up is the way back to the main folder, here is the way to the research folder
-const row = (p, up, here, h) => `<article class="ms-row r">
+const row = (p, up, here, h) => `<article class="ms-row r" data-spot>
       <div class="ms-stat"><b>${esc(p.stat[0])}</b><span>${esc(p.stat[1])}</span></div>
       <div class="ms-main"><p class="m">${esc(p.year)} <i aria-hidden="true">/</i> ${esc(p.field)} <i aria-hidden="true">/</i> ${esc(p.type)}</p><${h}><a href="${here}${p.slug}/">${esc(p.name)}</a></${h}><p class="ms-full">${esc(p.title)}</p><p class="ms-sum">${esc(p.summary)}</p>${p.note ? `<p class="ms-note">${esc(p.note)}</p>` : ''}</div>
       <div class="ms-mine"><p class="m">My role</p>${role(p)}${mine(p)}<div class="ms-act"><a class="ms-btn pri" href="${here}${p.slug}/">Read manuscript<span class="sr">: ${esc(p.name)}</span>${go}</a><a class="ms-btn" href="${up}${p.pdf}" download>Download PDF<span class="sr">: ${esc(p.name)}</span></a></div></div>
@@ -53,6 +53,7 @@ ${icon}
 <link rel="preload" href="${up}fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${theme}">
 <link rel="stylesheet" href="${up}research.css">
+<link rel="stylesheet" href="${up}motion.css">
 ${script ? `<script type="module" src="${up}research.js"></script>\n` : ''}</head>
 <body class="paper">
 <a class="skip" href="#main">Skip to content</a>
@@ -88,7 +89,7 @@ shown.forEach((p, n) => {
 <div class="ms-grid">
 <aside class="ms-side" aria-labelledby="mine">
   <section class="ms-box"><h2 id="mine">My contributions</h2>${role(p)}${mine(p)}</section>
-  <section><h3>Outcome</h3><p class="ms-big"><b>${esc(p.stat[0])}</b> ${esc(p.stat[1])}</p>${list(p.outcomes)}${p.note ? `<p class="ms-note">${esc(p.note)}</p>` : ''}</section>
+  <section><h3>Outcome</h3><p class="ms-big"><b>${esc(p.stat[0])}</b> ${esc(p.stat[1])}</p>${p.finding ? `<p class="ms-find">${esc(p.finding)}</p>` : ''}${list(p.outcomes)}${p.note ? `<p class="ms-note">${esc(p.note)}</p>` : ''}</section>
   <section><h3>How the team did it</h3>${list(p.method)}</section>
   <section><h3>Tools the team used</h3>${list(p.tools, ' class="ms-chips"')}</section>
   <section><h3>Authors</h3><p>${p.authors.map(a => a.startsWith('Kurt') ? `<strong>${esc(a)}</strong>` : esc(a)).join(', ')}</p><p>Research adviser: ${esc(p.adviser)}</p></section>
@@ -107,7 +108,7 @@ ${shown.length > 1 ? `<a class="ms-next" href="../${next.slug}/"><span class="m"
 });
 
 if (sub) {
-  for (const f of ['fonts', 'manuscripts', 'pdfjs', 'research.css', 'research.js']) cpSync(join(root, f), join(out, f), {recursive: true, filter: s => !s.endsWith('.DS_Store')});
+  for (const f of ['fonts', 'manuscripts', 'pdfjs', 'research.css', 'motion.css', 'research.js']) cpSync(join(root, f), join(out, f), {recursive: true, filter: s => !s.endsWith('.DS_Store')});
   writeFileSync(join(out, '_headers'), `/*\n  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/manuscripts/*\n  ! Content-Security-Policy\n`);
 } else {
   const file = join(out, 'index.html'), a = '<!-- research:start -->', b = '<!-- research:end -->', h = readFileSync(file, 'utf8');

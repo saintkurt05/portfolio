@@ -114,7 +114,7 @@ h2,.d{font:400 clamp(35px,3.4vw,54px)/1.06 var(--disp);letter-spacing:-.01em;tex
 .work article{position:relative;display:flex;flex-direction:column}
 .cover::after{content:"";position:absolute;inset:0;z-index:1}
 .cta2{position:relative;z-index:2;display:flex;gap:26px;margin-top:auto;padding-top:8px}
-.cta2 a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#fff;transition:color .2s}.cta2 a:hover{color:#60a5fa}.cta2 a:last-child{color:#60a5fa}.cta2 .i{width:18px;height:18px}.cta2 a:hover .i{transform:translateX(4px)}
+.cta2 a{min-width:44px;display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#fff;transition:color .2s}.cta2 a:hover{color:#60a5fa}.cta2 a:last-child{color:#60a5fa}.cta2 .i{width:18px;height:18px}.cta2 a:hover .i{transform:translateX(4px)}
 .also{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;margin-top:clamp(28px,3vw,44px);padding-top:20px;border-top:1px solid var(--line)}.also a{color:#fff;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:4px}
 .pic{position:relative;aspect-ratio:1.66;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:border-color .3s,box-shadow .4s}
 .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -202,8 +202,6 @@ h2,.d{font:400 clamp(35px,3.4vw,54px)/1.06 var(--disp);letter-spacing:-.01em;tex
 footer a{color:#fff;text-decoration:underline;text-underline-offset:4px;padding:10px 0;margin:-10px 0}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:22px var(--pad) 28px;border-top:1px solid var(--line)}
 
-.js .r{opacity:0;transform:translateY(20px)}
-.js .r.in{opacity:1;transform:none;transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 
 @media(max-width:1100px){
   .band{grid-template-columns:1fr 1fr}.band>.quote{grid-column:1/-1;padding-left:var(--pad)}
@@ -242,24 +240,40 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
   .hero{grid-template:minmax(330px,1fr) auto/minmax(0,1.5fr) minmax(0,1fr)}.corner{align-self:end;margin:0 var(--pad) 0 0}.me{grid-column:1/-1}
 }
 @media(max-width:820px){.hero{--n:110px}}
+@media(max-width:559px){.hero{grid-template-rows:minmax(268px,1fr) auto auto}.intro .acts{margin-top:14px}.intro .acts .cta{flex:1 1 0;justify-content:center;padding:0 8px;white-space:nowrap}}
 
-/* small effects; the matching code is at the end of site.js */
-body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opacity:.03;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-[data-x]{position:relative;-webkit-text-fill-color:transparent}   /* the real words stay in place, so nothing moves while the overlay scrambles */
-[data-x]::after{content:attr(data-x);content:attr(data-x) / "";position:absolute;left:0;top:0;width:max-content;white-space:pre;pointer-events:none;-webkit-text-fill-color:currentColor}
-.spot{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s}.work .spot{inset:-9px}.lit>.spot{opacity:1}
-.tool{position:relative}
-.spot::before,.spot::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,.12),transparent 70%)}
-.spot::after{padding:1px;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(96,165,250,.7),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.lid{transform-style:preserve-3d}
+/* what's inside: the exploded views. The stage itself is in motion.css */
+#inside{border-bottom:1px solid var(--line)}
+.js #inside:not(.no3d) .in-stage.in-stage{background:radial-gradient(60% 60% at 58% 48%,#10275c,#0a1226 55%,#070707 100%)}
+.in-copy{top:calc(72px + clamp(36px,3.6vw,60px));width:34%}
+.in-copy p{max-width:38ch;margin-top:14px}
+.in-pick{margin-top:20px}
+.in-foot{bottom:32px}.in-foot .btn[aria-label]{width:46px;padding:0}
+.in-stage .in-note{padding:0 var(--pad);font-size:14px}
+.js #inside:not(.no3d) .in-note{position:absolute;z-index:2;right:0;bottom:44px;text-align:right}
+.in-flat{padding:0 var(--pad)}.in-flat img{width:100%;max-width:900px;margin:20px 0}
+html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
+@media(max-width:1240px){
+  .in-foot{bottom:calc(46px + env(safe-area-inset-bottom))}.js #inside:not(.no3d) .in-note{left:0;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));font-size:13px;text-align:left}
+}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cta.alt{border:1px solid var(--blue);background:rgb(11 31 77/.82)}.cta.alt:hover{background:var(--royal)}
+.cta .i{width:17px;height:17px;margin-left:12px}
+.work article{--spot-out:9px}
+@media(max-width:820px){
+  .in-copy{top:126px;width:100%}.in-copy h2{font-size:38px}.in-copy p{max-width:44ch;margin-top:8px;font-size:15px;line-height:1.45}.in-pick{margin-top:12px}
+}
+@media(max-width:360px){.cta2{gap:14px}.cta2 a{gap:8px}.in-copy p{display:none}.in-foot{gap:8px}.in-foot .btn{padding:0 11px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,::before,::after{animation:none!important;transition:none!important}
-  .js .r{opacity:1;transform:none}
+  .move-only{display:none}.calm-only{display:inline}
 }
 </style>
 <link rel="stylesheet" href="widgets.css">
 <link rel="stylesheet" href="research.css">
+<link rel="stylesheet" href="popups.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -281,20 +295,21 @@ body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opa
 <header class="nav m">
   <a class="brand" href="#top"><b>Kurt Encarnacion</b>Information Security student</a>
   <nav aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="#try">Demos</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-  <a class="cta" href="files/Kurt-Encarnacion-Resume.pdf" download>Resume<span class="sr"> (download PDF)</span></a>
+  <a class="cta" href="files/Kurt-Encarnacion-Resume.pdf" download data-magnet data-scramble>Resume<span class="sr"> (download PDF)</span></a>
 </header>
 
 <main id="main">
-<section class="hero" id="top" aria-labelledby="name">
+<section class="hero" id="top" data-spot="hero" aria-labelledby="name">
   <div class="word" aria-hidden="true"><svg viewBox="3.8 0 359.7 87.5" preserveAspectRatio="none"><defs><linearGradient id="portfolioFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="87.5"><stop offset="0" stop-color="#3b82f6" stop-opacity=".9"/><stop offset=".55" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><text id="word" x="0" y="86.7">PORTFOLIO</text></svg></div>
   <figure class="me"><img src="img/kurt.webp" width="900" height="1198" alt="Portrait of Kurt Encarnacion, arms folded on a table" fetchpriority="high"></figure>
   <div class="intro">
-    <a class="avail m" href="#contact"><span class="dot" aria-hidden="true"></span>Open for internships<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    <a class="avail m" href="#contact" data-magnet data-scramble><span class="dot" aria-hidden="true"></span>Open for internships<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
     <p class="hello">Hello, I’m</p>
     <h1 class="d" id="name">Kurt<br>Encarnacion</h1>
     <p class="role">Information Security Student</p>
     <p class="cred m">BS Information Security @ De La Salle University • <span>Jonathan M. Sterling Scholar</span></p>
     <p class="bio">Student, builder and researcher. I believe rejection is redirection. Every setback is fuel to build smarter and push harder.</p>
+    <div class="acts m"><a class="cta" href="#work" data-magnet data-scramble>Explore work</a><a class="cta alt" href="files/Kurt-Encarnacion-Resume.pdf" download data-magnet data-scramble>Download résumé</a></div>
   </div>
   <div class="corner">
     <p class="tag"><span class="ring"><svg class="i star" aria-hidden="true"><use href="#star"/></svg></span>I build things you can test.</p>
@@ -310,12 +325,12 @@ body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opa
 <section class="pro" id="work" aria-labelledby="h-work">
   <div class="top r"><h2 id="h-work">Selected projects</h2><i></i><a class="t m" href="#security">Cybersecurity so far <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
   <div class="work">
-    <article class="r"><div class="pic"><img src="img/salttech.webp" alt="3D model of the SaltTech robot" loading="lazy"></div><div class="cap"><b>01</b><div><h3><a class="cover" href="#salttech">SaltTech</a></h3><p class="m">Salt-harvesting robot</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Main Proponent. I led the concept and research, wrote the Arduino code and built the robot.</strong> It recovered 80.58% of the salt on average over five trials. 3rd place, Robotics team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#salttech">Details<span class="sr">: salttech</span></a><a href="#robot">Drive the robot <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
-    <article class="r"><div class="pic"><img src="img/seatrack.webp" alt="3D model of the SEATRACK chair with a card reader" loading="lazy"></div><div class="cap"><b>02</b><div><h3><a class="cover" href="#seatrack">SEATRACK</a></h3><p class="m">Attendance system</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Project leader and main idea, code by Sean Michael S. Caguiwa.</strong> Seat sensors and RFID recorded 98.33% of expected entries correctly. Best Capstone Project, Grade 12 STEM.</p><div class="cta2 m"><a href="#seatrack">Details<span class="sr">: seatrack</span></a><a href="#chair">Try the chair <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
-    <article class="r"><div class="pic"><img src="img/quakescape.webp" alt="3D school floor with an evacuation route" loading="lazy"></div><div class="cap"><b>03</b><div><h3><a class="cover" href="#quakescape">QuakEscape</a></h3><p class="m">Evacuation planner</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-led with Sean Michael S. Caguiwa, the lead programmer, with AI help.</strong> Routes weigh smoke and crowding, not only distance. The 3D demo uses a made-up floor.</p><div class="cta2 m"><a href="#quakescape">Details<span class="sr">: quakescape</span></a><a href="#planner">Try the planner <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
-    <article class="r"><div class="pic"><img src="img/quercetin.webp" alt="3D model of the quercetin molecule" loading="lazy"></div><div class="cap"><b>04</b><div><h3><a class="cover" href="#quercetin">Shallot quercetin study</a></h3><p class="m">Life science research</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-lead, team of five.</strong> Computer modeling and lab tests for lupus research. Early findings, not a treatment. 1st place, Life Science team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#quercetin">Details<span class="sr">: quercetin</span></a><a href="#molecule">Turn the molecule <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
-    <article class="r"><div class="pic"><img src="img/balatro.webp" alt="3D fan of playing cards with a joker, poker chips and a terminal, for Balatro Assist" loading="lazy"></div><div class="cap"><b>05</b><div><h3><a class="cover" href="#balatro">Balatro Assist</a></h3><p class="m">Playable C program</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>My C coursework, enhanced after grading with AI help.</strong> A poker-hand scorer that runs in your browser.</p><div class="cta2 m"><a href="#balatro">Play it <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
-    <article class="r"><ol class="pic strip"><li><b>1</b>Take six photos</li><li><b>2</b>Choose four</li><li><b>3</b>Select a frame</li><li><b>4</b>Get your strip</li></ol><div class="cap"><b>06</b><div><h3><a class="cover" href="#photosynthesis">PHOTOSYNTHESIS</a></h3><p class="m">Browser photobooth</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Led by Sean Michael Caguiwa, the main proponent and developer.</strong> I’m a collaborator, helping enhance the code.</p><div class="cta2 m"><a href="#photosynthesis">Details<span class="sr">: photosynthesis</span></a><a href="https://seanyooo.github.io/photosynthesisbooth/" target="_blank" rel="noopener">Try the live booth<span class=sr> (opens in a new tab)</span> <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/salttech.webp" alt="3D model of the SaltTech robot" loading="lazy"></div><div class="cap"><b>01</b><div><h3><a class="cover" href="#salttech">SaltTech</a></h3><p class="m">Salt-harvesting robot</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Main Proponent. I led the concept and research, wrote the Arduino code and built the robot.</strong> It recovered 80.58% of the salt on average over five trials. 3rd place, Robotics team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#salttech">Details<span class="sr">: salttech</span></a><a href="#inside" data-in="salttech">Inside<span class="sr"> SaltTech</span></a><a href="#robot">Drive the robot <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/seatrack.webp" alt="3D model of the SEATRACK chair with a card reader" loading="lazy"></div><div class="cap"><b>02</b><div><h3><a class="cover" href="#seatrack">SEATRACK</a></h3><p class="m">Attendance system</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Project leader and main idea, code by Sean Michael S. Caguiwa.</strong> Seat sensors and RFID recorded 98.33% of expected entries correctly. Best Capstone Project, Grade 12 STEM.</p><div class="cta2 m"><a href="#seatrack">Details<span class="sr">: seatrack</span></a><a href="#inside" data-in="seatrack">Inside<span class="sr"> SEATRACK</span></a><a href="#chair">Try the chair <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/quakescape.webp" alt="3D school floor with an evacuation route" loading="lazy"></div><div class="cap"><b>03</b><div><h3><a class="cover" href="#quakescape">QuakEscape</a></h3><p class="m">Evacuation planner</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-led with Sean Michael S. Caguiwa, the lead programmer, with AI help.</strong> Routes weigh smoke and crowding, not only distance. The 3D demo uses a made-up floor.</p><div class="cta2 m"><a href="#quakescape">Details<span class="sr">: quakescape</span></a><a href="#planner">Try the planner <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/quercetin.webp" alt="3D model of the quercetin molecule" loading="lazy"></div><div class="cap"><b>04</b><div><h3><a class="cover" href="#quercetin">Shallot quercetin study</a></h3><p class="m">Life science research</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-lead, team of five.</strong> Computer modeling and lab tests for lupus research. Early findings, not a treatment. 1st place, Life Science team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#quercetin">Details<span class="sr">: quercetin</span></a><a href="#molecule">Turn the molecule <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/balatro.webp" alt="3D fan of playing cards with a joker, poker chips and a terminal, for Balatro Assist" loading="lazy"></div><div class="cap"><b>05</b><div><h3><a class="cover" href="#balatro">Balatro Assist</a></h3><p class="m">Playable C program</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>My C coursework, enhanced after grading with AI help.</strong> A poker-hand scorer that runs in your browser.</p><div class="cta2 m"><a href="#balatro">Play it <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><ol data-tilt class="pic strip"><li><b>1</b>Take six photos</li><li><b>2</b>Choose four</li><li><b>3</b>Select a frame</li><li><b>4</b>Get your strip</li></ol><div class="cap"><b>06</b><div><h3><a class="cover" href="#photosynthesis">PHOTOSYNTHESIS</a></h3><p class="m">Browser photobooth</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Led by Sean Michael Caguiwa, the main proponent and developer.</strong> I’m a collaborator, helping enhance the code.</p><div class="cta2 m"><a href="#photosynthesis">Details<span class="sr">: photosynthesis</span></a><a href="https://seanyooo.github.io/photosynthesisbooth/" target="_blank" rel="noopener">Try the live booth<span class=sr> (opens in a new tab)</span> <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
   </div>
   <p class="also r"><span class="m b">Also on GitHub</span><span><a href="https://github.com/saintkurt05/DLSU-CCS-Term-1-Grade-Tracker" target="_blank" rel="noopener">DLSU CCS Term 1 Grade Tracker<span class="sr"> (opens in a new tab)</span></a> works out weighted grades and GWA, and the scores needed for a target grade.</span></p>
 </section>
@@ -324,32 +339,51 @@ body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opa
   <div class="top r"><h2 id="h-research">Research &amp; manuscripts</h2><i></i><a class="t m" href="research/">All papers <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
   <div class="ms-list">
     <!-- research:start -->
-    <article class="ms-row r">
+    <article class="ms-row r" data-spot>
       <div class="ms-stat"><b>98.33%</b><span>of expected attendance entries recorded</span></div>
-      <div class="ms-main"><p class="m">2026 <i aria-hidden="true">/</i> Engineering <i aria-hidden="true">/</i> Grade 12 capstone</p><h3><a href="research/seatrack/">SEATRACK</a></h3><p class="ms-full">SEATRACK: An Automated Classroom Attendance System Integrating Force-Sensitive Resistors (FSR) for Seat Occupancy Detection and RFID-Based Student Identification with Arduino Data Logging</p><p class="ms-sum">A classroom attendance system that pairs pressure sensors under the seats with RFID student cards, then logs each entry online. The team compared it with manual attendance for accuracy and speed.</p></div>
+      <div class="ms-main"><p class="m">2026 <i aria-hidden="true">/</i> Engineering <i aria-hidden="true">/</i> Grade 12 capstone</p><h3><a href="research/seatrack/">SEATRACK</a></h3><p class="ms-full">SEATRACK: An Automated Classroom Attendance System Integrating Force-Sensitive Resistors (FSR) for Seat Occupancy Detection and RFID-Based Student Identification with Arduino Data Logging</p><p class="ms-sum">A classroom attendance system that pairs pressure sensors under the seats with RFID student cards, then logs each entry online. The team checked its accuracy against expected attendance and its speed against a manual roll call.</p></div>
       <div class="ms-mine"><p class="m">My role</p><p class="ms-role">Project leader</p><ul><li>Led the team of five.</li><li>Came up with the main idea.</li><li>Helped with the code, which Sean Michael S. Caguiwa wrote.</li></ul><div class="ms-act"><a class="ms-btn pri" href="research/seatrack/">Read manuscript<span class="sr">: SEATRACK</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/seatrack.pdf" download>Download PDF<span class="sr">: SEATRACK</span></a></div></div>
     </article>
-    <article class="ms-row r">
-      <div class="ms-stat"><b>92.78%</b><span>inhibition by fresh shallot skin, in a lab test</span></div>
+    <article class="ms-row r" data-spot>
+      <div class="ms-stat"><b>92.78%</b><span>inhibition of protein denaturation by fresh shallot skin, in a lab test</span></div>
       <div class="ms-main"><p class="m">2025 <i aria-hidden="true">/</i> Life science <i aria-hidden="true">/</i> Experimental study</p><h3><a href="research/shallot-quercetin/">Shallot quercetin</a></h3><p class="ms-full">In Silico and In Vitro Analyses of the Antioxidant, Immunotropic, and Pharmacokinetic Properties of Isolated Quercetin from Shallot (A. ascalonicum) Parts Ethanolic Extract for Systemic Lupus Erythematosus Therapeutic Potential</p><p class="ms-sum">A study of quercetin from shallot skin, flesh, shoots and roots as a possible research candidate for lupus, using computer modeling followed by laboratory tests.</p><p class="ms-note">These are computer and laboratory findings only. They don’t show that quercetin treats lupus.</p></div>
       <div class="ms-mine"><p class="m">My role</p><p class="ms-role">Co-lead</p><ul><li>Co-led the multi-phase study.</li><li>Helped evaluate the data in Jamovi.</li><li>Led technical documentation for the team’s manuscripts.</li></ul><div class="ms-act"><a class="ms-btn pri" href="research/shallot-quercetin/">Read manuscript<span class="sr">: Shallot quercetin</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/shallot-quercetin.pdf" download>Download PDF<span class="sr">: Shallot quercetin</span></a></div></div>
     </article>
-    <article class="ms-row r">
+    <article class="ms-row r" data-spot>
       <div class="ms-stat"><b>0.667</b><span>correlation between lighting quality and feeling safe</span></div>
-      <div class="ms-main"><p class="m">2026 <i aria-hidden="true">/</i> Community study <i aria-hidden="true">/</i> Survey research</p><h3><a href="research/solar-lighting/">Solar street lighting</a></h3><p class="ms-full">Perceived Lighting Quality and its Relationship to Residents’ Sense of Safety and Satisfaction with Solar Street Lighting in Selected Communities of Imus and Kawit, Cavite</p><p class="ms-sum">A survey of 91 residents on how they rate solar street lights, and whether better-rated lighting goes with feeling safer and more satisfied.</p><p class="ms-note">A correlation shows that two things move together, not that one causes the other.</p></div>
+      <div class="ms-main"><p class="m">2026 <i aria-hidden="true">/</i> Community study <i aria-hidden="true">/</i> Survey research</p><h3><a href="research/solar-lighting/">Solar street lighting</a></h3><p class="ms-full">Perceived Lighting Quality and its Relationship to Residents’ Sense of Safety and Satisfaction with Solar Street Lighting in Selected Communities of Imus and Kawit, Cavite</p><p class="ms-sum">A survey of 91 residents on how they rate solar street lights, and whether people who rate the lighting higher also feel safer and more satisfied.</p><p class="ms-note">A correlation shows that two things move together, not that one causes the other.</p></div>
       <div class="ms-mine"><p class="m">My role</p><p class="ms-role tag">Main Proponent</p><ul><li>Led the core concept of the study.</li><li>Led its research design and development.</li><li>Led the overall research, carried out with four teammates.</li></ul><div class="ms-act"><a class="ms-btn pri" href="research/solar-lighting/">Read manuscript<span class="sr">: Solar street lighting</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/solar-lighting.pdf" download>Download PDF<span class="sr">: Solar street lighting</span></a></div></div>
     </article>
-    <article class="ms-row r">
+    <article class="ms-row r" data-spot>
       <div class="ms-stat"><b>1 to 10</b><span>rooms planned for route measurements</span></div>
       <div class="ms-main"><p class="m">2024 <i aria-hidden="true">/</i> Computational science <i aria-hidden="true">/</i> Research proposal</p><h3><a href="research/quakescape/">QuakEscape</a></h3><p class="ms-full">QuakEscape: Webpage for Optimal Earthquake and Fire Emergency Evacuation Route Planning</p><p class="ms-sum">The proposal behind QuakEscape, a webpage meant to work out the best evacuation route for a school building during an earthquake or fire.</p></div>
       <div class="ms-mine"><p class="m">My role</p><p class="ms-role">Co-lead</p><ul><li>Co-led the project with Sean Michael S. Caguiwa, the team leader and lead programmer.</li><li>Helped set requirements for the AI-assisted build, then reviewed and tested it.</li><li>Designed the interface for panicked users with no technical background.</li></ul><div class="ms-act"><a class="ms-btn pri" href="research/quakescape/">Read manuscript<span class="sr">: QuakEscape</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/quakescape.pdf" download>Download PDF<span class="sr">: QuakEscape</span></a></div></div>
     </article>
-    <article class="ms-row r">
+    <article class="ms-row r" data-spot>
       <div class="ms-stat"><b>80.58%</b><span>of the salt collected, on average</span></div>
-      <div class="ms-main"><p class="m">2023 <i aria-hidden="true">/</i> Robotics <i aria-hidden="true">/</i> Prototype study</p><h3><a href="research/salttech/">SaltTech</a></h3><p class="ms-full">SaltTech: An Arduino-based Salt Harvesting Technology</p><p class="ms-sum">A Bluetooth-controlled robot that scrapes and collects salt, built to ease heavy work for salt farmers and tested on a small simulated salt pan.</p></div>
+      <div class="ms-main"><p class="m">2023 <i aria-hidden="true">/</i> Robotics <i aria-hidden="true">/</i> Prototype study</p><h3><a href="research/salttech/">SaltTech</a></h3><p class="ms-full">SaltTech: An Arduino-based Salt Harvesting Technology</p><p class="ms-sum">A Bluetooth-controlled robot that scrapes and collects salt, built to ease the heavy work of salt farmers. The team tested it on a small simulated salt pan.</p></div>
       <div class="ms-mine"><p class="m">My role</p><p class="ms-role tag">Main Proponent</p><ul><li>Led the core concept and the overall research.</li><li>Led the technical design and development of the prototype.</li><li>Wrote the Arduino code and built the robot.</li></ul><div class="ms-act"><a class="ms-btn pri" href="research/salttech/">Read manuscript<span class="sr">: SaltTech</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/salttech.pdf" download>Download PDF<span class="sr">: SaltTech</span></a></div></div>
     </article>
     <!-- research:end -->
+  </div>
+</section>
+
+<section id="inside" aria-labelledby="h-inside">
+  <div class="in-stage">
+    <canvas id="in-cv" tabindex="0" role="img" aria-label="Illustrative 3D model of the SaltTech robot"></canvas>
+    <svg id="in-lines" aria-hidden="true"></svg>
+    <div class="in-copy"><h2 id="h-inside">What’s inside</h2><p><span class="move-only">Scroll to take the project apart, or use the buttons.</span><span class="calm-only">Use the button to take it apart or put it together.</span> Pick a model to look at.</p>
+      <div class="in-pick" role="group" aria-label="Model"><button class="sm" type="button" data-in-model="salttech" aria-pressed="true">SaltTech</button><button class="sm" type="button" data-in-model="seatrack" aria-pressed="false">SEATRACK</button></div></div>
+    <div class="in-labels" data-for="salttech">
+      <span data-part="cover">Cover</span><span data-part="shield">L293D motor shield</span><span data-part="uno">Arduino UNO</span><span data-part="bt">Bluetooth HC-05</span><span data-part="motors">DC motors</span><span data-part="base">Wooden base</span><span data-part="wedge">Carbon fiber wedge</span><span data-part="brush">Spiral brush</span>
+    </div>
+    <div class="in-labels" data-for="seatrack" hidden>
+      <span data-part="card">RFID card</span><span data-part="reader">RFID reader</span><span data-part="seat">Seat</span><span data-part="fsr">FSR sensor</span><span data-part="chair">Chair</span>
+    </div>
+    <div class="in-foot"><button class="btn pri" id="in-toggle" type="button">Take it apart</button><button class="btn" type="button" data-in-turn="-1" aria-label="Rotate left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.500 8.500 0 1 1-.5 5M4 4v5h5"/></svg></button><button class="btn" type="button" data-in-turn="1" aria-label="Rotate right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8.500 8.500 0 1 0 .5 5M20 4v5h-5"/></svg></button><button class="btn" type="button" id="in-reset">Reset</button><div class="in-bar" aria-hidden="true"><i></i></div></div>
+    <p class="in-note">Illustrative 3D model, not an exact CAD drawing.</p>
+    <p class="sr" id="in-say" role="status"></p>
+    <p class="in-flat"><img src="img/salttech.webp" width="1280" height="771" alt="The SaltTech robot with its cover open" loading="lazy"></p>
   </div>
 </section>
 
@@ -457,7 +491,7 @@ body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opa
   <div class="top r"><h2 id="h-pg">Try two security basics</h2><i></i></div>
   <p class="lede r">Small demos of ideas I’m learning about. They run entirely in your browser, and nothing you type leaves this page.</p>
   <div class="tools2">
-    <div class="tool"><h3>Password strength</h3><p>Estimates entropy, the statistics behind how hard a password is to guess, and how long a brute-force attack might take.</p>
+    <div class="tool" data-spot><h3>Password strength</h3><p>Estimates entropy, the statistics behind how hard a password is to guess, and how long a brute-force attack might take.</p>
           <label for="pw">Try a password (not a real one)</label>
           <div class="field">
             <input id="pw" type="password" autocomplete="off" spellcheck="false" aria-describedby="pw-verdict">
@@ -468,7 +502,7 @@ body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opa
           <p id="pw-time">Estimated crack time: —</p>
           <ul class="checks" id="pw-checks"></ul>
           <p class="note">Assumes an offline attacker guessing 10 billion passwords a second. A rough model: it catches common words and swaps like @ for a, but real attackers use far bigger wordlists.</p></div>
-    <div class="tool"><h3>Caesar cipher</h3><p>One of the oldest ciphers: shift every letter by a fixed amount. Encrypt a message, then see how easily it breaks.</p>
+    <div class="tool" id="cipher" data-spot><h3>Caesar cipher</h3><p>One of the oldest ciphers: shift every letter by a fixed amount. Encrypt a message, then see how easily it breaks.</p>
           <div class="seg" role="group" aria-label="Mode">
             <button type="button" data-mode="enc" aria-pressed="true">Encrypt</button>
             <button type="button" data-mode="dec" aria-pressed="false">Decrypt</button>
@@ -557,13 +591,13 @@ body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opa
 <section class="end" id="contact" aria-labelledby="h-contact">
   <div class="r"><h2 id="h-contact">Let’s<br>work<br>together<svg class="i star" aria-hidden="true"><use href="#star"/></svg></h2>
     <p class="lead">I’m looking for an entry-level internship, on-site or remote.</p>
-    <a class="go m" href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#go"/></svg></span>Send me an email</a></div>
+    <a class="go m" data-magnet href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#go"/></svg></span>Send me an email</a></div>
   <ul class="ways r">
-    <li><a href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#mail"/></svg></span>kurtenca05@gmail.com</a></li>
-    <li><a href="https://www.linkedin.com/in/kurt-encarnacion/" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#in"/></svg></span>linkedin.com/in/kurt-encarnacion<span class="sr"> (opens in a new tab)</span></a></li>
-    <li><a href="https://github.com/saintkurt05" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#gh"/></svg></span>github.com/saintkurt05<span class="sr"> (opens in a new tab)</span></a></li>
-    <li><a href="files/Kurt-Encarnacion-Resume.pdf" download><span class="ring"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></span>Download my resume<span class="sr"> (PDF)</span></a></li>
-    <li><a href="files/Kurt-Encarnacion-CV.pdf" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></span>CV, awards and education<span class="sr"> (PDF, opens in a new tab)</span></a></li>
+    <li><a data-magnet=".ring" href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#mail"/></svg></span>kurtenca05@gmail.com</a></li>
+    <li><a data-magnet=".ring" href="https://www.linkedin.com/in/kurt-encarnacion/" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#in"/></svg></span>linkedin.com/in/kurt-encarnacion<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a data-magnet=".ring" href="https://github.com/saintkurt05" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#gh"/></svg></span>github.com/saintkurt05<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a data-magnet=".ring" href="files/Kurt-Encarnacion-Resume.pdf" download><span class="ring"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></span>Download my resume<span class="sr"> (PDF)</span></a></li>
+    <li><a data-magnet=".ring" href="files/Kurt-Encarnacion-CV.pdf" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></span>CV, awards and education<span class="sr"> (PDF, opens in a new tab)</span></a></li>
     <li><span class="row"><span class="ring"><svg class="i" aria-hidden="true"><use href="#pin"/></svg></span>Imus, Calabarzon, Philippines</span></li>
   </ul>
   <a class="lap r" href="#planner"><div class="lid"><div class="scr"><img src="img/quakescape.webp" width="1280" height="771" alt="The QuakEscape 3D planner" loading="lazy"></div><div class="base"></div></div><span class="t m">Try the 3D planner <svg class="i" aria-hidden="true"><use href="#go"/></svg></span></a>
@@ -578,18 +612,17 @@ body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opa
 
 <script>
 (() => {
-  const items = document.querySelectorAll('.r');
-  if (!('IntersectionObserver' in window)) return items.forEach(e => e.classList.add('in'));
-  const show = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); show.unobserve(e.target); if (e.isIntersecting) e.target.dispatchEvent(new Event('reveal', {bubbles:true})); } }), {rootMargin:'0px 0px -6% 0px'});
-  items.forEach(e => show.observe(e));
+  if (!('IntersectionObserver' in window)) return;
   // mark the section being read in the menu
   const links = [...document.querySelectorAll('.nav nav a')];
-  const spy = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) links.forEach(a => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin:'-45% 0px -50% 0px'});
+  const spy = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) links.forEach(a => a.hash === '#' + (e.target.id === 'inside' ? 'try' : e.target.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('main>section,#about').forEach(s => spy.observe(s));
 })();
 </script>
 <script src="content.js"></script>
 <script src="site.js"></script>
+<script src="popups.js"></script>
+<script src="motion.js"></script>
 <script src="balatro.js"></script>
 </body>
 </html>

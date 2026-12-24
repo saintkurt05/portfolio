@@ -158,7 +158,7 @@ const security = {
   labs: [],       // {name:'Title of the lab or write-up', meta:'Lab · Jan 2027', text:'One line about it', link:'https://…'}
   tools: [        // tools that work and can be opened
     {name:'Password strength checker', meta:'Demo on this site', text:'Estimates entropy and how long a brute-force attack might take.', link:'#playground'},
-    {name:'Caesar cipher and brute-forcer', meta:'Demo on this site', text:'Encrypts a message, then tries all 25 shifts to show why the cipher is weak.', link:'#playground'}
+    {name:'Caesar cipher and brute-forcer', meta:'Demo on this site', text:'Encrypts a message, then tries all 25 shifts to show why the cipher is weak.', link:'#cipher'}
   ],
   certs: [        // certificates and courses that are complete
     {name:cert.name, meta:`${cert.full} · ${cert.date}`, text:cert.note, link:'#credentials'}
@@ -183,4 +183,176 @@ const recruiter = {
     ['5th of 981','Graduating rank, senior high school'],
     ['1,000+ papers','Led quality checks as Co-Chairperson, P-VALUE Club']
   ]
+};
+
+
+// case studies, in the order they show. Every fact comes from the paper or the lists above.
+// results: [figure, what it measures]. links: [label, address, opens in a new tab]. An empty list or '' means nothing is on file, so leave that part out.
+const cases = [
+  {id:'salttech', name:'SaltTech', kind:'Robotics · Arduino prototype', when:'June – October 2023', where:'Emiliano Tria Tirona Memorial National Integrated High School',
+    cover:'img/salttech.webp', coverAlt:'3D model of the SaltTech robot',
+    tagline:'A Bluetooth robot that scrapes and collects salt.',
+    facts:[['My role','Main Proponent'], ['Year','2023'], ['Team','Three students'], ['Award','3rd place, DSTF Cavite Province, Robotics and Intelligent Machines, Team category']],
+    overview:'SaltTech is a prototype salt harvester driven from a phone. A spiral brush and a wedge scrape salt off the ground and collect it while the operator stands clear. We tested it on a small simulated salt pan.',
+    problem:'Coastal salt harvesters in Kawit, Cavite do heavy manual work under heat exposure. SaltTech was designed to reduce both.',
+    contribution:['Led the core concept and the overall research.','Led the technical design and development of the prototype.','Wrote the Arduino code and built the robot.'],
+    team:'With Kim Justine H. Bantolin and Lauren Ann Azada. Research advisers: Eric Laurence Gandia and Jeremy Gonzales.',
+    process:[
+      ['Gather materials','Belts, pulleys, bearings, wiring and two brushes were bought. The plywood came from a team member’s home.'],
+      ['Build the body','A wooden base carries the motors, batteries and Arduino UNO, with a carbon fiber wedge and a cylindrical spiral brush at the front.'],
+      ['Wire the motors','An L293D Motor Driver Shield on the Arduino UNO drives two DC motors.'],
+      ['Add Bluetooth and code','An HC-05 module was wired to the shield, and the robot was programmed in the Arduino IDE.'],
+      ['Connect the controller','The Gamepad screen in the Dabble phone app steers the robot.'],
+      ['Test it','Forward, backward, left and right all worked. Then came five timed trials on a 7 × 4 ft simulated pan with 1 kg of salt.']
+    ],
+    tech:[['Build',['Wooden base','Carbon fiber','Spiral brush']], ['Motor control',['Arduino UNO','L293D','2 × DC motor']], ['Wireless control',['HC-05','Dabble']], ['Code',['Arduino IDE']]],
+    results:[['80.58%','average salt recovery rate, 5 trials with 1 kg of salt each'], ['154 s','average harvest time on a 7 × 4 ft simulated pan, 5 trials']],
+    resultsNote:'A small school prototype tested on a simulated pan, not in a working salt farm.',
+    lessons:['The paper recommends sturdier, corrosion-resistant parts and better material for the base.','It suggests a brush with finer bristles to pick up more salt.','It recommends programming the robot to harvest without manual control.','It names a trial in an actual salt pan as a next step.'],
+    links:[['Read the paper','research/salttech/',false], ['Paper (PDF)','manuscripts/salttech.pdf',true], ['View full poster','img/posters/salttech.webp',true]],
+    demo:[['Drive the robot','#robot']]},
+
+  {id:'seatrack', name:'SEATRACK', kind:'Engineering · Embedded systems', when:'February 2026', where:'Grade 12 STEM capstone · Emiliano Tria Tirona Memorial National Integrated High School',
+    cover:'img/seatrack.webp', coverAlt:'3D model of the SEATRACK chair with a card reader',
+    tagline:'Classroom attendance that checks the seat, not only the card.',
+    facts:[['My role','Project leader and main idea'], ['Year','2026'], ['Team','Five students'], ['Award','Best Capstone Project, Grade 12 STEM']],
+    overview:'SEATRACK pairs pressure sensors under the seats with RFID student cards and logs attendance online. The study asked whether a low-cost system like this can record attendance accurately while taking less class time than a manual roll call.',
+    problem:'Manual roll calls take class time, invite errors such as proxy attendance, and interrupt lessons, while RFID and biometric systems are often too costly for public schools.',
+    contribution:['Led the project team of five.','Came up with the main idea.','Helped with the code, which Sean Michael S. Caguiwa wrote.'],
+    team:'With Sean Michael S. Caguiwa, who wrote the code, Jhorge Avan S. Germino, Althea Cassandra I. Delara and Calixe Joe Balbastro. Research adviser: Ceejay P. Isaac.',
+    process:[
+      ['Gather materials','Parts were chosen for a small budget, which set the prototype at twelve seats.'],
+      ['Design the circuit','Planned in Tinkercad, with voltage dividers for the sensors and 5 V and 3.3 V logic levels handled safely.'],
+      ['Install the sensors','Twelve force-sensitive resistors went under the seats, each tied to one seat number. An RFID reader and cards identify which student is checking in.'],
+      ['Program and calibrate','Pressure thresholds were tuned so each seat reads as occupied or empty.'],
+      ['Log online','A Wi-Fi module sends each seat number and timestamp to a GitHub repository.'],
+      ['Test and debug','Each sensor was checked on its own. Loose wires, timing and thresholds were fixed until readings were steady.'],
+      ['Evaluate','10 trials were checked against manual records, followed by a Likert survey and a one-way ANOVA against manual attendance.']
+    ],
+    tech:[['Seat sensing',['12 × FSR','Arduino Uno']], ['Student identification',['RFID reader','RFID cards']], ['Circuit and firmware',['Tinkercad','Arduino IDE']], ['Logging',['ESP8266','GitHub']], ['Evaluation',['Excel','Jamovi','ANOVA']]],
+    results:[['98.33%','of attendance entries matched expected records, 118 of 120'], ['95.00%','mean seat-detection accuracy across 10 trials'], ['0.6 vs 4.8 min','attendance time per session, SEATRACK vs manual, over 20 sessions (87.5% less)'], ['98.9%','uptime over 30 hours of operation, 6 hours a day for 5 days'], ['4.45 / 5','overall user satisfaction, Likert grand mean']],
+    resultsNote:'As reported in the paper. One-way ANOVA found significant differences from manual attendance in correctness, time, efficiency and consistency (p < .001). Tested with a 12-seat prototype in a controlled classroom setting.',
+    lessons:['The paper traced most logging errors to delayed Wi-Fi, not faulty sensors, and stresses the need for a stable network.','It linked missed seat readings to partial sitting and brief shifts in the seat.','It recommends stronger data security and a backup for attendance records.','It suggests longer studies in other schools, and exploring biometric or AI checks.'],
+    links:[['Read the paper','research/seatrack/',false], ['Paper (PDF)','manuscripts/seatrack.pdf',true], ['View full poster','img/posters/seatrack.webp',true]],
+    demo:[['Try the chair','#chair']]},
+
+  {id:'quakescape', name:'QuakEscape', kind:'Mathematics and Computational Sciences', when:'2024', where:'Emiliano Tria Tirona Memorial National Integrated High School',
+    cover:'img/quakescape.webp', coverAlt:'3D school floor with an evacuation route',
+    tagline:'An evacuation planner that weighs smoke and crowds, not only distance.',
+    facts:[['My role','Co-lead with Sean Michael S. Caguiwa'], ['Year','2024'], ['Team','Five students, AI-assisted build'], ['Award','2nd place, DSTF Cavite Province, Mathematics and Computational Sciences. Entered by another student who borrowed the project.']],
+    overview:'QuakEscape is a web-based planner for earthquake and fire evacuation routes. It weighs conditions such as smoke and crowding, not only distance. It was made for citizens and disaster-response (DRRMO) staff.',
+    problem:'Evacuation plans are drawn up by hand, which leaves room for human error, and route-optimization models are too complex for most people to use directly. The proposal asked how quickly the tool could compute the best route once building data is entered, how users and MDRRMO officials would rate its routes, and whether it would differ from an MDRRMO-approved plan in evacuation time and path selection.',
+    contribution:['Co-led the project with Sean Michael S. Caguiwa, the team leader and lead programmer, on a team of five.','Helped set requirements for the AI-assisted build, then reviewed and tested the output.','Designed the interface for panicked users with no technical background, keeping it to a few clear steps.','Delegated tasks and ran repeated test-and-fix cycles with the team.'],
+    team:'Proponents: Sean Michael S. Caguiwa, Kurt Alvin G. Encarnacion, Yumika Dane P. Alvarez, Marc John Vince S. Guevarra and Rosemarie D. Oliver. Research adviser: Eric Laurence Gandia. Our team didn’t enter the fair. Another student later borrowed the project and placed 2nd with it.',
+    process:[
+      ['Proposed: route model','A network-flow model with route-capacity limits, finding the best routes step by step.'],
+      ['Proposed: webpage','Planned in HTML, CSS and JavaScript in VS Code, adapting open-source reference code.'],
+      ['Proposed: field data','Exits of the Imelda Building and distances from rooms 1 to 10, by Google geolocation and hand measurement. Path capacity and walking pace would come from guidance and PE teachers.'],
+      ['Proposed: validation','Average load time over 20 trials, an earthquake drill against the DRRM plan, Likert ratings, and Big O analysis of time complexity.'],
+      ['Built: routing','A modified Dijkstra’s algorithm finds the lowest-cost route, counting smoke and crowd size as well as distance.'],
+      ['Built: AI-assisted','AI coding tools helped with the implementation. The team set requirements, then reviewed and tested it in repeated test-and-fix cycles.']
+    ],
+    tech:[['Built with',['Modified Dijkstra’s algorithm','HTML','AI coding tools']], ['Planned in the proposal',['CSS','JavaScript','VS Code','Network flow','Route capacity']], ['Planned checks',['Geolocation','Hand measurement','Likert scale','Big O']]],
+    results:[],
+    resultsNote:'The proposal sets out research questions and a validation plan. No measured results are reported for the proposal or the app, so none are shown here.',
+    lessons:[],
+    links:[['Read the proposal','research/quakescape/',false], ['Proposal (PDF)','manuscripts/quakescape.pdf',true]],
+    demo:[['Try the planner','#planner']]},
+
+  {id:'quercetin', name:'Shallot-derived quercetin', kind:'Life Science · in silico + in vitro', when:'January – October 2025', where:'Emiliano Tria Tirona Memorial National Integrated High School',
+    cover:'img/quercetin.webp', coverAlt:'3D model of the quercetin molecule',
+    tagline:'Computer modeling and lab tests of a shallot compound for lupus research.',
+    facts:[['My role','Co-lead'], ['Year','2025'], ['Team','Five students'], ['Award','1st place, DSTF Cavite Province, Life Science, Team category']],
+    overview:'We studied quercetin, a compound found in shallots, first with computer models and then in the laboratory. We compared skin, flesh, shoots and roots, both fresh and dried. The findings are early and don’t show that quercetin treats lupus.',
+    problem:'The study asked whether quercetin from shallots could be a research candidate for systemic lupus erythematosus (SLE), judged by its predicted binding, pharmacokinetics and laboratory activity.',
+    contribution:['Co-led the multi-phase study.','Helped evaluate the data in Jamovi.','Led technical documentation for the team’s academic manuscripts.'],
+    team:'With Sean Michael S. Caguiwa, Jhorge Avan S. Germino, Althea Cassandra I. Delara and Calixe Joe Balbastro. Research adviser: Ceejay P. Isaac. In collaboration with Dr. Hosea DL. Matel, Director of the Macapuno Research and Development Center (MRDC) and Associate Professor at Cavite State University (CvSU).',
+    process:[
+      ['Predict','SwissADME, OSIRIS and PASS Online were used to predict drug-likeness, safety risks and antioxidant activity.'],
+      ['Dock','AutoDock Vina modeled how quercetin might bind to lupus-related proteins.'],
+      ['Collect and extract','Shallots were authenticated and split into skin, flesh, shoots and roots. Fresh and dried samples were then extracted in ethanol.'],
+      ['Measure','An alkaline reagent test checked for flavonoids, and HPLC measured quercetin in each part.'],
+      ['Test in the lab','A spectrophotometric egg albumin assay measured how well each extract prevented protein denaturation, a sign of anti-inflammatory activity.'],
+      ['Analyze','The results were evaluated statistically in Jamovi.']
+    ],
+    tech:[['Molecular docking',['AutoDock Vina','PyMOL']], ['ADMET and drug-likeness',['SwissADME','OSIRIS','Way2Drug PASS Online']], ['Compound quantification',['HPLC']], ['In vitro assay',['Egg albumin assay','Spectrophotometry']], ['Data evaluation',['Jamovi']]],
+    results:[['−10.1 kcal/mol','predicted docking energy with S100A8'], ['−9.5 kcal/mol','predicted docking energy with KEAP1 and with NRF2'], ['92.78%','anti-inflammatory inhibition by fresh shallot skin in the egg albumin assay. The study’s NSAID control, diclofenac sodium, reached 89.00%.']],
+    resultsNote:'Predicted high gastrointestinal absorption and compliance with five standard oral drug-likeness filters. The study also reported predicted antioxidant activity compared with prednisone. These are research results from a school study, including computer predictions. The findings are computational and in vitro only. They are not clinical evidence, and quercetin is not an approved or proven treatment for lupus.',
+    lessons:['The study used one in vitro assay for this activity and did no testing in living subjects.','It recommends in vivo and clinical trials, which it calls essential for judging whether quercetin works and is safe.','It recommends work on a pharmaceutical formulation of isolated quercetin.','It points to shallot parts that are often thrown away, such as the skin, as a possible source of useful compounds.'],
+    links:[['Read the paper','research/shallot-quercetin/',false], ['Paper (PDF)','manuscripts/shallot-quercetin.pdf',true], ['View full poster','img/posters/quercetin.webp',true]],
+    demo:[['Turn the molecule','#molecule'], ['Play the shallot game','#guess']]},
+
+  {id:'photosynthesis', name:'PHOTOSYNTHESIS', kind:featured.kind, when:'', where:'P-VALUE Club',
+    cover:null, coverAlt:'',
+    tagline:'A browser photobooth led by Sean Michael Caguiwa.',
+    facts:[['Project lead','Sean Michael Caguiwa, main proponent and developer'], ['My role',featured.role], ['Team','Five students, AI-assisted'], ['Team result',featured.result]],
+    overview:'A browser photobooth led by Sean Michael Caguiwa, the project’s main proponent and developer. You take six photos, choose four, select a frame and get your strip.',
+    problem:'',
+    contribution:['Collaborator, helping enhance the code. I’m now working with Sean to enhance it further.','Helped pass the project on to the next group of P-VALUE Club members.'],
+    team:'Led by Sean Michael Caguiwa. A groupmate created the frame designs. Five students, AI-assisted.',
+    process:[
+      ['Student business','It began as our group’s student entrepreneurship project.'],
+      ['Handover','It was later handed over to the P-VALUE Club, where it’s still in use.'],
+      ['New features','Sean has since added a vintage style, animated strips, a short clip with each shot, and saving by QR code.']
+    ],
+    tech:[['How it was made',['Runs in the browser','AI-assisted']], ['Features Sean has since added',featured.later]],
+    results:[['₱2,500','profit from ₱500 of materials, earned by the team']],
+    resultsNote:'',
+    lessons:[],
+    links:[['Try the live booth',featured.live,true], [featured.label,featured.link,true], ['Sean Michael Caguiwa on LinkedIn',featured.lead.link,true]],
+    demo:[['Try the live booth',featured.live]]}
+];
+
+// words for the main page. Named siteCopy because site.js already has a function called copy.
+const siteCopy = {
+  hero:{
+    headline:'Things you can drive, test and break.',
+    intro:'I’m a first-year Information Security student at De La Salle University. Drive the salt-harvesting robot I led and built, read the research behind it, or crack a cipher right here in your browser.'
+  },
+  projects:{
+    salttech:{
+      pitch:'A phone-controlled robot that scrapes and collects salt, built to ease heavy work under the sun.',
+      points:['Main Proponent. I led the concept and research.','I wrote the Arduino code and built the robot.','3rd place, Robotics team category, DSTF Cavite Province.'],
+      stat:['80.58%','of the salt recovered on average, over five trials on a small simulated pan']},
+    seatrack:{
+      pitch:'An attendance system that checks both the student’s card and the seat before marking anyone present.',
+      points:['Project leader and main idea, team of five.','Code by Sean Michael S. Caguiwa, with my help.','Best Capstone Project, Grade 12 STEM.'],
+      stat:['98.33%','of expected entries recorded correctly, 118 of 120, with a 12-seat prototype']},
+    quakescape:{
+      pitch:'An evacuation planner that looks for the safest way out, not only the shortest.',
+      points:['Co-led with Sean Michael S. Caguiwa, the lead programmer. Built with AI help.','I designed the interface for people in a panic: a few clear steps.','The 3D demo here is a small version made for this site, with a made-up floor.'],
+      stat:['Smoke + crowds','count toward the route, along with distance']}
+  },
+  more:{
+    quercetin:'Co-lead, team of five. Computer modeling and lab tests of a shallot compound for lupus research. Early findings, not a treatment. 1st place, Life Science team category, DSTF Cavite Province.',
+    balatro:'My C coursework, enhanced after grading with AI help. A poker-hand scorer that runs in your browser.',
+    photosynthesis:'Led by Sean Michael Caguiwa, the main proponent and developer. I’m a collaborator, helping enhance the code of this browser photobooth.'
+  },
+  lab:{
+    title:'Interactive Lab',
+    intro:'Eight small demos of my projects, research and security basics. Pick one and try it. Everything works by click or tap.',
+    stations:{
+      robot:{name:'SaltTech robot', line:'Open the cover, then drive it.'},
+      chair:{name:'SEATRACK chair', line:'Try a card without the student.'},
+      planner:{name:'Evacuation planner', line:'Add smoke and watch the route change.'},
+      molecule:{name:'Quercetin molecule', line:'Turn the compound we studied.'},
+      shallot:{name:'Shallot quiz', line:'Guess which part worked best.'},
+      balatro:{name:'Balatro Assist', line:'Play a poker hand in real C.'},
+      password:{name:'Password strength', line:'See how long a guess might take.'},
+      cipher:{name:'Caesar cipher', line:'Encrypt a message, then break it.'}
+    }
+  },
+  about:{
+    lead:'Rejection is redirection.',
+    paragraphs:[
+      'Every setback is fuel to build smarter and push harder. I’m a BS Information Security student at De La Salle University and a proud Jonathan M. Sterling Scholar. I treat every opportunity as both a privilege and a responsibility.',
+      'I learn best by building. In high school, my teammates and I took research and tech projects from the ground up, from a salt-harvesting robot to a classroom attendance system. A lot of my learning still happens outside class: I’m working through CS50, Python, Docker and GitHub on my own time.',
+      'I want to keep learning, contribute to a real engineering or security team through an internship, and one day give back to the people and communities that helped me get here.'
+    ]
+  },
+  contact:{
+    headline:'Have an internship open? Let’s talk.',
+    intro:'I’m looking for a team where I can contribute to real engineering or security work and keep learning.',
+    looking:['Entry-level internship','On-site or remote','Based in Imus, Calabarzon, Philippines']
+  }
 };

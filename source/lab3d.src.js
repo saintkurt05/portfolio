@@ -30,43 +30,44 @@ const shadow = size => {
   m.rotation.x = -Math.PI / 2; return m;
 };
 
-function chair() {
-  const g = new THREE.Group();
+// each part is a group at the chair's own origin, so KurtExplode (salt3d.src.js) can move parts apart
+export function chair() {
+  const g = new THREE.Group(), part = {}, add = (name, ...o) => { if (!part[name]) g.add(part[name] = new THREE.Group()); part[name].add(...o); };
   const frame = mat('#5d6b82', { metalness: .55, roughness: .35 }), wood = mat('#ccd4e1', { roughness: .6 }), dark = mat('#141c2b', { roughness: .4 });
   // frame
   for (const x of [-.52, .52]) {
-    g.add(rod(V(x, 0, .5), V(x, 1, .44), .04, frame), rod(V(x, 0, -.56), V(x, 1, -.46), .04, frame), rod(V(x, 1, -.46), V(x, 2.25, -.66), .04, frame));
-    g.add(rod(V(x, .3, .48), V(x, .3, -.53), .028, frame));
+    add('chair', rod(V(x, 0, .5), V(x, 1, .44), .04, frame), rod(V(x, 0, -.56), V(x, 1, -.46), .04, frame), rod(V(x, 1, -.46), V(x, 2.25, -.66), .04, frame));
+    add('chair', rod(V(x, .3, .48), V(x, .3, -.53), .028, frame));
   }
-  g.add(rod(V(-.52, .3, -.53), V(.52, .3, -.53), .028, frame), rod(V(-.52, .94, .44), V(.52, .94, .44), .03, frame));
+  add('chair', rod(V(-.52, .3, -.53), V(.52, .3, -.53), .028, frame), rod(V(-.52, .94, .44), V(.52, .94, .44), .03, frame));
   // seat and backrest
-  g.add(box(1.16, .08, 1.06, wood, 0, 1.03, -.02, .04));
-  for (const [y, z] of [[1.62, -.53], [2.02, -.595]]) { const s = box(1.12, .27, .06, wood, 0, y, z, .03); s.rotation.x = -.16; g.add(s); }
+  add('seat', box(1.16, .08, 1.06, wood, 0, 1.03, -.02, .04));
+  for (const [y, z] of [[1.62, -.53], [2.02, -.595]]) { const s = box(1.12, .27, .06, wood, 0, y, z, .03); s.rotation.x = -.16; add('chair', s); }
   // writing arm
-  g.add(rod(V(.6, .98, .3), V(.76, 1.58, .3), .032, frame), rod(V(.54, 1.45, -.53), V(.72, 1.58, -.3), .032, frame));
-  g.add(box(.56, .06, 1.06, wood, .84, 1.61, .1, .03));
+  add('chair', rod(V(.6, .98, .3), V(.76, 1.58, .3), .032, frame), rod(V(.54, 1.45, -.53), V(.72, 1.58, -.3), .032, frame));
+  add('chair', box(.56, .06, 1.06, wood, .84, 1.61, .1, .03));
   // RFID reader
-  g.add(box(.34, .07, .44, dark, .84, 1.675, .28, .03));
+  add('reader', box(.34, .07, .44, dark, .84, 1.675, .28, .03));
   const led = new THREE.Mesh(new THREE.SphereGeometry(.028, 16, 12), new THREE.MeshStandardMaterial({ color: '#6b7280', emissive: '#4b5563', emissiveIntensity: 1.6 }));
-  led.position.set(.84, 1.715, .43); g.add(led);
+  led.position.set(.84, 1.715, .43); add('reader', led);
   const waves = [.07, .11, .15].map(r => {
     const w = new THREE.Mesh(new THREE.TorusGeometry(r, .008, 8, 32), new THREE.MeshBasicMaterial({ color: '#93c5fd', transparent: true, opacity: .5 }));
-    w.rotation.x = Math.PI / 2; w.position.set(.84, 1.715, .24); g.add(w); return w;
+    w.rotation.x = Math.PI / 2; w.position.set(.84, 1.715, .24); add('extra', w); return w;
   });
   // ID card
   const card = new THREE.Group();
   card.add(box(.3, .012, .42, mat('#f8fbff'), 0, 0, 0, .006), box(.3, .014, .1, mat('#3b82f6'), 0, .001, -.15, .006), box(.1, .015, .12, mat('#9fb6cb'), -.07, .001, .02, .006));
-  g.add(card);
+  add('card', card);
   // force-sensitive resistor: a disc on the seat, with its tail
   const fsrMat = new THREE.MeshStandardMaterial({ color: '#1e293b', emissive: '#3b82f6', emissiveIntensity: 0, roughness: .4 });
   const disc = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .014, 40), fsrMat); disc.position.set(0, 1.078, .02);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.2, .014, 10, 48), mat('#60a5fa', { metalness: .4 })); ring.rotation.x = Math.PI / 2; ring.position.set(0, 1.084, .02);
-  g.add(disc, ring, box(.08, .01, .32, mat('#c9d8e6'), 0, 1.075, .36, .004));
+  add('fsr', disc, ring, box(.08, .01, .32, mat('#c9d8e6'), 0, 1.075, .36, .004));
   // controller box under the seat
-  g.add(box(.72, .3, .5, dark, 0, .72, .05, .04));
-  const tag = label('SEATRACK', .5, .12, { bg: '#141c2b', fg: '#93c5fd', size: 78 }); tag.position.set(0, .74, .302); g.add(tag);
-  const power = new THREE.Mesh(new THREE.SphereGeometry(.018, 12, 10), new THREE.MeshBasicMaterial({ color: '#3b82f6' })); power.position.set(.29, .64, .3); g.add(power);
-  const wire = (pts, c) => g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .013, 8), mat(c)));
+  add('box', box(.72, .3, .5, dark, 0, .72, .05, .04));
+  const tag = label('SEATRACK', .5, .12, { bg: '#141c2b', fg: '#93c5fd', size: 78 }); tag.position.set(0, .74, .302); add('box', tag);
+  const power = new THREE.Mesh(new THREE.SphereGeometry(.018, 12, 10), new THREE.MeshBasicMaterial({ color: '#3b82f6' })); power.position.set(.29, .64, .3); add('box', power);
+  const wire = (pts, c) => add('wires', new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .013, 8), mat(c)));
   wire([V(.03, 1.07, .5), V(.03, 1.0, .56), V(.06, .9, .4), V(.06, .85, .2)], '#60a5fa');
   wire([V(.84, 1.64, .1), V(.86, 1.5, .1), V(.66, 1.1, .2), V(.45, .86, .1), V(.34, .76, .05)], '#93c5fd');
   // seated student: a plain translucent figure
@@ -76,11 +77,11 @@ function chair() {
   cap(V(0, 1.38, -.18), V(0, 1.98, -.24), .25);
   for (const x of [-.17, .17]) { cap(V(x, 1.22, -.05), V(x, 1.22, .58), .115); cap(V(x, 1.08, .66), V(x, .2, .7), .085); }
   cap(V(-.32, 2.02, -.2), V(-.3, 1.52, .16), .07); cap(V(.32, 2.02, -.2), V(.6, 1.76, .2), .07);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.21, 28, 20), ghostMat); head.position.set(0, 2.56, -.2); ghost.add(head); g.add(ghost);
-  const s = shadow(3.4); s.position.y = .005; g.add(s);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.21, 28, 20), ghostMat); head.position.set(0, 2.56, -.2); ghost.add(head); add('extra', ghost);
+  const s = shadow(3.4); s.position.y = .005; add('extra', s);
   g.position.set(-.16, -1.32, 0);
   const red = new THREE.Color('#4b5563'), green = new THREE.Color('#3b82f6'), a = V(1.0, 2.25, .75), b = V(.84, 1.74, .26);
-  return { group: g, view: { yaw: -.5, pitch: .24, dist: 6 }, pose(card01, sit01, t) {
+  return { group: g, part, view: { yaw: -.5, pitch: .24, dist: 6 }, pose(card01, sit01, t) {
     card.position.lerpVectors(a, b, card01); card.rotation.set(.5 * (1 - card01), -.35 * (1 - card01), -.25 * (1 - card01));
     led.material.emissive.lerpColors(red, green, card01); led.material.color.copy(led.material.emissive);
     waves.forEach((w, i) => { w.material.opacity = t === null ? .45 : .2 + .5 * Math.max(0, Math.sin(t * 3 - i * .9)); });
