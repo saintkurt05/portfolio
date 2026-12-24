@@ -7,6 +7,8 @@
 //   3. node source/build-research.mjs     to see it here
 //      sh update-site.sh                  to put it live
 //
+// badge: true shows your role as a solid blue tag.
+//
 // A paper with an empty contributions list is a draft: you see it on your computer, but it is never uploaded.
 module.exports = [
   {
@@ -51,8 +53,8 @@ module.exports = [
     pdf: 'manuscripts/solar-lighting.pdf', pages: 55,
     stat: ['0.667', 'correlation between lighting quality and feeling safe'],
     summary: 'A survey of 91 residents on how they rate solar street lights, and whether better-rated lighting goes with feeling safer and more satisfied.',
-    role: 'First-listed author',
-    contributions: [],   // add what you did here, for example 'Designed the survey.' Until then this paper stays a draft
+    role: 'Main Proponent', badge: true,
+    contributions: ['Led the core concept of the study.', 'Led its research design and development.', 'Led the overall research, carried out with four teammates.'],
     method: ['Surveyed residents of Pag-asa III in Imus and Gahak in Kawit.', 'Used a five-point questionnaire on lighting, safety and satisfaction.', 'Tested the relationships with Pearson correlation.'],
     tools: ['Survey questionnaire', 'Weighted mean', 'Pearson correlation'],
     outcomes: ['Moderate link between lighting quality and sense of safety (r = 0.667).', 'Moderate link between lighting quality and satisfaction (r = 0.534).'],
@@ -85,8 +87,8 @@ module.exports = [
     pdf: 'manuscripts/salttech.pdf', pages: 21,
     stat: ['80.58%', 'of the salt collected, on average'],
     summary: 'A Bluetooth-controlled robot that scrapes and collects salt, built to ease heavy work for salt farmers and tested on a small simulated salt pan.',
-    role: 'Development lead',
-    contributions: ['Led development of the prototype.', 'Wrote the Arduino code.', 'Built the robot.'],
+    role: 'Main Proponent', badge: true,
+    contributions: ['Led the core concept and the overall research.', 'Led the technical design and development of the prototype.', 'Wrote the Arduino code and built the robot.'],
     method: ['Drove two DC motors from an Arduino Uno and motor shield.', 'Controlled it from a phone over Bluetooth.', 'Ran five trials on a 7 × 4 ft simulated salt pan.'],
     tools: ['Arduino Uno', 'Arduino IDE', 'L293D motor shield', 'HC-05 Bluetooth', 'Dabble'],
     outcomes: ['80.58% of the salt collected in 154 seconds, averaged over five trials.', '3rd place, Robotics and Intelligent Machines (Team), DSTF Cavite Province.'],

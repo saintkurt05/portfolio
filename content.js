@@ -84,7 +84,8 @@ const salttech = {
   id:'salttech', kind:'Robotics · Arduino prototype', when:'June – October 2023', where:'Emiliano Tria Tirona Memorial National Integrated High School',
   title:'SaltTech: An Arduino-based Salt Harvesting Technology',
   problem:'Coastal salt harvesters in Kawit, Cavite do heavy manual work under heat exposure. SaltTech is a prototype robotic harvester designed to reduce both.',
-  role:['Led development of the prototype.'],
+  myRole:'Main Proponent',
+  role:['Led the core concept and the overall research.','Led the technical design and development of the prototype.','Wrote the Arduino code and built the robot.'],
   methods:[
     ['Build','Wooden base, carbon fiber wedge, and a cylindrical spiral brush for scraping and collecting salt',['Carbon fiber','Spiral brush']],
     ['Motor control','Arduino UNO with an L293D Motor Driver Shield driving two DC motors',['Arduino UNO','L293D','2 × DC motor']],
@@ -170,7 +171,7 @@ const recruiter = {
   open:'Looking for an entry-level internship, on-site or remote.',
   skills:[['Programming','C, Python, HTML'], ['Hardware','Arduino IDE, Tinkercad'], ['Networking','Cisco Packet Tracer'], ['Research and data','Statistics, Jamovi, SwissADME, OSIRIS, PASS'], ['Productivity','GitHub, VS Code, Microsoft Office, Google Workspace']],
   projects:[
-    {name:'SaltTech', role:'Led development, wrote the Arduino code and built the robot', text:'Bluetooth-controlled salt-harvesting robot. 80.58% average salt recovery over five trials.', link:'#salttech'},
+    {name:'SaltTech', role:'Main Proponent: led the concept, research and development', text:'Bluetooth-controlled salt-harvesting robot. 80.58% average salt recovery over five trials.', link:'#salttech'},
     {name:'SEATRACK', role:'Project leader and main idea · code by Sean Michael S. Caguiwa', text:'Classroom attendance using seat sensors and RFID. 98.33% of expected entries recorded correctly.', link:'#seatrack'},
     {name:'Shallot-derived quercetin study', role:'Co-lead, team of five', text:'Computer modeling and lab tests of a compound for lupus research. Early findings, not a treatment.', link:'#quercetin'},
     {name:'Balatro Assist', role:'C coursework, enhanced after grading with AI assistance', text:'Poker-hand scorer that runs in the browser.', link:'#balatro'}

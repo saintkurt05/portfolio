@@ -23,13 +23,14 @@ for (const p of papers) {
   if (statSync(join(root, p.pdf)).size > 25e6) { console.error(`${p.pdf} is over Cloudflare’s 25 MB limit`); process.exit(1); }
 }
 const shown = papers.filter(p => !live || p.contributions.length), held = papers.filter(p => !p.contributions.length);
+const role = p => `<p class="ms-role${p.badge ? ' tag' : ''}">${esc(p.role)}</p>`;
 const mine = p => p.contributions.length ? list(p.contributions) : '<p class="ms-todo">Draft: add your contributions in manuscripts.js. This paper won’t be uploaded until you do.</p>';
 
 // one paper in a list; up is the way back to the main folder, here is the way to the research folder
 const row = (p, up, here, h) => `<article class="ms-row r">
       <div class="ms-stat"><b>${esc(p.stat[0])}</b><span>${esc(p.stat[1])}</span></div>
       <div class="ms-main"><p class="m">${esc(p.year)} <i aria-hidden="true">/</i> ${esc(p.field)} <i aria-hidden="true">/</i> ${esc(p.type)}</p><${h}><a href="${here}${p.slug}/">${esc(p.name)}</a></${h}><p class="ms-full">${esc(p.title)}</p><p class="ms-sum">${esc(p.summary)}</p>${p.note ? `<p class="ms-note">${esc(p.note)}</p>` : ''}</div>
-      <div class="ms-mine"><p class="m">My role</p><p class="ms-role">${esc(p.role)}</p>${mine(p)}<div class="ms-act"><a class="ms-btn pri" href="${here}${p.slug}/">Read manuscript<span class="sr">: ${esc(p.name)}</span>${go}</a><a class="ms-btn" href="${up}${p.pdf}" download>Download PDF<span class="sr">: ${esc(p.name)}</span></a></div></div>
+      <div class="ms-mine"><p class="m">My role</p>${role(p)}${mine(p)}<div class="ms-act"><a class="ms-btn pri" href="${here}${p.slug}/">Read manuscript<span class="sr">: ${esc(p.name)}</span>${go}</a><a class="ms-btn" href="${up}${p.pdf}" download>Download PDF<span class="sr">: ${esc(p.name)}</span></a></div></div>
     </article>`;
 
 const page = ({title, desc, path, up, theme, body, script}) => `<!DOCTYPE html>
@@ -86,7 +87,7 @@ shown.forEach((p, n) => {
 <div class="ms-head"><p class="m">${esc(p.date)} <i aria-hidden="true">/</i> ${esc(p.field)} <i aria-hidden="true">/</i> ${esc(p.type)}</p><h1>${esc(p.name)}</h1><p class="ms-full">${esc(p.title)}</p></div>
 <div class="ms-grid">
 <aside class="ms-side" aria-labelledby="mine">
-  <section class="ms-box"><h2 id="mine">My contributions</h2><p class="ms-role">${esc(p.role)}</p>${mine(p)}</section>
+  <section class="ms-box"><h2 id="mine">My contributions</h2>${role(p)}${mine(p)}</section>
   <section><h3>Outcome</h3><p class="ms-big"><b>${esc(p.stat[0])}</b> ${esc(p.stat[1])}</p>${list(p.outcomes)}${p.note ? `<p class="ms-note">${esc(p.note)}</p>` : ''}</section>
   <section><h3>How the team did it</h3>${list(p.method)}</section>
   <section><h3>Tools the team used</h3>${list(p.tools, ' class="ms-chips"')}</section>
