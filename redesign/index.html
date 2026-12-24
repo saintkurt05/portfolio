@@ -7,7 +7,7 @@
 <meta name="description" content="Security student at De La Salle University who builds things you can test: a salt-harvesting robot, a playable C game and an evacuation planner.">
 <meta name="theme-color" content="#070707">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='.7' y='.7' width='22.600' height='22.600' rx='5.500' fill='%23122036' stroke='%23f5c542' stroke-width='1.200'/%3E%3Cg transform='translate%28-.2 1%29'%3E%3Cpath d='M5 9h2.6v10H5zM7.6 13.100 9.900 9h2.900L9.900 14l3 5H10l-2.400-4.100zM14.200 9h5.300v2.300h-2.700v1.600h2.300v2.200h-2.300v1.600h2.700V19h-5.300z' fill='%23fff'/%3E%3Cpath d='M6.300 7.500 5.700 3.700l2 1.400L8.900 2.900l1.200 2.200 2-1.400-.6 3.800z' fill='%23f5c542'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='.7' y='.7' width='22.600' height='22.600' rx='5.500' fill='%23070707' stroke='%233b82f6' stroke-width='1.200'/%3E%3Cg transform='translate%28-.2 1%29'%3E%3Cpath d='M5 9h2.6v10H5zM7.6 13.100 9.900 9h2.900L9.900 14l3 5H10l-2.400-4.100zM14.200 9h5.300v2.300h-2.700v1.600h2.300v2.200h-2.300v1.600h2.700V19h-5.300z' fill='%23fff'/%3E%3Cpath d='M6.300 7.500 5.700 3.700l2 1.400L8.900 2.900l1.200 2.200 2-1.400-.6 3.800z' fill='%233b82f6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/big-shoulders-display-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -98,13 +98,15 @@ h2,.d{font:900 clamp(38px,3.7vw,58px)/.92 var(--disp);letter-spacing:-.012em;tex
 .top{display:flex;align-items:center;gap:24px;margin-bottom:clamp(22px,2.4vw,38px)}
 .top i{flex:1;height:1px;background:rgb(255 255 255/.22)}
 .work{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,3.2vw,52px) clamp(18px,1.9vw,30px)}
-.work a{display:block}
+.work article{position:relative;display:flex;flex-direction:column}
+.cover::after{content:"";position:absolute;inset:0;z-index:1}
+.cta2{position:relative;z-index:2;display:flex;gap:26px;margin-top:auto;padding-top:8px}
+.cta2 a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#fff;transition:color .2s}.cta2 a:hover{color:#60a5fa}.cta2 a:last-child{color:#60a5fa}.cta2 .i{width:18px;height:18px}.cta2 a:hover .i{transform:translateX(4px)}
+.also{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;margin-top:clamp(28px,3vw,44px);padding-top:20px;border-top:1px solid var(--line)}.also a{color:#fff;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:4px}
 .pic{position:relative;aspect-ratio:1.66;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:border-color .3s,box-shadow .4s}
 .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.tone img{object-position:50% 0;filter:grayscale(1) contrast(1.05) brightness(.7)}
-.tone::after{content:"";position:absolute;inset:0;background:var(--royal);mix-blend-mode:color}
-.work a:hover .pic,.work a:focus-visible .pic{border-color:var(--blue);box-shadow:0 0 56px -16px rgb(37 99 235/.7)}
-.work a:hover img{transform:scale(1.035)}
+.work article:hover .pic{border-color:var(--blue);box-shadow:0 0 56px -16px rgb(37 99 235/.7)}
+.work article:hover .pic img{transform:scale(1.035)}
 .strip{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
 .strip li{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(10px,1.1vw,18px);background:var(--card);color:#fff;font-weight:500;line-height:1.25}
 .strip b{font:900 clamp(32px,3.4vw,54px)/.85 var(--disp);color:var(--blue)}
@@ -113,7 +115,7 @@ h2,.d{font:900 clamp(38px,3.7vw,58px)/.92 var(--disp);letter-spacing:-.012em;tex
 .cap h3{font:700 17px/1.3 var(--body);color:#fff;letter-spacing:-.005em}
 .cap .m{color:var(--mute)}
 .cap .i{width:26px;height:26px;color:#fff}
-.work a:hover .cap .i{color:var(--blue);transform:translateX(6px)}
+.work article:hover .cap .i{color:var(--blue);transform:translateX(6px)}
 .work p.say{margin-top:12px;font-size:15px;line-height:1.55;max-width:50ch}
 .say strong{color:#fff;font-weight:500}
 
@@ -179,6 +181,7 @@ h2,.d{font:900 clamp(38px,3.7vw,58px)/.92 var(--disp);letter-spacing:-.012em;tex
 .lap .base{height:20px;border-radius:3px 3px 18px 18px;background:linear-gradient(#3a3f49,#15171b 45%,#08090b);box-shadow:0 34px 54px -12px rgb(37 99 235/.45)}
 .lap .base::before{content:"";display:block;width:16%;height:7px;margin:0 auto;border-radius:0 0 7px 7px;background:#08090b}
 .lap .t{margin-top:26px;justify-content:center;width:100%}
+footer a{color:#fff;text-decoration:underline;text-underline-offset:4px;padding:10px 0;margin:-10px 0}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:22px var(--pad) 28px;border-top:1px solid var(--line)}
 
 .js .r{opacity:0;transform:translateY(20px)}
@@ -198,7 +201,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
   html{scroll-padding-top:110px}
   .nums{grid-template-columns:1fr;padding:8px var(--pad)}.nums>div{display:grid;grid-template-columns:136px 1fr;gap:12px;padding:16px 0}.nums>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}.nums dd{font-size:50px}
   .work{grid-template-columns:1fr}.strip b{font-size:44px}
-  .top .t{font-size:12px}
+  .top{flex-wrap:wrap;gap:6px 24px}.top h2{flex:1 1 auto}.top i{flex:1 1 40px}.top .t{font-size:12px;flex-basis:100%}
   .band,.end{grid-template-columns:1fr}.end{--gx:50%}
   .band>div,.band>div:first-child,.band>div:nth-child(2){padding:44px var(--pad)}.band>div+div{border-left:0;border-top:1px solid var(--line)}
   .two>div,.two>div:first-child{padding:44px var(--pad)}
@@ -224,6 +227,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
   .js .r{opacity:1;transform:none}
 }
 </style>
+<link rel="stylesheet" href="widgets.css">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -244,7 +248,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
 
 <header class="nav m">
   <a class="brand" href="#top"><b>Kurt Encarnacion</b>Security student</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#try">Demos</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
   <a class="cta" href="../files/Kurt-Encarnacion-Resume.pdf" download>Resume<span class="sr"> (download PDF)</span></a>
 </header>
 
@@ -271,14 +275,145 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
 </dl>
 
 <section class="pro" id="work" aria-labelledby="h-work">
-  <div class="top r"><h2 id="h-work">Selected projects</h2><i></i><a class="t m" href="../index.html#projects">View all <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
+  <div class="top r"><h2 id="h-work">Selected projects</h2><i></i><a class="t m" href="#security">Cybersecurity so far <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
   <div class="work">
-    <a class="r" href="../index.html#salttech"><div class="pic"><img src="img/salttech.webp" alt="3D model of the SaltTech robot" loading="lazy"></div><div class="cap"><b>01</b><div><h3>SaltTech</h3><p class="m">Salt-harvesting robot</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>I led development, wrote the Arduino code and built the robot.</strong> It recovered 80.58% of the salt on average over five trials. 3rd place, Robotics team category, DSTF Cavite Province.</p></a>
-    <a class="r" href="../index.html#seatrack"><div class="pic tone"><img src="../img/posters/seatrack-thumb.webp" alt="SEATRACK research poster" loading="lazy"></div><div class="cap"><b>02</b><div><h3>SEATRACK</h3><p class="m">Attendance system</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Project leader and main idea, code by Sean Michael S. Caguiwa.</strong> Seat sensors and RFID recorded 98.33% of expected entries correctly. Best Capstone Project, Grade 12 STEM.</p></a>
-    <a class="r" href="../index.html#planner"><div class="pic"><img src="img/quakescape.webp" alt="3D school floor with an evacuation route" loading="lazy"></div><div class="cap"><b>03</b><div><h3>QuakEscape</h3><p class="m">Evacuation planner</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-led with Sean Michael S. Caguiwa, the lead programmer, with AI help.</strong> Routes weigh smoke and crowding, not only distance. The 3D demo uses a made-up floor.</p></a>
-    <a class="r" href="../index.html#quercetin"><div class="pic tone"><img src="../img/posters/quercetin-thumb.webp" alt="Quercetin study research poster" loading="lazy"></div><div class="cap"><b>04</b><div><h3>Shallot quercetin study</h3><p class="m">Life science research</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-lead, team of five.</strong> Computer modeling and lab tests for lupus research. Early findings, not a treatment. 1st place, Life Science team category, DSTF Cavite Province.</p></a>
-    <a class="r" href="../index.html#balatro"><div class="pic"><img src="img/balatro.webp" style="object-position:50% 30%" alt="Balatro Assist running in a terminal" loading="lazy"></div><div class="cap"><b>05</b><div><h3>Balatro Assist</h3><p class="m">Playable C program</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>My C coursework, enhanced after grading with AI help.</strong> A poker-hand scorer that runs in your browser.</p></a>
-    <a class="r" href="../index.html#photosynthesis"><ol class="pic strip"><li><b>1</b>Take six photos</li><li><b>2</b>Choose four</li><li><b>3</b>Select a frame</li><li><b>4</b>Get your strip</li></ol><div class="cap"><b>06</b><div><h3>PHOTOSYNTHESIS</h3><p class="m">Browser photobooth</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Led by Sean Michael Caguiwa, the main proponent and developer.</strong> I’m a collaborator, helping enhance the code.</p></a>
+    <article class="r"><div class="pic"><img src="img/salttech.webp" alt="3D model of the SaltTech robot" loading="lazy"></div><div class="cap"><b>01</b><div><h3><a class="cover" href="#salttech">SaltTech</a></h3><p class="m">Salt-harvesting robot</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>I led development, wrote the Arduino code and built the robot.</strong> It recovered 80.58% of the salt on average over five trials. 3rd place, Robotics team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#salttech">Details<span class="sr">: salttech</span></a><a href="#robot">Drive the robot <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r"><div class="pic"><img src="img/seatrack.webp" alt="3D model of the SEATRACK chair with a card reader" loading="lazy"></div><div class="cap"><b>02</b><div><h3><a class="cover" href="#seatrack">SEATRACK</a></h3><p class="m">Attendance system</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Project leader and main idea, code by Sean Michael S. Caguiwa.</strong> Seat sensors and RFID recorded 98.33% of expected entries correctly. Best Capstone Project, Grade 12 STEM.</p><div class="cta2 m"><a href="#seatrack">Details<span class="sr">: seatrack</span></a><a href="#chair">Try the chair <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r"><div class="pic"><img src="img/quakescape.webp" alt="3D school floor with an evacuation route" loading="lazy"></div><div class="cap"><b>03</b><div><h3><a class="cover" href="#quakescape">QuakEscape</a></h3><p class="m">Evacuation planner</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-led with Sean Michael S. Caguiwa, the lead programmer, with AI help.</strong> Routes weigh smoke and crowding, not only distance. The 3D demo uses a made-up floor.</p><div class="cta2 m"><a href="#quakescape">Details<span class="sr">: quakescape</span></a><a href="#planner">Try the planner <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r"><div class="pic"><img src="img/quercetin.webp" alt="3D model of the quercetin molecule" loading="lazy"></div><div class="cap"><b>04</b><div><h3><a class="cover" href="#quercetin">Shallot quercetin study</a></h3><p class="m">Life science research</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-lead, team of five.</strong> Computer modeling and lab tests for lupus research. Early findings, not a treatment. 1st place, Life Science team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#quercetin">Details<span class="sr">: quercetin</span></a><a href="#molecule">Turn the molecule <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r"><div class="pic"><img src="img/balatro.webp" style="object-position:50% 30%" alt="Balatro Assist running in a terminal" loading="lazy"></div><div class="cap"><b>05</b><div><h3><a class="cover" href="#balatro">Balatro Assist</a></h3><p class="m">Playable C program</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>My C coursework, enhanced after grading with AI help.</strong> A poker-hand scorer that runs in your browser.</p><div class="cta2 m"><a href="#balatro">Play it <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r"><ol class="pic strip"><li><b>1</b>Take six photos</li><li><b>2</b>Choose four</li><li><b>3</b>Select a frame</li><li><b>4</b>Get your strip</li></ol><div class="cap"><b>06</b><div><h3><a class="cover" href="#photosynthesis">PHOTOSYNTHESIS</a></h3><p class="m">Browser photobooth</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Led by Sean Michael Caguiwa, the main proponent and developer.</strong> I’m a collaborator, helping enhance the code.</p><div class="cta2 m"><a href="#photosynthesis">Details<span class="sr">: photosynthesis</span></a><a href="https://seanyooo.github.io/photosynthesisbooth/" target="_blank" rel="noopener">Try the live booth<span class=sr> (opens in a new tab)</span> <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+  </div>
+  <p class="also r"><span class="m b">Also on GitHub</span><span><a href="https://github.com/saintkurt05/DLSU-CCS-Term-1-Grade-Tracker" target="_blank" rel="noopener">DLSU CCS Term 1 Grade Tracker<span class="sr"> (opens in a new tab)</span></a> works out weighted grades and GWA, and the scores needed for a target grade.</span></p>
+</section>
+
+<section class="pro" id="try" aria-labelledby="h-try">
+  <div class="top r"><h2 id="h-try">Try the demos</h2><i></i><button class="sm m" type="button" id="sound-btn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.500 6a8 8 0 0 1 0 12"/></svg><span>Sound off</span></button></div>
+  <p class="lede r">Five small 3D demos of my projects and research. Pick one, press the buttons, and drag to turn it.</p>
+  <article class="lab m-chair" id="lab" aria-label="3D demos">
+    <div class="lab-pick" role="group" aria-label="Choose a demo"><button type="button" data-model="seatrack" aria-pressed="true"><b aria-hidden="true">01</b>SEATRACK chair</button><button type="button" data-model="robot" aria-pressed="false"><b aria-hidden="true">02</b>SaltTech robot</button><button type="button" data-model="quakescape" aria-pressed="false"><b aria-hidden="true">03</b>QuakEscape planner</button><button type="button" data-model="quercetin" aria-pressed="false"><b aria-hidden="true">04</b>Quercetin molecule</button><button type="button" data-model="shallot" aria-pressed="false"><b aria-hidden="true">05</b>Shallot game</button></div>
+    <div class="lab-stage">
+      <canvas id="lab-cv" role="img" aria-label="3D model of the SEATRACK chair"></canvas>
+      <p class="lab-msg" id="lab-msg">Loading the 3D model…</p>
+      <svg class="gs-art" viewBox="0 0 220 380" aria-hidden="true">
+          <g data-part="shoots"><path class="hit" d="M20 0h180v128H20z"/><path d="M92 126C90 78 70 40 30 14c44 14 76 56 82 100zM110 126c-6-46 2-88 34-122-14 40-14 84-12 122z"/></g>
+          <g data-part="roots"><path class="hit" d="M30 312h160v68H30z"/><path d="M84 316c-2 22-22 32-32 54M100 320c0 20-8 34-12 54M118 320c2 20 4 36 12 56M134 316c6 22 22 34 34 52"/></g>
+          <g data-part="skin"><path d="M110 112C98 146 22 168 22 238c0 52 38 84 88 84s88-32 88-84c0-70-76-92-88-126z"/></g>
+          <g data-part="flesh"><path d="M110 156c-8 26-62 44-62 90 0 36 26 58 62 58s62-22 62-58c0-46-54-64-62-90z"/><path class="ln" d="M110 188c-5 18-38 32-38 62 0 23 16 36 38 36s38-13 38-36c0-30-33-44-38-62z"/></g>
+        </svg>
+      <div class="lab-turn m"><button class="sm" type="button" data-turn="-0.6" aria-label="Turn the model left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span aria-hidden="true">Drag to turn</span><button class="sm" type="button" data-turn="0.6" aria-label="Turn the model right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+      <img class="salt-flat" src="img/salttech.webp" alt="The SaltTech robot" loading="lazy">
+      <canvas class="salt-only" id="salt-cv" role="img" aria-label="3D model of the SaltTech robot on a salt pan"></canvas>
+      <div class="salt-lbls salt-only" aria-hidden="true"><svg id="salt-lines"></svg><span style="left:12px;bottom:14px">Spiral brush</span><span style="right:12px;bottom:14px">Wedge</span><span style="right:12px;top:14px">Arduino UNO</span><span style="left:12px;top:14px">HC-05</span><span style="left:12px;top:44%">DC motor</span><span style="left:12px;top:14px">Cover</span></div>
+    </div>
+    <div class="lab-side">
+    <div id="lab-robot" hidden>
+      <h3>Drive the salt harvester</h3>
+      <p>SaltTech is the robot I led and built to scrape and collect salt. Open the cover to see its parts, or drive it around the pan.</p>
+      <div class="salt-ui">
+      <div class="lab-act"><button class="btn pri" type="button" id="salt-mode" aria-pressed="false">Drive the robot</button><button class="btn" type="button" id="salt-lid" aria-pressed="false">Open the cover</button></div>
+      <div class="salt-drive" id="salt-drive" hidden>
+        <div class="pad" role="group" aria-label="Drive the robot"><button type="button" data-go="1,0" style="grid-area:1/2" aria-label="Forward"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="0,1" style="grid-area:2/1" aria-label="Turn left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-go="-1,0" style="grid-area:2/2" aria-label="Backward"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" data-go="0,-1" style="grid-area:2/3" aria-label="Turn right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+        <div class="salt-stat"><b id="salt-pct">0%</b>of the salt collected<p class="note">Hold a button, or use your arrow keys.</p><button class="sm" type="button" id="salt-refill">Refill the pan</button></div>
+      </div>
+      </div>
+      <p class="sr" id="salt-say" role="status"></p>
+      <p class="note">Playable demo, not trial data.</p>
+    </div>
+    <div id="lab-seatrack">
+      <h3>Two checks before anyone is present</h3>
+      <p>A card alone can be tapped by a friend. SEATRACK also checks that someone is in the seat. Try one without the other.</p>
+      <div class="lab-act"><button class="btn pri" type="button" id="lab-card" aria-pressed="false">Tap ID card</button><button class="btn" type="button" id="lab-sit" aria-pressed="false">Take the seat</button></div>
+      <dl class="lab-read"><div><dt>RFID card</dt><dd id="lr-card"></dd></div><div><dt>Seat sensor</dt><dd id="lr-seat"></dd></div><div class="res"><dt>Attendance</dt><dd><span id="lr-res" role="status"></span></dd></div></dl>
+      <p class="note">Simplified demo. It doesn’t use real student data.</p>
+      </div>
+      <div id="lab-quercetin" hidden>
+      <h3>The compound we studied</h3>
+      <p>Quercetin, C₁₅H₁₀O₇, is a flavonoid found in shallots. Our study looked at how it might bind to proteins linked to lupus.</p>
+      <div class="lab-act"><button class="btn pri" type="button" id="lab-oh" aria-pressed="false">Highlight OH groups</button><button class="btn" type="button" id="lab-h" aria-pressed="false">Hide hydrogens</button></div>
+      <ul class="lab-key"><li><i style="background:#56647c"></i>Carbon</li><li><i style="background:#3b82f6"></i>Oxygen</li><li><i style="background:#eef5fb"></i>Hydrogen</li></ul>
+      <p class="note">Simplified model of the structure, not a docking result.</p>
+      </div>
+      <div id="lab-quakescape" hidden>
+      <h3>Find the safest way out</h3>
+      <p>Tap a room to start there. Tap a hallway to add smoke, again for a crowd, and again to clear it.</p>
+      <p class="qe-room"><label for="qe-room">Start in</label><select id="qe-room"></select></p>
+      <div class="lab-act"><button class="btn pri" type="button" id="qe-go">Start the drill</button><button class="btn" type="button" id="qe-smoke">Add smoke<span class="sr"> on the route</span></button><button class="btn" type="button" id="qe-crowd">Add a crowd<span class="sr"> on the route</span></button><button class="btn" type="button" id="qe-clear">Clear all<span class="sr"> hallways</span></button></div>
+      <dl class="lab-read"><div><dt>Safest route</dt><dd id="qe-exit"></dd></div><div><dt>Passes through</dt><dd id="qe-thru"></dd></div></dl>
+      <p class="qe-say" id="qe-say" role="status"></p>
+      <ul class="lab-key"><li><i style="background:#60a5fa"></i>Safest route</li><li><i class="dot"></i>Shortest, if different</li></ul>
+      <p class="note">QuakEscape used a modified Dijkstra’s algorithm that counts smoke and crowds as well as distance. This is a small demo of that idea made for this site, not the team’s app. The floor and numbers are made up, so don’t use it as a real evacuation plan.</p>
+      </div>
+      <div class="guess" id="lab-shallot" hidden>
+      <h3 id="gs-title">Guess the best part</h3>
+      <p id="gs-q">We tested four parts of the shallot in the lab. Which one do you think worked best?</p>
+      <div class="gs-pick" role="group" aria-labelledby="gs-q"><button class="btn gs-b" type="button" data-part="skin" aria-pressed="false">Skin</button><button class="btn gs-b" type="button" data-part="flesh" aria-pressed="false">Flesh</button><button class="btn gs-b" type="button" data-part="roots" aria-pressed="false">Roots</button><button class="btn gs-b" type="button" data-part="shoots" aria-pressed="false">Shoots</button></div>
+      <p class="gs-say" id="gs-say" role="status"></p>
+      <div class="gs-out" id="gs-out"><div>
+      <h4>Protein denaturation prevented, %</h4>
+      <p class="gs-key"><span><i></i>Fresh</span><span><i class="d"></i>Dried</span><span><i class="c"></i>Diclofenac sodium, 89.00</span></p>
+      <ul class="gs-rows">
+      <li data-part="skin"><b>Skin</b><span class="gs-t" aria-hidden="true"><i style="--w:92.78%"></i><i class="d" style="--w:89.50%"></i></span><span class="gs-v"><span><span class="sr">fresh </span>92.78<span class="sr">%, </span></span><span><span class="sr">dried </span>89.50<span class="sr">%</span></span></span></li>
+      <li data-part="flesh"><b>Flesh</b><span class="gs-t" aria-hidden="true"><i style="--w:83.95%"></i><i class="d" style="--w:87.15%"></i></span><span class="gs-v"><span><span class="sr">fresh </span>83.95<span class="sr">%, </span></span><span><span class="sr">dried </span>87.15<span class="sr">%</span></span></span></li>
+      <li data-part="roots"><b>Roots</b><span class="gs-t" aria-hidden="true"><i style="--w:78.84%"></i><i class="d" style="--w:80.10%"></i></span><span class="gs-v"><span><span class="sr">fresh </span>78.84<span class="sr">%, </span></span><span><span class="sr">dried </span>80.10<span class="sr">%</span></span></span></li>
+      <li data-part="shoots"><b>Shoots</b><span class="gs-t" aria-hidden="true"><i style="--w:75.89%"></i><i class="d" style="--w:81.19%"></i></span><span class="gs-v"><span><span class="sr">fresh </span>75.89<span class="sr">%, </span></span><span><span class="sr">dried </span>81.19<span class="sr">%</span></span></span></li>
+      </ul>
+      <p class="gs-note">Average of three readings each. Diclofenac sodium is the anti-inflammatory drug we compared against. This is one test-tube assay, so it says the extract is worth studying, not that it treats lupus.</p>
+      </div></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="pro play" id="balatro" aria-labelledby="h-bal">
+  <div class="top r"><h2 id="h-bal">Balatro Assist</h2><i></i><span class="m b">C, playable</span></div>
+  <div class="play-head r"><p>A poker-hand scorer inspired by the game Balatro. This is the real C program, compiled to WebAssembly and running in a terminal on this page.</p><button class="btn pri" type="button" id="tw-play">Play Balatro Assist</button></div>
+  <div class="tw" id="tw">
+          <div class="tw-bar"><span class="tw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="tw-title">~/balatro</span>
+            <label class="sw"><input type="checkbox" id="tw-auto" checked>Deal cards for me</label></div>
+          <div class="tw-body">
+            <div id="tw-shell"><div id="tw-log" aria-live="polite"></div>
+              <form id="tw-form"><span aria-hidden="true"><b>visitor@kurt</b>:<em>~/balatro</em>$</span><input id="tw-in" type="text" aria-label="Terminal command" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form></div>
+            <div id="tw-screen" tabindex="0" role="application" aria-label="Balatro Assist. Arrow keys move, Space selects, Enter confirms, Escape goes back."></div>
+          </div>
+          <div id="tw-keys" role="group" aria-label="Game keys"></div>
+          <p class="sr" id="tw-live" aria-live="polite"></p>
+        </div>
+  <ol class="how">
+          <li><b>Pick three Jokers</b>Each one changes the score. Press R for a random one.</li>
+          <li><b>Select up to five cards</b>Arrows and Space, or tap a card. The score previews live.</li>
+          <li><b>Play the hand</b>Press Enter and watch Chips × Mult build step by step.</li>
+        </ol>
+  <div class="play-foot"><p class="note">Began as my CCPROG1 machine project. This enhanced edition was built after grading, with AI assistance.</p><a class="t m" href="https://github.com/saintkurt05/Machine-Project-for-CCPROG1-BALATRO-ASSIST" target="_blank" rel="noopener">C source on GitHub<span class="sr"> (opens in a new tab)</span> <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
+</section>
+
+<section class="pro" id="playground" aria-labelledby="h-pg">
+  <div class="top r"><h2 id="h-pg">Try two security basics</h2><i></i></div>
+  <p class="lede r">Small demos of ideas I’m learning about. They run entirely in your browser, and nothing you type leaves this page.</p>
+  <div class="tools2">
+    <div class="tool"><h3>Password strength</h3><p>Estimates entropy, the statistics behind how hard a password is to guess, and how long a brute-force attack might take.</p>
+          <label for="pw">Try a password (not a real one)</label>
+          <div class="field">
+            <input id="pw" type="password" autocomplete="off" spellcheck="false" aria-describedby="pw-verdict">
+            <button class="sm" type="button" id="pw-show" aria-pressed="false">Show</button>
+          </div>
+          <div class="meter" aria-hidden="true"><i id="pw-bar"></i></div>
+          <div class="verdict" id="pw-verdict" aria-live="polite"><span id="pw-label">Start typing</span><span id="pw-bits">0 bits</span></div>
+          <p id="pw-time">Estimated crack time: —</p>
+          <ul class="checks" id="pw-checks"></ul>
+          <p class="note">Assumes an offline attacker guessing 10 billion passwords a second. A rough model: it catches common words and swaps like @ for a, but real attackers use far bigger wordlists.</p></div>
+    <div class="tool"><h3>Caesar cipher</h3><p>One of the oldest ciphers: shift every letter by a fixed amount. Encrypt a message, then see how easily it breaks.</p>
+          <div class="seg" role="group" aria-label="Mode">
+            <button type="button" data-mode="enc" aria-pressed="true">Encrypt</button>
+            <button type="button" data-mode="dec" aria-pressed="false">Decrypt</button>
+          </div>
+          <label for="ct-in">Message</label>
+          <textarea id="ct-in" spellcheck="false">Hello from Imus</textarea>
+          <div class="shift"><label for="ct-shift">Shift</label><input id="ct-shift" type="range" min="1" max="25" value="3"><output id="ct-val" for="ct-shift">3</output></div>
+          <div class="out" id="ct-out" aria-live="polite"></div>
+          <div class="field"><button class="sm" type="button" id="ct-brute">Try all 25 shifts</button><button class="sm" type="button" id="ct-copy">Copy result</button></div>
+          <div class="out" id="ct-all" hidden tabindex="0"></div>
+          <p class="note">Why it’s weak: there are only 25 keys, so a computer tries them all instantly. Modern encryption uses keys far too large to brute-force.</p></div>
   </div>
 </section>
 
@@ -293,7 +428,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
     </ul>
     <div class="skills r"><h3 class="sub">Skills</h3>
       <ul class="chips m"><li>C</li><li>Python</li><li>HTML</li><li>Arduino IDE</li><li>Tinkercad</li><li>Packet Tracer</li><li>Statistics</li><li>Jamovi</li><li>SwissADME</li><li>GitHub</li><li>VS Code</li></ul>
-      <a class="t m" style="margin-top:18px" href="../index.html#credentials">Scholarships and certificates <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+      <a class="t m" style="margin-top:18px" href="#credentials">Scholarships and certificates <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
     </div>
   </div>
   <div>
@@ -323,16 +458,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
       <li><span class="m">Leadership</span><div><b>P-VALUE Club</b><small>Co-Chairperson, later invited back as a resource speaker</small></div></li>
       <li><span class="m">May – Oct 2026</span><div><b>McDonald’s Philippines</b><small>Guest Experience Leader</small></div></li>
     </ol>
-    <a class="t m" href="../index.html#experience">All experience <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    <a class="t m" href="#all-experience">All experience <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
   </div>
   <div>
-    <h2 class="r">Pageantry &amp; modeling</h2>
+    <h2 class="r" id="stage">Pageantry &amp; modeling</h2>
     <ul class="crowns r">
       <li><div class="ph"><img src="../img/pageants/academic-learning-camp.jpg" style="object-position:52% 0" alt="Kurt in a crown, gold cape and sash, holding a scepter" loading="lazy"></div><b>King of Academic Learning Camp</b><small>2025, Cavite Province</small></li>
       <li><div class="ph"><img src="../img/pageants/united-nations.jpg" style="object-position:60% 30%" alt="Kurt as Mr. Ukraine in a winged national costume" loading="lazy"></div><b>King of United Nations</b><small>2024, represented Ukraine</small></li>
       <li><div class="ph"><img src="../img/pageants/science-technology-week.jpg" style="object-position:45% 0" alt="Kurt in a costume with gold and silver shoulder pieces" loading="lazy"></div><b>King of National Science Technology Week</b><small>2024</small></li>
       <li><div class="ph"><img src="../img/pageants/shs-caravan.jpg" style="object-position:50% 0" alt="Kurt in a rose suit, sash and gold crown" loading="lazy"></div><b>King of Senior High School Caravan</b><small>2025</small></li>
     </ul>
+    <h3 class="sub">Special awards</h3>
+    <ul class="chips m r" style="margin-bottom:14px"><li>Best in National Costume</li><li>Best in Advocacy Video</li><li>Mr. Photogenic: Faces of Change</li><li>Best in Futuristic Future Wear</li><li>Best in Career Wear</li><li>Best in Casual Wear</li></ul>
     <a class="t m" href="mailto:kurtenca05@gmail.com?subject=Modeling%20%26%20creative%20inquiry">Open to modeling: email me <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
   </div>
 </section>
@@ -345,12 +482,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
     <li><a href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#mail"/></svg></span>kurtenca05@gmail.com</a></li>
     <li><a href="https://www.linkedin.com/in/kurt-encarnacion/" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#in"/></svg></span>linkedin.com/in/kurt-encarnacion<span class="sr"> (opens in a new tab)</span></a></li>
     <li><a href="https://github.com/saintkurt05" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#gh"/></svg></span>github.com/saintkurt05<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a href="../files/Kurt-Encarnacion-CV.pdf" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></span>CV, awards and education<span class="sr"> (PDF, opens in a new tab)</span></a></li>
     <li><span class="row"><span class="ring"><svg class="i" aria-hidden="true"><use href="#pin"/></svg></span>Imus, Calabarzon, Philippines</span></li>
   </ul>
-  <a class="lap r" href="../index.html"><div class="scr"><img src="img/tv-room.webp" width="1280" height="800" alt="Kurt’s interactive 3D TV room" loading="lazy"></div><div class="base"></div><span class="t m">Step into my 3D TV room <svg class="i" aria-hidden="true"><use href="#go"/></svg></span></a>
+  <a class="lap r" href="#planner"><div class="scr"><img src="img/quakescape.webp" width="1280" height="771" alt="The QuakEscape 3D planner" loading="lazy"></div><div class="base"></div><span class="t m">Try the 3D planner <svg class="i" aria-hidden="true"><use href="#go"/></svg></span></a>
 </section>
 </main>
-<footer class="m"><span>© 2026 Kurt Alvin G. Encarnacion</span><span>Information Security Student</span></footer>
+<footer class="m"><span>© 2026 Kurt Alvin G. Encarnacion</span><a href="https://strava.app.link/0xeOjSqOV8b" target="_blank" rel="noopener noreferrer">My Strava<span class="sr"> (opens in a new tab)</span></a><span>Information Security Student</span></footer>
+<dialog class="box" id="box" aria-labelledby="box-title">
+  <div class="box-bar"><span class="m" id="box-kind"></span><button class="sm" type="button" id="box-prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span class="word2">Previous</span><span class="sr"> project</span></button><button class="sm" type="button" id="box-next"><span class="word2">Next</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><span class="sr"> project</span></button><button class="sm" type="button" id="box-close">Close</button></div>
+  <div class="box-in" id="box-body"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
@@ -364,5 +507,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
   document.querySelectorAll('main>section').forEach(s => spy.observe(s));
 })();
 </script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script src="../balatro.js"></script>
 </body>
 </html>

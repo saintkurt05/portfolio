@@ -6,7 +6,7 @@ import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pages = ['index.html', '404.html', 'balatro.js', 'lab3d.js'], folders = ['img', 'files', 'sounds', 'redesign'];
-const types = {'.html':'text/html; charset=utf-8', '.js':'text/javascript', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.pdf':'application/pdf', '.mp3':'audio/mpeg', '.woff2':'font/woff2'};
+const types = {'.html':'text/html; charset=utf-8', '.js':'text/javascript', '.css':'text/css', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.pdf':'application/pdf', '.mp3':'audio/mpeg', '.woff2':'font/woff2'};
 http.createServer((req, res) => {
   try {
     let p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^\/+/, '');
