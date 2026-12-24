@@ -8,6 +8,7 @@
 - `lab3d.src.js`: the 3D lab demos
 - `salt3d.src.js`: the 3D salt harvester
 - `entry.js`: joins the demos and the robot together
+- `balatro-cover.src.js`: draws `img/balatro.webp`, the 3D cover of the Balatro Assist card. Not part of `lab3d.js`
 - `make-headers.mjs`: writes the security rules (`_headers`) on each upload. Not part of `lab3d.js`
 
 ## Steps

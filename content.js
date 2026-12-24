@@ -38,10 +38,10 @@ const KIND = {org:'Campus organization', lead:'Leadership', work:'Work'};
 // pageants: to show a real photo, save it in img/pageants/ and put its name in photo, for example photo:'img/pageants/united-nations.jpg'
 // alt describes the photo; pos is the part to keep in view, for example '50% 20%'. Until then the gold drawing shows.
 const pageants = [
-  {title:'King of Academic Learning Camp', year:'2025', note:'Cavite Province', photo:'img/pageants/academic-learning-camp.jpg', alt:'Kurt on stage in a crown, gold cape and Academic Learning Camp 2025 sash, holding a scepter and a certificate', pos:'52% 0', art:'book'},
+  {title:'King of Academic Learning Camp', year:'2025', note:'Cavite Province • Represented my school (ETTMNIHS)', photo:'img/pageants/academic-learning-camp.jpg', alt:'Kurt on stage in a crown, gold cape and Academic Learning Camp 2025 sash, holding a scepter and a certificate', pos:'52% 0', art:'book'},
   {title:'King of United Nations', year:'2024', note:'Represented Ukraine', photo:'img/pageants/united-nations.jpg', alt:'Kurt as Mr. Ukraine in a handmade national costume with a silver and gold winged headpiece', pos:'60% 30%', art:'globe'},
-  {title:'King of National Science Technology Week', year:'2024', photo:'img/pageants/science-technology-week.jpg', alt:'Kurt smiling in a costume with gold and silver shoulder pieces', pos:'45% 0', art:'atom'},
-  {title:'King of Senior High School Caravan', year:'2025', photo:'img/pageants/shs-caravan.jpg', alt:'Kurt in a rose suit wearing the SHS Caravan King 2025 sash and a gold crown', pos:'50% 0', art:'compass'}
+  {title:'King of National Science Technology Week', year:'2024', note:'Represented my section (STEM 1)', photo:'img/pageants/science-technology-week.jpg', alt:'Kurt smiling in a costume with gold and silver shoulder pieces', pos:'45% 0', art:'atom'},
+  {title:'King of Senior High School Caravan', year:'2025', note:'Represented my strand (STEM)', photo:'img/pageants/shs-caravan.jpg', alt:'Kurt in a rose suit wearing the SHS Caravan King 2025 sash and a gold crown', pos:'50% 0', art:'compass'}
 ];
 const pageantAwards = ['Best in National Costume', 'Best in Advocacy Video', 'Mr. Photogenic: Faces of Change', 'Best in Futuristic Future Wear', 'Best in Career Wear', 'Best in Casual Wear'];
 
