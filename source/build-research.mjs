@@ -14,6 +14,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const list = (a, c = '') => `<ul${c}>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 const go = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg>', back = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m6 6-6-6 6-6"/></svg>', down = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M4 21h16"/></svg>';
 
+// newest first: a month and year where there is one, otherwise the year
+const time = p => Date.parse(/^[A-Z][a-z]+ \d{4}$/.test(p.date) ? '1 ' + p.date : `1 January ${p.year}`);
+papers.sort((a, b) => b.year - a.year);   // newest year first; within a year, the order in manuscripts.js
+
 const seen = new Set();
 for (const p of papers) {
   for (const k of ['slug', 'name', 'title', 'year', 'pdf', 'summary', 'role']) if (!p[k]) { console.error(`manuscripts.js: "${p.name || p.slug}" has no ${k}`); process.exit(1); }
@@ -23,14 +27,19 @@ for (const p of papers) {
   if (statSync(join(root, p.pdf)).size > 25e6) { console.error(`${p.pdf} is over Cloudflare’s 25 MB limit`); process.exit(1); }
 }
 const ready = p => p.contributions.length && !p.hold, shown = papers.filter(p => !live || ready(p)), held = papers.filter(p => !ready(p));
-const role = p => `<p class="ms-role${p.badge ? ' tag' : ''}">${esc(p.role)}</p>`;
+const role = p => `<p class="ms-role">${esc(p.role)}</p>`;
 const mine = p => p.contributions.length ? list(p.contributions) + (p.hold ? '<p class="ms-todo">On hold: only you can see this paper. It won’t be uploaded until you remove its hold line in manuscripts.js.</p>' : '') : '<p class="ms-todo">Draft: add your contributions in manuscripts.js. This paper won’t be uploaded until you do.</p>';
 
+// a proposal has no result to show.
+const stat = p => /proposal/i.test(p.type) ? `<div class="ms-stat plan"><b>Proposal</b><span>${esc(p.stat[0])} ${esc(p.stat[1])}</span></div>`
+  : `<div class="ms-stat"><b>${esc(p.stat[0])}</b><span>${esc(p.stat[1])}</span></div>`;
+const kind = p => `<p class="m"><b>${esc(p.year)}</b> <i aria-hidden="true">/</i> ${esc(p.field)} <i aria-hidden="true">/</i> ${esc(p.type)}</p>`;
+
 // one paper in a list; up is the way back to the main folder, here is the way to the research folder
-const row = (p, up, here, h) => `<article class="ms-row r">
-      <div class="ms-stat"><b>${esc(p.stat[0])}</b><span>${esc(p.stat[1])}</span></div>
-      <div class="ms-main"><p class="m">${esc(p.year)} <i aria-hidden="true">/</i> ${esc(p.field)} <i aria-hidden="true">/</i> ${esc(p.type)}</p><${h}><a href="${here}${p.slug}/">${esc(p.name)}</a></${h}><p class="ms-full">${esc(p.title)}</p><p class="ms-sum">${esc(p.summary)}</p>${p.note ? `<p class="ms-note">${esc(p.note)}</p>` : ''}</div>
-      <div class="ms-mine"><p class="m">My role</p>${role(p)}${mine(p)}<div class="ms-act"><a class="ms-btn pri" href="${here}${p.slug}/">Read manuscript<span class="sr">: ${esc(p.name)}</span>${go}</a><a class="ms-btn" href="${up}${p.pdf}" download>Download PDF<span class="sr">: ${esc(p.name)}</span></a></div></div>
+const row = (p, up, here, h) => `<article class="ms-row r" data-spot>
+      ${stat(p)}
+      <div class="ms-main">${kind(p)}<${h}><a href="${here}${p.slug}/">${esc(p.name)}</a></${h}><p class="ms-sum">${esc(p.summary)}</p>${p.note ? `<p class="ms-note">${esc(p.note)}</p>` : ''}<details class="ms-more"><summary>Full title<span class="sr"> of ${esc(p.name)}</span></summary><p class="ms-full">${esc(p.title)}</p></details></div>
+      <div class="ms-mine"><p class="m">My part</p>${role(p)}${mine(p)}<div class="ms-act"><a class="ms-btn" href="${here}${p.slug}/">Read the paper<span class="sr">: ${esc(p.name)}</span>${go}</a><a class="ms-pdf" href="${up}${p.pdf}" download>PDF<span class="sr">: download ${esc(p.name)}</span>${down}</a></div></div>
     </article>`;
 
 const page = ({title, desc, path, up, theme, body, script}) => `<!DOCTYPE html>
@@ -53,6 +62,7 @@ ${icon}
 <link rel="preload" href="${up}fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${theme}">
 <link rel="stylesheet" href="${up}research.css">
+<link rel="stylesheet" href="${up}motion.css">
 ${script ? `<script type="module" src="${up}research.js"></script>\n` : ''}</head>
 <body class="paper">
 <a class="skip" href="#main">Skip to content</a>
@@ -74,8 +84,8 @@ const toRoot = sub ? './' : '../', home = up => sub ? HOME + '#research' : up + 
 writeFileSync(join(dir, 'theme.css'), `/* made by source/build-research.mjs from index.html */\n${theme.replaceAll('url(fonts/', `url(${toRoot}fonts/`)}\n`);
 writeFileSync(join(dir, 'index.html'), page({
   title: 'Research & manuscripts', desc: 'Student research papers by Kurt Encarnacion and teammates, with Kurt’s role in each.', path: '', up: toRoot, theme: 'theme.css',
-  body: `<header class="ms-bar"><a class="ms-back" href="${home(toRoot)}">${back}<span>Back to portfolio</span></a></header>
-<main id="main" class="ms-index"><div class="ms-head"><p class="m">${shown.length} papers</p><h1>Research &amp; manuscripts</h1><p>Student research I worked on with my teammates in senior high school. Each page starts with what I did.</p></div>
+  body: `<header class="ms-bar"><a class="ms-back" href="${home(toRoot)}">${back}<span>Back to portfolio</span></a><nav class="ms-nav m" aria-label="Main">${['work', 'about', 'contact'].map(x => `<a href="${(sub ? HOME : toRoot) + '#' + x}">${x[0].toUpperCase() + x.slice(1)}</a>`).join('')}</nav></header>
+<main id="main" class="ms-index"><div class="ms-head"><p class="m">${shown.length} papers</p><h1>Research &amp; manuscripts</h1><p>Student research I worked on with my teammates in senior high school, newest first. Each page starts with what I did.</p></div>
     ${shown.map(p => row(p, toRoot, '', 'h2')).join('\n    ')}
 </main>`}));
 
@@ -88,7 +98,7 @@ shown.forEach((p, n) => {
 <div class="ms-grid">
 <aside class="ms-side" aria-labelledby="mine">
   <section class="ms-box"><h2 id="mine">My contributions</h2>${role(p)}${mine(p)}</section>
-  <section><h3>Outcome</h3><p class="ms-big"><b>${esc(p.stat[0])}</b> ${esc(p.stat[1])}</p>${list(p.outcomes)}${p.note ? `<p class="ms-note">${esc(p.note)}</p>` : ''}</section>
+  <section><h3>Outcome</h3><p class="ms-big"><b>${esc(p.stat[0])}</b> ${esc(p.stat[1])}</p>${p.finding ? `<p class="ms-find">${esc(p.finding)}</p>` : ''}${list(p.outcomes)}${p.note ? `<p class="ms-note">${esc(p.note)}</p>` : ''}</section>
   <section><h3>How the team did it</h3>${list(p.method)}</section>
   <section><h3>Tools the team used</h3>${list(p.tools, ' class="ms-chips"')}</section>
   <section><h3>Authors</h3><p>${p.authors.map(a => a.startsWith('Kurt') ? `<strong>${esc(a)}</strong>` : esc(a)).join(', ')}</p><p>Research adviser: ${esc(p.adviser)}</p></section>
@@ -107,7 +117,7 @@ ${shown.length > 1 ? `<a class="ms-next" href="../${next.slug}/"><span class="m"
 });
 
 if (sub) {
-  for (const f of ['fonts', 'manuscripts', 'pdfjs', 'research.css', 'research.js']) cpSync(join(root, f), join(out, f), {recursive: true, filter: s => !s.endsWith('.DS_Store')});
+  for (const f of ['fonts', 'manuscripts', 'pdfjs', 'research.css', 'motion.css', 'research.js']) cpSync(join(root, f), join(out, f), {recursive: true, filter: s => !s.endsWith('.DS_Store')});
   writeFileSync(join(out, '_headers'), `/*\n  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/manuscripts/*\n  ! Content-Security-Policy\n`);
 } else {
   const file = join(out, 'index.html'), a = '<!-- research:start -->', b = '<!-- research:end -->', h = readFileSync(file, 'utf8');
