@@ -29,5 +29,8 @@ writeFileSync(join(dir, '_headers'), `/*
 # PDFs open in the browser's own viewer, which needs the page rules left out
 /files/*
   ! Content-Security-Policy
+
+/manuscripts/*
+  ! Content-Security-Policy
 `);
 console.log(`_headers written: ${own.length} page scripts allowed`);

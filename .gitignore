@@ -11,3 +11,6 @@ node_modules
 
 # Unpublished drafts
 drafts/
+
+# Made by source/build-research.mjs
+/research/

@@ -48,3 +48,8 @@ Last checked: 22 December 2026. Confirm line numbers and sizes before relying on
 ## Open questions for Kurt
 - Which special award came from which pageant?
 - Is it "Best in Futuristic Future Wear" or "Futuristic Wear"?
+
+## Research papers
+- `manuscripts.js` holds every paper's details. `source/build-research.mjs` makes `research/` and the cards in `index.html`; don't edit those by hand.
+- Only trimmed copies from `add-paper.sh` go in `manuscripts/`. The originals hold home addresses, phone numbers, signatures and consent forms and must never be uploaded.
+- Never guess a contribution. A paper with none listed stays a draft and isn't uploaded.

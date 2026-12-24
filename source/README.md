@@ -24,3 +24,5 @@ npm run build
 `node_modules` is only needed while building and can be deleted afterwards. Git ignores it.
 
 Keep `"type": "commonjs"` in `package.json`. Without it the build still works, but the output isn't byte for byte the same.
+
+`build-research.mjs` and `prepare-pdf.swift` make the research pages. See [RESEARCH.md](RESEARCH.md).

@@ -51,7 +51,7 @@ const copy = async (text, ok) => { try { await navigator.clipboard.writeText(tex
   };
   // demos have their own addresses, and addresses from the old 3D room still lead somewhere useful
   const DEMO = {chair:'seatrack', robot:'robot', planner:'quakescape', molecule:'quercetin', guess:'shallot', models:''};
-  const OLD = {room:'top', background:'experience', education:'about', strengths:'about', research:'work', projects:'work', cases:'work', beyond:'stage', recruiter:'about', scholarships:'credentials', tools:'security', modeling:'stage', cybersecurity:'security', studies:'work', salt3d:'robot'};
+  const OLD = {room:'top', background:'experience', education:'about', strengths:'about', projects:'work', cases:'work', beyond:'stage', recruiter:'about', scholarships:'credentials', tools:'security', modeling:'stage', cybersecurity:'security', studies:'work', salt3d:'robot'};
   const ORDER = ['salttech', 'seatrack', 'quakescape', 'quercetin', 'photosynthesis'];
   const box = $('box'), body = $('box-body'); let at = '', from = null, quiet = false, arriving = false;
   const fill = id => { at = id; $('box-kind').textContent = BOX[id][0]; body.innerHTML = BOX[id][1](); const n = ORDER.includes(id); $('box-prev').hidden = $('box-next').hidden = !n; box.scrollTop = 0; };
