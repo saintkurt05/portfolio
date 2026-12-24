@@ -65,7 +65,7 @@ h2,.d{font:400 clamp(35px,3.4vw,54px)/1.06 var(--disp);letter-spacing:-.01em;tex
    Each row spans the screen in the font's own shape; --step is the space between rows, and on wide screens each row shows only the part below the one before it */
 .hero{--u:min(1vw,1.6svh);--h:max(100svh,620px);--n:72px;--row:calc(98.4vw*.2433);--step:min(var(--row)*1.04,(var(--h) - var(--n) - 12px - var(--row))/3.6);position:relative;isolation:isolate;overflow:hidden;height:var(--h);background:#050505;border-bottom:1px solid var(--line)}
 .word{position:absolute;z-index:10;inset:0;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(#000 30%,rgb(0 0 0/.72) 62%,rgb(0 0 0/.4) 82%,transparent);mask-image:linear-gradient(#000 30%,rgb(0 0 0/.72) 62%,rgb(0 0 0/.4) 82%,transparent)}
-.word svg{position:absolute;left:.8vw;top:calc(var(--n) + 12px + var(--i)*var(--step));width:98.4vw;height:auto;fill:var(--c);clip-path:inset(max(0px,var(--row) - var(--step) + max(4px,.4vw)) 0 0)}
+.word svg{position:absolute;left:.8%;top:calc(var(--n) + 12px + var(--i)*var(--step));width:98.4%;height:auto;fill:var(--c);clip-path:inset(max(0px,var(--row) - var(--step) + max(4px,.4vw)) 0 0)}
 .word svg:first-child{clip-path:none}
 .word text{font:400 100px/1 var(--disp);letter-spacing:-.02em}
 .me{position:absolute;z-index:20;left:50%;bottom:0;transform:translateX(-50%);height:calc(var(--h)*.84);aspect-ratio:1230/1296}
