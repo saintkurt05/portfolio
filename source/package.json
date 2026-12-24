@@ -4,7 +4,7 @@
   "type": "commonjs",
   "description": "Builds ../lab3d.js from the 3D sources in this folder.",
   "scripts": {
-    "build": "esbuild entry.js --bundle --minify --format=iife --target=es2019 --legal-comments=inline --outfile=../redesign/lab3d.js"
+    "build": "esbuild entry.js --bundle --minify --format=iife --target=es2019 --legal-comments=inline --outfile=../lab3d.js"
   },
   "dependencies": {
     "three": "0.188.0"

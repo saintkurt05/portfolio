@@ -12,8 +12,8 @@ if (!own.length) { console.error('No scripts found in index.html'); process.exit
 const csp = [
   "default-src 'none'",
   `script-src 'self' 'wasm-unsafe-eval' ${own.join(' ')}`,        // wasm: the C game
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", // the page sets colors and sizes in style attributes
-  "font-src https://fonts.gstatic.com data:",
+  "style-src 'self' 'unsafe-inline'", // the page sets colors and sizes in style attributes
+  "font-src 'self'",
   "img-src 'self' data: blob:", "media-src 'self'", "connect-src 'self'",
   "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'"
 ].join('; ');

@@ -1,5 +1,5 @@
 // Makes the page's interactive parts work. The words in the pop-ups are in content.js.
-const ROOT = '../';   // where img, files, sounds and balatro.js are; '' once this page is the front page
+const ROOT = '';   // where img, files, sounds and balatro.js are; '' once this page is the front page
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const calmQ = matchMedia('(prefers-reduced-motion: reduce)'), motionOff = () => calmQ.matches;
