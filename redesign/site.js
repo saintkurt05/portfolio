@@ -64,7 +64,7 @@ const copy = async (text, ok) => { try { await navigator.clipboard.writeText(tex
     id = OLD[id] || id;
     if (Object.hasOwn(BOX, id)) { open(id); return true; }
     shut(); if (Object.hasOwn(DEMO, id)) { demo(id); return true; }
-    if (id && id !== location.hash.slice(1) && $(id)) { jump(id); return true; }
+    if (id && (arriving || id !== location.hash.slice(1)) && $(id)) { jump(id); return true; }
     return false;
   };
   document.addEventListener('click', e => {

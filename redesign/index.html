@@ -50,7 +50,7 @@ h2,.d{font:400 clamp(35px,3.4vw,54px)/1.06 var(--disp);letter-spacing:-.01em;tex
 .t:hover{color:#60a5fa}.t:hover .i{transform:translateX(5px)}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:clamp(18px,2.8vw,42px);height:72px;padding:0 var(--pad);border-bottom:1px solid var(--line);background:rgb(7 7 7/.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(18px,2.8vw,42px);height:72px;padding:0 var(--pad);border-bottom:1px solid var(--line);background:rgb(7 7 7/.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .brand{margin-right:auto;color:#fff;line-height:1.35}
 .brand b{display:block;font-weight:400;color:var(--blue)}
 .nav nav{display:flex;gap:clamp(18px,2.8vw,42px)}
@@ -61,22 +61,20 @@ h2,.d{font:400 clamp(35px,3.4vw,54px)/1.06 var(--disp);letter-spacing:-.01em;tex
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--royal);color:#fff;transition:background .2s,box-shadow .3s}
 .cta:hover{background:#1d4ed8;box-shadow:0 0 34px rgb(37 99 235/.5)}
 
-/* hero: one full screen. PORTFOLIO repeats from top to bottom behind the photo and fades out.
-   Each row spans the screen in the font's own shape; --step is the space between rows, and on wide screens each row shows only the part below the one before it */
-.hero{--u:min(1vw,1.6svh);--h:max(100svh,620px);--n:72px;--row:calc(98.4vw*.2433);--step:min(var(--row)*1.04,(var(--h) - var(--n) - 12px - var(--row))/3.6);position:relative;isolation:isolate;overflow:hidden;height:var(--h);background:#050505;border-bottom:1px solid var(--line)}
-.word{position:absolute;z-index:10;inset:0;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(#000 30%,rgb(0 0 0/.72) 62%,rgb(0 0 0/.4) 82%,transparent);mask-image:linear-gradient(#000 30%,rgb(0 0 0/.72) 62%,rgb(0 0 0/.4) 82%,transparent)}
-.word svg{position:absolute;left:.8%;top:calc(var(--n) + 12px + var(--i)*var(--step));width:98.4%;height:auto;fill:var(--c);clip-path:inset(max(0px,var(--row) - var(--step) + max(4px,.4vw)) 0 0)}
-.word svg:first-child{clip-path:none}
-.word text{font:400 100px/1 var(--disp);letter-spacing:-.02em}
-.me{position:absolute;z-index:20;left:50%;bottom:0;transform:translateX(-50%);height:calc(var(--h)*.84);aspect-ratio:1230/1296}
+/* hero: one full screen. A single PORTFOLIO is stretched on purpose to fill it, from under the menu to the bottom edge, and fades out going down */
+.hero{--u:min(1vw,1.6svh);--h:max(100svh,620px);--n:72px;position:relative;isolation:isolate;overflow:hidden;height:var(--h);background:#050505;border-bottom:1px solid var(--line)}
+.word{position:absolute;z-index:0;inset:calc(var(--n) + 12px) .8% 0;pointer-events:none;user-select:none;-webkit-user-select:none}
+.word svg{display:block;width:100%;height:100%}
+.word text{font:400 100px/1 var(--disp);letter-spacing:-.02em;fill:url(#portfolioFade)}
+.me{position:absolute;z-index:10;left:50%;bottom:calc(var(--h)*-.2);transform:translateX(-50%);height:calc(var(--h)*1.05);aspect-ratio:900/1198}
 .me img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 1.5px rgb(96 165 250/.55)) drop-shadow(0 0 34px rgb(5 5 5/.8))}
-.hero::after{content:"";position:absolute;z-index:21;inset:0;pointer-events:none;background:radial-gradient(48% 62% at 0 100%,rgb(5 5 5/.94) 30%,transparent),radial-gradient(36% 52% at 100% 100%,rgb(5 5 5/.9) 25%,transparent),linear-gradient(0deg,#050505 2%,rgb(5 5 5/.6) 14%,transparent 38%)}
-.intro{position:absolute;z-index:30;left:var(--pad);bottom:32px;width:max(330px,28*var(--u))}
+.hero::after{content:"";position:absolute;z-index:11;inset:0;pointer-events:none;background:radial-gradient(46% 56% at 0 100%,rgb(5 5 5/.7) 30%,transparent),radial-gradient(34% 46% at 100% 100%,rgb(5 5 5/.6) 25%,transparent),linear-gradient(0deg,#050505 2%,rgb(5 5 5/.6) 14%,transparent 38%)}
+.intro{position:absolute;z-index:20;left:var(--pad);bottom:32px;width:max(330px,28*var(--u))}
 .hello{font:400 calc(4.7*var(--u))/.9 var(--pen);color:#fff}
 .intro h1{font-size:max(38px,4.5*var(--u));line-height:1.02}
 .role{margin:.6em 0 .5em;font:700 max(16px,1.35*var(--u))/1.2 var(--body);letter-spacing:-.01em;color:var(--blue)}
 .intro .bio{color:#c4c4cc;font-size:max(14.5px,1.05*var(--u));line-height:1.5}
-.corner{position:absolute;z-index:30;right:var(--pad);bottom:32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;width:max(200px,17*var(--u))}
+.corner{position:absolute;z-index:20;right:var(--pad);bottom:32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;width:max(200px,17*var(--u))}
 .tag{display:flex;align-items:center;gap:14px;color:#fff;font-weight:500;font-size:max(14.5px,1.05*var(--u));line-height:1.4;padding-bottom:18px;border-bottom:1px solid rgb(255 255 255/.18)}
 .open{display:flex;align-items:center;gap:12px;color:#fff}
 .dot{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:var(--blue)}
@@ -212,13 +210,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
   .lap .scr{width:92%}
 }
 @media(max-width:820px),(max-aspect-ratio:1/1){
-  .hero{--step:calc(var(--row)*1.04);display:grid;grid-template-rows:minmax(330px,1fr) auto auto;height:auto;min-height:100svh;padding:calc(var(--n) + 14px) 0 24px}
-  .hero::after{background:linear-gradient(0deg,#050505 30%,rgb(5 5 5/.86) 44%,transparent 64%)}
+  .hero{display:grid;grid-template-rows:minmax(330px,1fr) auto auto;height:auto;min-height:100svh;padding:calc(var(--n) + 14px) 0 24px}
+  .word{bottom:44%} /* ends with the photo, so the word still reads when it is this narrow */
+  .hero::after{background:linear-gradient(0deg,#050505 34%,rgb(5 5 5/.8) 43%,transparent 56%)}
   .intro,.corner{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:0 var(--pad)}
   .hello{font-size:min(12.5vw,64px)}.intro h1{font-size:min(12.6vw,72px)}.role{margin:.4em 0 .3em;font-size:18px}.intro .bio{font-size:15px;max-width:52ch}
   .corner{margin-top:14px;gap:10px}.corner .tag{font-size:15px;line-height:1.3;width:100%;padding-bottom:10px}.down{display:none}
-  .me{order:-1;position:relative;left:auto;transform:none;width:100%;height:auto;aspect-ratio:auto;margin-bottom:-64px}
-  .me img{position:absolute;inset:0}
+  .me{order:-1;position:relative;left:auto;bottom:auto;transform:none;width:100%;height:auto;aspect-ratio:auto;margin-bottom:-64px}
+  .me img{position:absolute;left:0;top:0;height:124%}
 }
 @media(min-width:560px) and (max-width:820px),(min-width:560px) and (max-aspect-ratio:1/1){
   .hero{grid-template:minmax(330px,1fr) auto/minmax(0,1.5fr) minmax(0,1fr)}.corner{align-self:end;margin:0 var(--pad) 0 0}.me{grid-column:1/-1}
@@ -257,8 +256,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
 
 <main id="main">
 <section class="hero" id="top" aria-labelledby="name">
-  <div class="word" aria-hidden="true"><svg viewBox="3.8 0 359.7 87.5" style="--i:0;--c:#3b82f6"><text id="word" x="0" y="86.7">PORTFOLIO</text></svg><svg viewBox="3.8 0 359.7 87.5" style="--i:1;--c:#2f70e6"><text x="0" y="86.7">PORTFOLIO</text></svg><svg viewBox="3.8 0 359.7 87.5" style="--i:2;--c:#2560d0"><text x="0" y="86.7">PORTFOLIO</text></svg><svg viewBox="3.8 0 359.7 87.5" style="--i:3;--c:#1e50b4"><text x="0" y="86.7">PORTFOLIO</text></svg><svg viewBox="3.8 0 359.7 87.5" style="--i:4;--c:#1a4396"><text x="0" y="86.7">PORTFOLIO</text></svg><svg viewBox="3.8 0 359.7 87.5" style="--i:5;--c:#16377a"><text x="0" y="86.7">PORTFOLIO</text></svg></div>
-  <figure class="me"><img src="img/kurt.webp" width="1230" height="1296" alt="Portrait of Kurt Encarnacion, arms folded on a table" fetchpriority="high"></figure>
+  <div class="word" aria-hidden="true"><svg viewBox="3.8 0 359.7 87.5" preserveAspectRatio="none"><defs><linearGradient id="portfolioFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="87.5"><stop offset="0" stop-color="#3b82f6" stop-opacity=".9"/><stop offset=".55" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><text id="word" x="0" y="86.7">PORTFOLIO</text></svg></div>
+  <figure class="me"><img src="img/kurt.webp" width="900" height="1198" alt="Portrait of Kurt Encarnacion, arms folded on a table" fetchpriority="high"></figure>
   <div class="intro">
     <p class="hello">Hello, I’m</p>
     <h1 class="d" id="name">Kurt<br>Encarnacion</h1>
