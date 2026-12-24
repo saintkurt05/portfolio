@@ -37,6 +37,9 @@ Last checked: 22 December 2026. Confirm line numbers and sizes before relying on
 - Keep decoration calm: no wires between the TV and objects, objects large on round pedestals, SaltTech featured on the main TV
 - Recruiter View (`#recruiter`) and the Cybersecurity page (`#cybersecurity`) are filled from the `recruiter` and `security` lists. Add only finished work; empty groups say so.
 - QuakEscape 3D planner (`#planner`, Research > 3D models): a demo made for the site with a made-up floor and numbers. Never call it the team's app or show its numbers as results. `HALLS` in index.html and `spots` in source/lab3d.src.js must keep the same order.
+- Security headers: `source/make-headers.mjs` writes them on every upload. Scripts are allowed by SHA-256, so don't add onclick-style attributes, and list any new outside service there.
+- Headline (25 Dec 2026): "Security student who builds things you can test". Share picture: `img/share.jpg`, a picture of the TV room. Remake it if the colors or headline change.
+- Removed 25 Dec 2026, don't bring back: AI tool logos, the "Just for fun" bar, Christmas Date, "Penetration testing" as an interest. AI help stays credited on each project.
 - One TV room, no scrolling homepage. One central TV with eight 3D objects on shelves, four each side (23 Dec 2026): Projects robotic arm, Research microscope, About ID card, Playground controller, Contact envelope, Background cap and diploma, Credentials medal, Beyond crown. Each object opens its section on the big screen, "Back to TV Room" stays at the top left, long sections use tabs, and only the inside of a screen scrolls. Screens, tabs and addresses live in `SCREENS` in index.html.
 - Type (chosen 22 Dec 2026): Martian Mono for headings (terminal), Pixelify Sans for the game, Barlow Condensed italic for Strava, Bodoni Moda for pageants, Plus Jakarta Sans for reading text
 - Cybersecurity stays the main identity; pageantry and modeling support it

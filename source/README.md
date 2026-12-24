@@ -8,6 +8,7 @@
 - `lab3d.src.js`: the 3D lab demos
 - `salt3d.src.js`: the 3D salt harvester
 - `entry.js`: joins the three together
+- `make-headers.mjs`: writes the security rules (`_headers`) on each upload. Not part of `lab3d.js`
 
 ## Steps
 
