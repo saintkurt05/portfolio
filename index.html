@@ -242,6 +242,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
   .hero{grid-template:minmax(330px,1fr) auto/minmax(0,1.5fr) minmax(0,1fr)}.corner{align-self:end;margin:0 var(--pad) 0 0}.me{grid-column:1/-1}
 }
 @media(max-width:820px){.hero{--n:110px}}
+
+/* small effects; the matching code is at the end of site.js */
+body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opacity:.03;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-x]{position:relative;-webkit-text-fill-color:transparent}   /* the real words stay in place, so nothing moves while the overlay scrambles */
+[data-x]::after{content:attr(data-x);content:attr(data-x) / "";position:absolute;left:0;top:0;width:max-content;white-space:pre;pointer-events:none;-webkit-text-fill-color:currentColor}
+.spot{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s}.work .spot{inset:-9px}.lit>.spot{opacity:1}
+.tool{position:relative}
+.spot::before,.spot::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,.12),transparent 70%)}
+.spot::after{padding:1px;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(96,165,250,.7),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.lid{transform-style:preserve-3d}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,::before,::after{animation:none!important;transition:none!important}
@@ -556,7 +566,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
     <li><a href="files/Kurt-Encarnacion-CV.pdf" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></span>CV, awards and education<span class="sr"> (PDF, opens in a new tab)</span></a></li>
     <li><span class="row"><span class="ring"><svg class="i" aria-hidden="true"><use href="#pin"/></svg></span>Imus, Calabarzon, Philippines</span></li>
   </ul>
-  <a class="lap r" href="#planner"><div class="scr"><img src="img/quakescape.webp" width="1280" height="771" alt="The QuakEscape 3D planner" loading="lazy"></div><div class="base"></div><span class="t m">Try the 3D planner <svg class="i" aria-hidden="true"><use href="#go"/></svg></span></a>
+  <a class="lap r" href="#planner"><div class="lid"><div class="scr"><img src="img/quakescape.webp" width="1280" height="771" alt="The QuakEscape 3D planner" loading="lazy"></div><div class="base"></div></div><span class="t m">Try the 3D planner <svg class="i" aria-hidden="true"><use href="#go"/></svg></span></a>
 </section>
 </main>
 <footer class="m"><span>© 2026 Kurt Alvin G. Encarnacion</span><a href="https://strava.app.link/0xeOjSqOV8b" target="_blank" rel="noopener noreferrer">My Strava<span class="sr"> (opens in a new tab)</span></a><span>Information Security Student</span></footer>
@@ -570,7 +580,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
 (() => {
   const items = document.querySelectorAll('.r');
   if (!('IntersectionObserver' in window)) return items.forEach(e => e.classList.add('in'));
-  const show = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); show.unobserve(e.target); } }), {rootMargin:'0px 0px -6% 0px'});
+  const show = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); show.unobserve(e.target); if (e.isIntersecting) e.target.dispatchEvent(new Event('reveal', {bubbles:true})); } }), {rootMargin:'0px 0px -6% 0px'});
   items.forEach(e => show.observe(e));
   // mark the section being read in the menu
   const links = [...document.querySelectorAll('.nav nav a')];

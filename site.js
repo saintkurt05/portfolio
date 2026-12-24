@@ -314,3 +314,67 @@ document.getElementById('ct-brute').addEventListener('click', brute);
 document.getElementById('ct-copy').addEventListener('click', () => copy(ctOut.textContent, 'Cipher text copied'));
 cipher();
 }
+
+/* ---------- small effects: scrambled headings, blue spotlight, magnetic buttons, hero depth, laptop tilt ---------- */
+{
+  const GLYPHS = '01#/_<>', mouse = matchMedia('(pointer: fine)').matches, all = s => document.querySelectorAll(s);
+  // turns text into noise that settles from left to right; spaces and line breaks stay put
+  const scramble = (text, ms, put, end) => {
+    const t0 = performance.now(); let last = 0;
+    const step = t => {
+      const p = (t - t0) / ms; if (p >= 1) return end();
+      if (t - last > 40) { last = t; const done = p * text.length; put([...text].map((c, i) => i < done || /\s/.test(c) ? c : GLYPHS[Math.random() * GLYPHS.length | 0]).join('')); }
+      requestAnimationFrame(step);
+    }; requestAnimationFrame(step);
+  };
+  // a heading's words, with a line break wherever the browser wrapped them
+  const lines = el => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange(); let out = '', y = null;
+    for (let n; n = walk.nextNode();) for (const m of n.data.matchAll(/\S+/g)) {
+      range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length); const top = range.getClientRects()[0]?.top; if (top === undefined) continue;
+      out += (y === null ? '' : Math.abs(top - y) > 4 ? '\n' : ' ') + m[0]; y = top;
+    }
+    return out;
+  };
+  document.addEventListener('reveal', e => {
+    if (motionOff()) return; const h = e.target.matches('h2') ? e.target : e.target.querySelector('h2'); if (!h || h.dataset.x) return;
+    const text = lines(h); if (text) { h.dataset.x = text.replace(/\S/g, '_'); scramble(text, 420, x => h.dataset.x = x, () => delete h.dataset.x); }
+  });
+
+  if (mouse) {
+    // these labels use a fixed-width font, so swapped characters take the same space
+    all('.cta,.avail').forEach(el => {
+      const node = [...el.childNodes].find(n => n.nodeType === 3 && n.data.trim()), text = node?.data; let busy = false;
+      if (node) el.addEventListener('pointerenter', () => { if (busy || motionOff()) return; busy = true; scramble(text, 320, x => node.data = x, () => { node.data = text; busy = false; }); });
+    });
+
+    all('.work article,.ms-row,.tool').forEach(card => {
+      const spot = document.createElement('i'); spot.className = 'spot'; spot.setAttribute('aria-hidden', 'true'); card.append(spot); let ev = null;
+      const paint = () => { const r = spot.getBoundingClientRect(); spot.style.setProperty('--mx', ev.clientX - r.left + 'px'); spot.style.setProperty('--my', ev.clientY - r.top + 'px'); ev = null; };
+      card.addEventListener('pointermove', e => { if (!ev) requestAnimationFrame(paint); ev = e; card.classList.add('lit'); }, {passive:true});
+      card.addEventListener('pointerleave', () => card.classList.remove('lit'));
+    });
+
+    // follows the mouse inside an area with a soft lag; x and y run from -1 to 1. Runs only while something is moving
+    const follow = (area, apply, leave) => {
+      let x = 0, y = 0, tx = 0, ty = 0, on = false;
+      const tick = () => { x += (tx - x) * .14; y += (ty - y) * .14; if (Math.abs(tx - x) + Math.abs(ty - y) < .004) { x = tx; y = ty; on = false; } if (motionOff()) x = y = tx = ty = 0; apply(x, y); if (on) requestAnimationFrame(tick); };
+      const go = () => { if (!on) { on = true; requestAnimationFrame(tick); } }, clamp = v => Math.max(-1, Math.min(1, v));
+      area.addEventListener('pointermove', e => { if (motionOff() || e.pointerType === 'touch') return; const r = area.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width * 2 - 1); ty = clamp((e.clientY - r.top) / r.height * 2 - 1); go(); }, {passive:true});
+      area.addEventListener('pointerleave', () => { if (leave) { const from = [x, y]; x = y = tx = ty = 0; on = false; leave(...from); } else { tx = ty = 0; go(); } });
+    };
+
+    // magnetic buttons: up to 7px toward the mouse, then a springy return
+    const pull = (el, area = el) => {
+      const at = (x, y) => `${(x * 7).toFixed(2)}px ${(y * 5).toFixed(2)}px`;
+      follow(area, (x, y) => { el.style.translate = x || y ? at(x, y) : ''; }, (x, y) => { el.style.translate = ''; if ((x || y) && !motionOff()) el.animate([{translate:at(x, y)}, {translate:'0px 0px'}], {duration:480, easing:'cubic-bezier(.3,1.7,.5,1)'}); });
+    };
+    all('.cta,.avail,.go').forEach(el => pull(el)); all('.ways a').forEach(a => pull(a.querySelector('.ring'), a));
+
+    const hero = $('top'), word = hero.querySelector('.word'), me = hero.querySelector('.me');
+    follow(hero, (x, y) => { word.style.translate = x || y ? `${(x * -6).toFixed(2)}px ${(y * -4).toFixed(2)}px` : ''; me.style.translate = x || y ? `${(x * 9).toFixed(2)}px ${(y * 5).toFixed(2)}px` : ''; });
+
+    const lap = document.querySelector('.lap'), lid = lap.querySelector('.lid');
+    follow(lap, (x, y) => { lid.style.transform = x || y ? `rotateX(${(y * -4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)` : ''; });
+  }
+}
