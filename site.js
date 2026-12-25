@@ -41,7 +41,7 @@ const copy = async (text, ok) => { try { await navigator.clipboard.writeText(tex
 
 /* ---------- 3D demos: three.js loads when the visitor gets near ---------- */
 let file3d; const load3d = () => file3d ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lab3d.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
-const resting = () => document.hidden || document.documentElement.classList.contains('packet-on');   // the demos stop drawing while Packet Mode is open
+const resting = () => document.hidden || document.documentElement.matches('.packet-on:not(.packet-demo)');   // the demos stop drawing while Packet Mode is open, unless one is open on top of it
 window.load3d = load3d;   // motion.js uses the same file for the exploded views
 const box3d = $('lab');
 // popups.js picks a demo by name when an address such as #planner is opened
