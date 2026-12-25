@@ -41,6 +41,7 @@ const copy = async (text, ok) => { try { await navigator.clipboard.writeText(tex
 
 /* ---------- 3D demos: three.js loads when the visitor gets near ---------- */
 let file3d; const load3d = () => file3d ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lab3d.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+const resting = () => document.hidden || document.documentElement.classList.contains('packet-on');   // the demos stop drawing while Packet Mode is open
 window.load3d = load3d;   // motion.js uses the same file for the exploded views
 const box3d = $('lab');
 // popups.js picks a demo by name when an address such as #planner is opened
@@ -123,14 +124,14 @@ document.querySelectorAll('[data-in]').forEach(a => a.addEventListener('click', 
   });
   plan();
   read();
-  const show = () => lab?.show(near && !document.hidden);
+  const show = () => lab?.show(near && !resting());
   const load = () => load3d().then(() => {
     try { lab = window.KurtLab(cv, {still:motionOff(), onPart:p => p.includes(':') ? tapFloor(p) : guess(p)}); window.kurtLab = lab; msg.hidden = true; read(); if (model !== 'robot') lab.model(model); lab.set({oh:+($('lab-oh').getAttribute('aria-pressed') === 'true')}); lab.hydrogens($('lab-h').getAttribute('aria-pressed') !== 'true'); if (part) parts(); plan(); show(); }
     catch (e) { console.warn('3D model:', e); fail(); }
   }, fail);
   new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); load(); } }, {rootMargin:'700px'}).observe(box);
   new IntersectionObserver(e => { near = e[e.length - 1].isIntersecting; show(); }).observe(cv);
-  document.addEventListener('visibilitychange', show); calmQ.addEventListener('change', () => lab?.still(motionOff()));
+  ['visibilitychange', 'packet'].forEach(n => document.addEventListener(n, show)); calmQ.addEventListener('change', () => lab?.still(motionOff()));
   cv.addEventListener('webglcontextlost', fail);
 }
 
@@ -147,7 +148,7 @@ document.querySelectorAll('[data-in]').forEach(a => a.addEventListener('click', 
       onSalt: p => { if (p > salt) window.sfx.play(p === 1 ? 'win' : 'salt'); salt = p; $('salt-pct').textContent = Math.floor(p * 100) + '%'; if (p === 1) $('salt-say').textContent = 'All the salt is collected.'; }});
     window.saltBot = bot; lid(false); show();
   };
-  const show = () => { bot?.show(near && !document.hidden); if (!near) free(); };
+  const show = () => { bot?.show(near && !resting()); if (!near) free(); };
   // closed: label the cover; open: label the boards under it
   const lid = o => { tags[2].hidden = tags[3].hidden = !o; tags[5].hidden = o; $('salt-lid').setAttribute('aria-pressed', o); $('salt-lid').textContent = o ? 'Close the cover' : 'Open the cover'; bot?.cover(o); };
   lid(false);
@@ -174,7 +175,7 @@ document.querySelectorAll('[data-in]').forEach(a => a.addEventListener('click', 
   addEventListener('keyup', e => { if (held.delete(e.key)) steer(); }); addEventListener('blur', free);
   let asked = false;
   new IntersectionObserver(e => { near = e[e.length - 1].isIntersecting; if (near && !asked) { asked = true; load3d().then(start).catch(err => { console.warn('3D robot:', err); flat(); }); } show(); }).observe(cv);
-  document.addEventListener('visibilitychange', show); calmQ.addEventListener('change', () => bot?.still(motionOff()));
+  ['visibilitychange', 'packet'].forEach(n => document.addEventListener(n, show)); calmQ.addEventListener('change', () => bot?.still(motionOff()));
   cv.addEventListener('webglcontextlost', () => { bot?.show(false); bot = null; flat(); });
 }
 
@@ -200,9 +201,8 @@ const fmtTime = s => {
   if (s > 31557600*1e9) return 'longer than the age of the universe';
   for (const [n,v] of [['years',31557600],['days',86400],['hours',3600],['minutes',60],['seconds',1]]) if (s >= v) { const x = s/v; return (x >= 1e6 ? x.toExponential(1) : Math.round(x).toLocaleString()) + ' ' + n; }
 };
-function grade() {
-  const v = pw.value;
-  checksEl.innerHTML = pwChecks.map(([t,f]) => `<li class="${f(v)?'ok':''}">${t}</li>`).join('');
+// also used by Packet Mode
+const strength = window.pwStrength = v => {
   let pool = 0;
   if (/[a-z]/.test(v)) pool += 26; if (/[A-Z]/.test(v)) pool += 26; if (/\d/.test(v)) pool += 10; if (/[^A-Za-z0-9]/.test(v)) pool += 33;
   const common = commonPart(v);
@@ -211,10 +211,15 @@ function grade() {
   if (/(.)\1\1/.test(v)) bits *= 0.7;
   const secs = Math.pow(2, bits) / 2 / 1e10;
   const lv = !v ? ['Start typing','#3f3f46'] : common && bits < 60 ? ['Weak: built on a common password','#a1a1aa'] : bits < 40 ? ['Weak','#a1a1aa'] : bits < 60 ? ['Fair','#1d4ed8'] : bits < 80 ? ['Strong','#3b82f6'] : ['Very strong','#93c5fd'];
-  document.getElementById('pw-label').textContent = lv[0];
+  return {label:lv[0], color:lv[1], bits, time:v ? fmtTime(secs) : '—'};
+};
+function grade() {
+  const v = pw.value, {label, color, bits, time} = strength(v);
+  checksEl.innerHTML = pwChecks.map(([t,f]) => `<li class="${f(v)?'ok':''}">${t}</li>`).join('');
+  document.getElementById('pw-label').textContent = label;
   document.getElementById('pw-bits').textContent = Math.round(bits) + ' bits of entropy';
-  document.getElementById('pw-time').textContent = 'Estimated crack time: ' + (v ? fmtTime(secs) : '—');
-  const bar = document.getElementById('pw-bar'); bar.style.width = Math.min(100, bits) + '%'; bar.style.background = lv[1];
+  document.getElementById('pw-time').textContent = 'Estimated crack time: ' + time;
+  const bar = document.getElementById('pw-bar'); bar.style.width = Math.min(100, bits) + '%'; bar.style.background = color;
 }
 pw.addEventListener('input', grade); grade();
 const show = document.getElementById('pw-show');

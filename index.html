@@ -271,6 +271,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 <link rel="stylesheet" href="research.css">
 <link rel="stylesheet" href="popups.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="packet.css">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -285,6 +286,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 <symbol id="mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></symbol>
 <symbol id="in" viewBox="0 0 24 24"><path d="M5 9v11M5 4.500v.01M10 20V9M10 14c0-3 1.500-5 4.500-5S19 11 19 14v6"/></symbol>
 <symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.500-4-2-6-2m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6A4.600 4.600 0 0 0 18.700 7 4.200 4.200 0 0 0 18.600 4s-1-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 3.700 5.400 4 5.400 4a4.200 4.200 0 0 0-.1 3A4.600 4.600 0 0 0 4 10.500c0 4.600 2.700 5.700 5.500 6-.6.6-.6 1.200-.5 2V22"/></symbol>
+<symbol id="net" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.500"/><circle cx="19" cy="9" r="2.500"/><circle cx="9" cy="19" r="2.500"/><path d="M7.500 6.500l9 2M6 8.300l2.300 8.300M17.200 10.800l-6.500 6.500"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -292,6 +294,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 <header class="nav m">
   <a class="brand" href="#top"><b>Kurt Encarnacion</b>Information Security student</a>
   <nav aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="#try">Demos</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <a class="pk-nav" href="#packet"><svg class="i" aria-hidden="true"><use href="#net"/></svg><span aria-hidden="true">Packet Mode</span><span class="sr">Packet Mode: explore as a network</span></a>
   <a class="cta" href="files/Kurt-Encarnacion-Resume.pdf" download data-magnet data-scramble>Resume<span class="sr"> (download PDF)</span></a>
 </header>
 
@@ -310,6 +313,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
   </div>
   <div class="corner">
     <p class="tag"><span class="ring"><svg class="i star" aria-hidden="true"><use href="#star"/></svg></span>I build things you can test.</p>
+    <a class="pk-hero m" href="#packet"><svg class="i" aria-hidden="true"><use href="#net"/></svg>Follow the packet</a>
     <a class="down m" href="#work"><i aria-hidden="true"></i>Scroll</a>
   </div>
 </section>
@@ -320,7 +324,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 </dl>
 
 <section class="pro" id="work" aria-labelledby="h-work">
-  <div class="top r"><h2 id="h-work">Selected projects</h2><i></i><a class="t m" href="#security">Cybersecurity so far <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
+  <div class="top r"><h2 id="h-work">Selected projects</h2><i></i><a class="t m pk-way" href="#packet/hop-4">Packet Mode<span class="sr">: SaltTech</span></a><a class="t m" href="#security">Cybersecurity so far <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
   <div class="work">
     <article class="r" data-spot><div data-tilt class="pic"><img src="img/salttech.webp" alt="3D model of the SaltTech robot" loading="lazy"></div><div class="cap"><b>01</b><div><h3><a class="cover" href="#salttech">SaltTech</a></h3><p class="m">Salt-harvesting robot</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Main Proponent. I led the concept and research, wrote the Arduino code and built the robot.</strong> It recovered 80.58% of the salt on average over five trials. 3rd place, Robotics team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#salttech">Details<span class="sr">: salttech</span></a><a href="#inside" data-in="salttech">Inside<span class="sr"> SaltTech</span></a><a href="#robot">Drive the robot <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
     <article class="r" data-spot><div data-tilt class="pic"><img src="img/seatrack.webp" alt="3D model of the SEATRACK chair with a card reader" loading="lazy"></div><div class="cap"><b>02</b><div><h3><a class="cover" href="#seatrack">SEATRACK</a></h3><p class="m">Attendance system</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Project leader and main idea, code by Sean Michael S. Caguiwa.</strong> Seat sensors and RFID recorded 98.33% of expected entries correctly. Best Capstone Project, Grade 12 STEM.</p><div class="cta2 m"><a href="#seatrack">Details<span class="sr">: seatrack</span></a><a href="#inside" data-in="seatrack">Inside<span class="sr"> SEATRACK</span></a><a href="#chair">Try the chair <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
@@ -385,7 +389,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 </section>
 
 <section class="pro" id="try" aria-labelledby="h-try">
-  <div class="top r"><h2 id="h-try">Try the demos</h2><i></i><button class="sm m" type="button" id="sound-btn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.500 6a8 8 0 0 1 0 12"/></svg><span>Sound off</span></button></div>
+  <div class="top r"><h2 id="h-try">Try the demos</h2><i></i><a class="t m pk-way" href="#packet/hop-4">Packet Mode<span class="sr">: SaltTech</span></a><button class="sm m" type="button" id="sound-btn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.500 6a8 8 0 0 1 0 12"/></svg><span>Sound off</span></button></div>
   <p class="lede r">Five small 3D demos of my projects and research. Pick one, press the buttons, and drag to turn it.</p>
   <article class="lab m-chair" id="lab" aria-label="3D demos">
     <div class="lab-pick" role="group" aria-label="Choose a demo"><button type="button" data-model="seatrack" aria-pressed="true"><b aria-hidden="true">01</b>SEATRACK chair</button><button type="button" data-model="robot" aria-pressed="false"><b aria-hidden="true">02</b>SaltTech robot</button><button type="button" data-model="quakescape" aria-pressed="false"><b aria-hidden="true">03</b>QuakEscape planner</button><button type="button" data-model="quercetin" aria-pressed="false"><b aria-hidden="true">04</b>Quercetin molecule</button><button type="button" data-model="shallot" aria-pressed="false"><b aria-hidden="true">05</b>Shallot game</button></div>
@@ -463,7 +467,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 </section>
 
 <section class="pro play" id="balatro" aria-labelledby="h-bal">
-  <div class="top r"><h2 id="h-bal">Balatro Assist</h2><i></i><span class="m b">C, playable</span></div>
+  <div class="top r"><h2 id="h-bal">Balatro Assist</h2><i></i><a class="t m pk-way" href="#packet/hop-3">Packet Mode<span class="sr">: Balatro Assist</span></a><span class="m b">C, playable</span></div>
   <div class="play-head r"><p>A poker-hand scorer inspired by the game Balatro. This is the real C program, compiled to WebAssembly and running in a terminal on this page.</p><button class="btn pri" type="button" id="tw-play">Play Balatro Assist</button></div>
   <div class="tw" id="tw">
           <div class="tw-bar"><span class="tw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="tw-title">~/balatro</span>
@@ -485,7 +489,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 </section>
 
 <section class="pro" id="playground" aria-labelledby="h-pg">
-  <div class="top r"><h2 id="h-pg">Try two security basics</h2><i></i></div>
+  <div class="top r"><h2 id="h-pg">Try two security basics</h2><i></i><a class="t m pk-way" href="#packet/hop-2">Packet Mode<span class="sr">: encrypted tunnel</span></a></div>
   <p class="lede r">Small demos of ideas I’m learning about. They run entirely in your browser, and nothing you type leaves this page.</p>
   <div class="tools2">
     <div class="tool" data-spot><h3>Password strength</h3><p>Estimates entropy, the statistics behind how hard a password is to guess, and how long a brute-force attack might take.</p>
@@ -588,7 +592,8 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 <section class="end" id="contact" aria-labelledby="h-contact">
   <div class="r"><h2 id="h-contact">Let’s<br>work<br>together<svg class="i star" aria-hidden="true"><use href="#star"/></svg></h2>
     <p class="lead">I’m looking for an entry-level internship, on-site or remote.</p>
-    <a class="go m" data-magnet href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#go"/></svg></span>Send me an email</a></div>
+    <a class="go m" data-magnet href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#go"/></svg></span>Send me an email</a>
+    <a class="t m pk-way" href="#packet/hop-5">See this in Packet Mode<span class="sr">: contact</span></a></div>
   <ul class="ways r">
     <li><a data-magnet=".ring" href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#mail"/></svg></span>kurtenca05@gmail.com</a></li>
     <li><a data-magnet=".ring" href="https://www.linkedin.com/in/kurt-encarnacion/" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#in"/></svg></span>linkedin.com/in/kurt-encarnacion<span class="sr"> (opens in a new tab)</span></a></li>
@@ -620,6 +625,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 <script src="site.js"></script>
 <script src="popups.js"></script>
 <script src="motion.js"></script>
+<script src="packet.js"></script>
 <script src="balatro.js"></script>
 </body>
 </html>

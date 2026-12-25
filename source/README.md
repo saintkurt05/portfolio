@@ -1,6 +1,6 @@
 # Rebuilding the 3D file
 
-`lab3d.js` is generated from the sources here. Don't edit it by hand. The old page with the 3D room is in Git history (commit 2dd787c).
+`lab3d.js` and `packet3d.js` are generated from the sources here. Don't edit them by hand. The old page with the 3D room is in Git history (commit 2dd787c).
 
 - `room3d.src.js`: the old 3D room. No longer part of the build
 - `icons3d.src.js`: the eight objects on the shelves of the old 3D room. No longer part of the build
@@ -8,6 +8,9 @@
 - `lab3d.src.js`: the 3D lab demos
 - `salt3d.src.js`: the 3D salt harvester
 - `entry.js`: joins the demos and the robot together
+- `salt-robot.src.js`: the robot model, shared by the demos and Packet Mode
+- `packet3d.src.js`: the 3D network of Packet Mode, built into `packet3d.js`, which loads only when Packet Mode opens
+- `../packet.js`, `../packet.css`: Packet Mode's five stops, buttons, addresses and timeline (hand-written, not built)
 - `../motion.js`, `../motion.css`: movement and the exploded views (hand-written, not built)
 - `balatro-cover.src.js`: draws `img/balatro.webp`, the 3D cover of the Balatro Assist card. Not part of `lab3d.js`
 - `photosynthesis-cover.src.js`: draws `img/photosynthesis.webp`, the 3D cover of the PHOTOSYNTHESIS card, the same way
@@ -22,7 +25,7 @@ npm ci
 npm run build
 ```
 
-`npm ci` installs the exact versions of three.js and esbuild listed in `package-lock.json`. `npm run build` replaces `../lab3d.js`. Open the site and check the 3D parts before you put it live.
+`npm ci` installs the exact versions of three.js and esbuild listed in `package-lock.json`. `npm run build` replaces `../lab3d.js` and `../packet3d.js`. Open the site and check the 3D parts before you put it live.
 
 `node_modules` is only needed while building and can be deleted afterwards. Git ignores it.
 
