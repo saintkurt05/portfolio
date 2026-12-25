@@ -1,4 +1,4 @@
-// The pop-ups: five case studies, plus credentials, all experience and cybersecurity. Also the page's #addresses and its copy buttons.
+// The pop-ups: six case studies, all with the same nine sections, plus credentials, all experience and cybersecurity. Also the page's #addresses and its copy buttons.
 // The words are in content.js, the styles in popups.css. Uses $, esc, copy, toast, ROOT and motionOff from site.js.
 {
   const li = a => a.map(x => `<li>${esc(x)}</li>`).join(''), chips = a => `<ul class="chips m">${li(a)}</ul>`;
@@ -10,7 +10,7 @@
 
   /* ---------- case studies ---------- */
   const PROJECT = {salttech, seatrack, quakescape, quercetin:research}, ORDER = cases.map(c => c.id);
-  const STATION = {'#robot':'robot', '#chair':'chair', '#planner':'planner', '#molecule':'molecule', '#guess':'shallot'};
+  const STATION = {'#robot':'robot', '#chair':'chair', '#planner':'planner', '#molecule':'molecule', '#guess':'shallot', '#balatro':'balatro'};
   const outside = h => !/^#/.test(h), demos = c => (c.demo || []).map(([label, href]) => [label, href, outside(href)]);
   const picture = c => c.cover ? `<img src="${url(c.cover)}" width="1280" height="771" alt="${esc(c.coverAlt)}">` : `<ol class="cs-strip">${featured.flow.map((t, i) => `<li><b aria-hidden="true">${i + 1}</b>${esc(t)}</li>`).join('')}</ol>`;
   // the unit after a figure is set smaller: 154 s
@@ -29,23 +29,23 @@
     const lines = d.map(([, h]) => siteCopy?.lab?.stations?.[STATION[h]]?.line).filter(Boolean).join(' ') || (outside(d[0][1]) ? featured.flow.join('. ') + '.' : '');
     return `<div class="cs-demo" data-spot>${c.cover ? `<div class="cs-thumb"><img src="${url(c.cover)}" width="1280" height="771" loading="lazy" alt=""></div>` : ''}<div class="cs-try"><p>${esc(lines)}</p><p class="go2">${d.map((x, i) => act(x, i ? 'btn' : 'btn pri')).join('')}</p></div></div>`;
   };
-  // [name, content]. A section with nothing in it is left out, and so is its line in the index
+  // [name, content]. Every project shows all nine; one with nothing confirmed yet says TBD
   const sections = c => [
     ['Overview', c.overview && `<p class="cs-lead">${esc(c.overview)}</p>`],
     ['Problem', c.problem && `<p>${esc(c.problem)}</p>`],
     ['My contribution', c.contribution.length && `<ul class="cs-mine">${li(c.contribution)}</ul>`],
-    ['Team', c.team && `<p>${esc(c.team)}</p>`],
+    ['Team involvement', c.team && `<p>${esc(c.team)}</p>`],
     ['Design process', c.process.length && `<ol class="cs-steps">${c.process.map(([a, b], i) => `<li><i aria-hidden="true">${i + 1}</i><div><b>${esc(a)}</b><p>${esc(b)}</p></div></li>`).join('')}</ol>`],
     ['Technologies', c.tech.length && `<ul class="cs-techs">${c.tech.map(([k, a]) => `<li><span>${esc(k)}</span>${chips(a)}</li>`).join('')}</ul>`],
     ['Results', results(c)],
     ['Lessons learned', c.lessons.length && `<ul class="bx-dots">${li(c.lessons)}</ul>`],
     ['Interactive demo', demo(c)]
-  ].filter(s => s[1]);
+  ].map(([n, html]) => [n, html || '<p>TBD</p>']);
   const study = c => {
     const list = sections(c), index = `<ul>${list.map(([n], i) => `<li><button type="button" data-to="${i}">${esc(n)}</button></li>`).join('')}</ul>`;
     const d = demos(c), own = new Set(d.map(x => x[1])), links = c.links.filter(x => !own.has(x[1])), formal = PROJECT[c.id]?.title || c.tagline, next = cases[(cases.indexOf(c) + 1) % cases.length];
     return `<div class="cs-cover">${picture(c)}</div>
-      <header class="cs-head">${title(c.name)}<p class="bx-full">${esc(formal)}</p>${c.when ? `<p class="m bx-meta">${esc(c.when)} · ${esc(c.where)}</p>` : ''}
+      <header class="cs-head">${title(c.name)}<p class="bx-full">${esc(formal)}</p>${c.when ? `<p class="m bx-meta">${esc(c.when)} · ${esc(c.where)}</p>` : ''}${c.tags ? chips(c.tags) : ''}
         <p class="go2">${d.map((x, i) => act(x, i ? 'btn' : 'btn pri')).join('')}${links.map((x, i) => act(x, i ? 'tl' : 'btn')).join('')}</p>
         <dl class="cs-facts">${c.facts.filter(f => f[1]).map(f => fact(c, f)).join('')}</dl></header>
       <div class="cs-main"><nav class="cs-index" aria-label="On this page">${index}</nav><details class="cs-toc"><summary>On this page</summary>${index}</details>

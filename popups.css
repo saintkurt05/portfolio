@@ -46,7 +46,8 @@
 .cs-head{position:relative;z-index:1;padding:0 var(--in)}
 .box .cs-head h2{margin:-.55em 0 24px;font-size:clamp(52px,7.4vw,112px);line-height:1;text-shadow:0 0 30px rgb(7 7 7/.55)}
 .cs-head .bx-meta{margin-top:12px;color:var(--mute)}
-.cs-head .go2{margin-top:26px}
+.cs-head .chips{margin-top:18px}
+.box .cs-head .chips+.go2{margin-top:22px}
 .cs-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border:1px solid var(--line)}
 .cs-facts>div{padding:20px;min-width:0}.cs-facts>div+div{border-left:1px solid var(--line)}
 .cs-facts dt{color:var(--mute)}
