@@ -12,7 +12,7 @@
   const PROJECT = {salttech, seatrack, quakescape, quercetin:research}, ORDER = cases.map(c => c.id);
   const STATION = {'#robot':'robot', '#chair':'chair', '#planner':'planner', '#molecule':'molecule', '#guess':'shallot', '#balatro':'balatro'};
   const outside = h => !/^#/.test(h), demos = c => (c.demo || []).map(([label, href]) => [label, href, outside(href)]);
-  const picture = c => c.cover ? `<img src="${url(c.cover)}" width="1280" height="771" alt="${esc(c.coverAlt)}">` : `<ol class="cs-strip">${featured.flow.map((t, i) => `<li><b aria-hidden="true">${i + 1}</b>${esc(t)}</li>`).join('')}</ol>`;
+  const picture = c => `<img src="${url(c.cover)}" width="1280" height="771" alt="${esc(c.coverAlt)}">`;
   // the unit after a figure is set smaller: 154 s
   const figure = ([n, t]) => { const [, a, b] = n.match(/^(.*\d) ([a-z].*)$/i) || [0, n, '']; return `<li><b>${esc(a)}${b ? `<small> ${esc(b)}</small>` : ''}</b><span>${esc(t)}</span></li>`; };
   // an award shows the place first; the project's own wording says who entered it
@@ -27,7 +27,7 @@
   const demo = c => {
     const d = demos(c); if (!d.length) return '';
     const lines = d.map(([, h]) => siteCopy?.lab?.stations?.[STATION[h]]?.line).filter(Boolean).join(' ') || (outside(d[0][1]) ? featured.flow.join('. ') + '.' : '');
-    return `<div class="cs-demo" data-spot>${c.cover ? `<div class="cs-thumb"><img src="${url(c.cover)}" width="1280" height="771" loading="lazy" alt=""></div>` : ''}<div class="cs-try"><p>${esc(lines)}</p><p class="go2">${d.map((x, i) => act(x, i ? 'btn' : 'btn pri')).join('')}</p></div></div>`;
+    return `<div class="cs-demo" data-spot><div class="cs-thumb"><img src="${url(c.cover)}" width="1280" height="771" loading="lazy" alt=""></div><div class="cs-try"><p>${esc(lines)}</p><p class="go2">${d.map((x, i) => act(x, i ? 'btn' : 'btn pri')).join('')}</p></div></div>`;
   };
   // [name, content]. Every project shows all nine; one with nothing confirmed yet says TBD
   const sections = c => [

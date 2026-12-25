@@ -10,6 +10,7 @@
 - `entry.js`: joins the demos and the robot together
 - `../motion.js`, `../motion.css`: movement and the exploded views (hand-written, not built)
 - `balatro-cover.src.js`: draws `img/balatro.webp`, the 3D cover of the Balatro Assist card. Not part of `lab3d.js`
+- `photosynthesis-cover.src.js`: draws `img/photosynthesis.webp`, the 3D cover of the PHOTOSYNTHESIS card, the same way
 - `make-headers.mjs`: writes the security rules (`_headers`) on each upload. Not part of `lab3d.js`
 
 ## Steps

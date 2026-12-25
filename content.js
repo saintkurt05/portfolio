@@ -306,7 +306,7 @@ const cases = [
     demo:[['Play Balatro Assist','#balatro']]},
 
   {id:'photosynthesis', name:'PHOTOSYNTHESIS', kind:featured.kind, when:'Started January 2026 · public code since July 2026', where:'P-VALUE Club',
-    cover:null, coverAlt:'',
+    cover:'img/photosynthesis.webp', coverAlt:'3D camera booth printing a photo strip with four numbered steps: take six photos, choose four, select a frame, get your strip',
     tagline:'A browser photobooth led by Sean Michael Caguiwa.', tags:['JavaScript','Canvas','No framework','AI-assisted'],
     facts:[['Project lead','Sean Michael Caguiwa, main proponent and developer'], ['My role',featured.role], ['Team','Five students, AI-assisted'], ['Team result',featured.result]],
     overview:'A browser photobooth led by Sean Michael Caguiwa, the project’s main proponent and developer. You take six photos, choose four, select a frame and get your strip.',
