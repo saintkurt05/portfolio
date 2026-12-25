@@ -15,6 +15,7 @@
 - `balatro-cover.src.js`: draws the old 3D cover of the Balatro Assist card. No longer used: `img/balatro.webp` is now a picture of the real title screen
 - `balatro-wasm/`: compiles the C game to WebAssembly and puts it in `../balatro.js`. Run `sh balatro-wasm/build.sh <Balatro Assist folder>` after the game changes
 - `photosynthesis-cover.src.js`: draws `img/photosynthesis.webp`, the 3D cover of the PHOTOSYNTHESIS card
+- `security-covers.src.js`: draws `img/albularyo.webp` and `img/phishing.webp`, the 3D covers of the two security tools
 - `make-headers.mjs`: writes the security rules (`_headers`) on each upload. Not part of `lab3d.js`
 
 ## Steps

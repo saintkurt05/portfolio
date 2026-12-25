@@ -1,4 +1,4 @@
-// The pop-ups: six case studies, all with the same nine sections, plus credentials, all experience and cybersecurity. Also the page's #addresses and its copy buttons.
+// The pop-ups: eight case studies, all with the same nine sections, plus credentials, all experience and cybersecurity. Also the page's #addresses and its copy buttons.
 // The words are in content.js, the styles in popups.css. Uses $, esc, copy, toast, ROOT and motionOff from site.js.
 {
   const li = a => a.map(x => `<li>${esc(x)}</li>`).join(''), chips = a => `<ul class="chips m">${li(a)}</ul>`;
@@ -26,7 +26,7 @@
   };
   const demo = c => {
     const d = demos(c); if (!d.length) return '';
-    const lines = d.map(([, h]) => siteCopy?.lab?.stations?.[STATION[h]]?.line).filter(Boolean).join(' ') || (outside(d[0][1]) ? featured.flow.join('. ') + '.' : '');
+    const lines = d.map(([, h]) => siteCopy?.lab?.stations?.[STATION[h]]?.line).filter(Boolean).join(' ') || c.demoLine || (outside(d[0][1]) ? featured.flow.join('. ') + '.' : '');
     return `<div class="cs-demo" data-spot><div class="cs-thumb"><img src="${url(c.cover)}" width="1280" height="771" loading="lazy" alt=""></div><div class="cs-try"><p>${esc(lines)}</p><p class="go2">${d.map((x, i) => act(x, i ? 'btn' : 'btn pri')).join('')}</p></div></div>`;
   };
   // [name, content]. Every project shows all nine; one with nothing confirmed yet says TBD

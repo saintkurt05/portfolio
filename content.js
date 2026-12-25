@@ -157,6 +157,8 @@ const developing = ['Cybersecurity','Information security','AI application secur
 const security = {
   labs: [],       // {name:'Title of the lab or write-up', meta:'Lab · Jan 2027', text:'One line about it', link:'https://…'}
   tools: [        // tools that work and can be opened
+    {name:'Albularyo', meta:'C · Version 1', text:'Finds SSH brute-force attacks in a login log and explains each one.', link:'#albularyo'},
+    {name:'Phishing Email Checker', meta:'Python · Web page and terminal', text:'Checks a saved email for warning signs and explains them in plain words.', link:'#phishing-checker'},
     {name:'Password strength checker', meta:'Demo on this site', text:'Estimates entropy and how long a brute-force attack might take.', link:'#playground'},
     {name:'Caesar cipher and brute-forcer', meta:'Demo on this site', text:'Encrypts a message, then tries all 25 shifts to show why the cipher is weak.', link:'#cipher'}
   ],
@@ -328,7 +330,53 @@ const cases = [
     resultsNote:'The profit is the whole team’s result.',
     lessons:['I learned how to build around limited resources and prepare a web application for real event use.','Next, I would improve camera compatibility, printing reliability and the guest experience.','The booth needs a camera and a secure page, so opening the file directly doesn’t work.','The project has no automated tests. The camera steps have to be checked by hand.','A strip saved by QR code can be opened by anyone with the link, so the booth now asks first.'],
     links:[['Try the live booth',featured.live,true], [featured.label,featured.link,true], ['Source code on GitHub','https://github.com/SeanYooo/photosynthesisbooth',true], ['Sean Michael Caguiwa on LinkedIn',featured.lead.link,true]],
-    demo:[['Try the live booth',featured.live]]}
+    demo:[['Try the live booth',featured.live]]},
+
+  {id:'albularyo', name:'Albularyo', kind:'C · Security tool', when:'Version 1, December 2026', where:'Personal project',
+    cover:'img/albularyo.webp', coverAlt:'3D Kapre with a lit cigar holding a terminal that reports an SSH brute-force attack from one address',
+    tagline:'An SSH log analyzer that names each attack after a creature from Philippine folklore.', tags:['C11','Command line','Log analysis','AI-assisted'],
+    facts:[['My role','Author'], ['Year','2026'], ['Team','I’m the only listed author. Built with AI help.'], ['Checked','23 unit tests pass']],
+    overview:'Albularyo reads an SSH login log and looks for brute-force attacks, where one address keeps guessing passwords. Each finding is written as a diagnosis: a creature from Philippine folklore beside the real technical details and what to do next. Version 1 detects one thing, the Kapre, a giant who camps outside your home and won’t leave.',
+    problem:'A login log can run to hundreds of lines, and an attack is easy to miss between ordinary typos and logins. An alert also needs to say what happened and what to do about it.',
+    contribution:['I’m the only author listed on the repository.','Built with help from Claude, which is credited in the commits.'],
+    team:'A personal project. The link between each creature and a type of attack is the project’s own analogy, and these stories vary by region.',
+    process:[
+      ['Read the log','It keeps failed and successful SSH logins and groups them by address, in order of time.'],
+      ['Look for bursts','Five failed logins from one address within 60 seconds count as an attack. Both numbers can be changed.'],
+      ['Rate the danger','More failures raise the severity. If the same address then logs in within an hour, it’s marked critical as a suspected break-in.'],
+      ['Explain it','The report gives the address, times, usernames tried and steps to take, as text for people or JSON for other programs.'],
+      ['Measure it','A benchmark runs the tool on labeled logs and publishes what it misses as well as what it catches.']
+    ],
+    tech:[['Program',['C11','make','No other libraries']], ['Viewer',['HTML','CSS','JavaScript']], ['Tests',['C unit tests','GitHub Actions','Python for sample logs']], ['Help',['Claude']]],
+    results:[['86.7%','of its alerts were real attacks, in the project’s own test logs'], ['47.3%','of the attacks in those logs were caught'], ['157','labeled test cases: 55 attacks and 102 harmless']],
+    resultsNote:'The logs are synthetic and were made for this project, including slow and spread-out attacks this rule can’t see. The figures don’t show how it would do on a real server.',
+    lessons:['It misses slow attacks. With the default settings, waiting more than 15 seconds between guesses avoids an alert.','It misses attacks spread across many addresses, because each address is counted alone.','Several people sharing one address, or a script with an old password, can set off a false alarm.','It reads a saved log and exits. It doesn’t watch a server live or block anyone.','Three more creatures are planned: the Tikbalang, Tiyanak and Aswang. None of them are detected yet.'],
+    links:[['Source code on GitHub',GITHUB + '/Albularyo',true]],
+    demoLine:'Opens with a sample report already loaded, so there’s nothing to install.',
+    demo:[['Try the web viewer','https://saintkurt05.github.io/Albularyo/']]},
+
+  {id:'phishing-checker', name:'Phishing Email Checker', kind:'Python · Security tool', when:'December 2026', where:'Personal project',
+    cover:'img/phishing.webp', coverAlt:'3D envelope caught on a fishing hook, with a letter inside marked high risk, 100 out of 100',
+    tagline:'Checks a saved email for signs of phishing and explains each one in plain words.', tags:['Python','Streamlit','Email security','AI-assisted'],
+    facts:[['My role','Author'], ['Year','2026'], ['Team','I’m the only listed author. Built with AI help.'], ['Checked','255 automated tests pass']],
+    overview:'Phishing Email Checker reads a saved email file and gives it a Low, Medium or High risk level, with the reason for each warning. It pays extra attention to scams common in the Philippines, such as fake GCash, Maya, bank and parcel messages. It runs as a web page or in the terminal.',
+    problem:'A scam email can look real because the sender’s name, the link text and the logo are all easy to fake. The clues are often in parts most people never open.',
+    contribution:['I’m the only author listed on the repository.','Built with help from Claude, which is credited in the commits.'],
+    team:'A personal project. The brands it knows, such as GCash and BDO, have no connection to it.',
+    process:[
+      ['Read the email','It takes the sender, the route the message took, its links, its wording and its attachments from the file.'],
+      ['Check five areas','Sender details, SPF, DKIM and DMARC results, links, wording and attachments each have their own checks.'],
+      ['Score the risk','Stronger signs add more points. Each area has a limit, so one area alone can’t make an email High risk.'],
+      ['Explain each flag','Every warning says what was found, why it matters and which part of the email it came from.'],
+      ['Stay safe','It never opens links or attachments, and shows links in a form that can’t be clicked by accident.']
+    ],
+    tech:[['Program',['Python']], ['Web page',['Streamlit','CSS']], ['Reports',['Terminal','Markdown','JSON']], ['Tests',['pytest']], ['Help',['Claude']]],
+    results:[['5','areas checked in every email'], ['4 of 4','made-up scam samples rated High'], ['1 of 1','harmless sample rated Low']],
+    resultsNote:'All five samples were made up for this project, and the points were chosen by hand. The score isn’t a probability, and accuracy on real emails hasn’t been measured.',
+    lessons:['A Low result doesn’t mean an email is safe. The tool follows fixed rules, so it misses scams that avoid them.','Some real marketing emails use urgent wording or short links, so they can be flagged too.','It trusts the SPF, DKIM and DMARC results written by the mail provider. It doesn’t repeat those checks.','The online version sends the email to a server, so private emails should be checked on your own computer.'],
+    links:[['Source code on GitHub',GITHUB + '/Phishing-Email-Checker',true]],
+    demoLine:'Pick one of the five made-up samples and see its report. Don’t upload private emails: files go to the server running the app.',
+    demo:[['Try the checker','https://check-before-you-click.streamlit.app']]}
 ];
 
 // words for the main page. Named siteCopy because site.js already has a function called copy.

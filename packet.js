@@ -11,7 +11,7 @@
   const HOPS = [
     ['Login Handshake', 'top', 'Kurt Encarnacion', `${education[0].program.replace('Bachelor of Science in', 'BS')} student at ${education[0].school}. ${scholarships[0].name}. I build things you can test.`, ['Open for internships', '5th of 981 graduates'],
       '<button class="btn pri" type="button" data-pk-by="1">Follow the packet</button>'],
-    ['Selected Projects', 'work', 'Six projects', 'From a salt-harvesting robot to a browser photobooth, with my role and my teammates credited on each.', ['SaltTech 80.58%', 'SEATRACK 98.33%'],
+    ['Selected Projects', 'work', 'Eight projects', 'From a salt-harvesting robot to two security tools, with my role and my teammates credited on each.', ['SaltTech 80.58%', 'SEATRACK 98.33%'],
       btn('Inspect projects', '#salttech', 1)],
     ['Research & Manuscripts', 'research', 'Five papers', 'SEATRACK, shallot quercetin, solar street lighting, QuakEscape and SaltTech. Read each one online or download the PDF.', ['5 manuscripts', 'My role on each'],
       btn('Read papers', 'research/', 1)],
