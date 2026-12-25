@@ -93,21 +93,20 @@
 /* Balatro terminal */
 .play-head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:26px}
 .play-head>p{flex:1 1 420px;max-width:62ch}
-.tw{--fs:13px;overflow:hidden;border:1px solid var(--line);background:#0a0a0a;color:#e4e4e7;font-family:var(--mono);transition:all .2s}
+.tw{--game-h:600px;overflow:hidden;border:1px solid var(--line);background:#0a0a0a;color:#e4e4e7;font-family:var(--mono);transition:all .2s}
 .tw:focus-within{border-color:rgb(59 130 246/.7);box-shadow:0 0 46px -26px rgb(37 99 235/.9)}
 .tw-bar{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--card2);font-size:13px;color:var(--mute)}
 .tw-dots{display:flex;gap:7px}.tw-dots i{width:10px;height:10px;border-radius:50%;background:#3f3f46}.tw-dots i:first-child{background:var(--blue)}
 .tw label.sw{display:flex;align-items:center;gap:10px;margin-left:auto;min-height:44px;color:#fff;font-size:12px;cursor:pointer;white-space:nowrap}
 .sw input{width:18px;height:18px;margin:0;accent-color:var(--royal)}
-.tw-body{height:calc(var(--fs)*1.4*25 + 28px);min-height:300px}
+.tw-body{height:calc(var(--game-h) + 28px);min-height:300px}
 #tw-shell{height:100%;overflow:auto;padding:16px;font-size:14px;line-height:1.6;cursor:text}
 #tw-log div{white-space:pre-wrap;overflow-wrap:anywhere}
 #tw-shell b{color:#60a5fa;font-weight:400}#tw-shell em{color:#93c5fd;font-style:normal}#tw-shell a{color:#60a5fa;text-decoration:underline;text-underline-offset:3px}
 #tw-form{display:flex;flex-wrap:wrap}
 #tw-in{flex:1 1 120px;min-height:32px;padding:0 0 0 1ch;border:0;outline:0;background:none;color:inherit;font:16px/1.4 var(--mono);caret-color:var(--blue)}
-#tw-screen{display:none;height:100%;padding:14px;overflow:auto hidden;font-size:var(--fs);line-height:1.4;white-space:pre;cursor:pointer;user-select:none;-webkit-user-select:none;font-variant-ligatures:none;touch-action:pan-x pan-y}
-#tw-screen div{height:1.4em;width:84ch;margin-left:max(0px,min(100% - 84ch,(100% - 78ch)/2));overflow:hidden}
-#tw-screen i{display:inline-block;width:1ch;font-style:normal;text-align:center;font-variant-emoji:text}
+#tw-screen{display:none;height:100%;padding:14px;overflow:auto hidden;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y}
+#tw-screen canvas{display:block;margin:0 auto}
 #tw-screen:focus-visible{outline-offset:-3px}
 .running #tw-shell{display:none}.running #tw-screen{display:block}
 .tw .c31{color:#93c5fd}.tw .c32{color:#60a5fa}.tw .c33{color:#fff}.tw .c34{color:#7c8798}.tw .c35{color:#bfdbfe}.tw .c36{color:#3b82f6}
@@ -160,5 +159,5 @@
   .play-head .btn{width:100%}.tools2{grid-template-columns:minmax(0,1fr)}.tool+.tool{border-left:0;border-top:1px solid var(--line)}
   .driving #lab-robot>h3,.driving #lab-robot>p:not(.sr){display:none}.driving .lab-side{padding-top:16px}.driving .lab-act{margin:0 0 16px}
 }
-@media(max-width:480px){.tw-dots{display:none}#tw-screen.title{font-size:calc(var(--fs)*.9)}.checks{grid-template-columns:1fr}}
+@media(max-width:480px){.tw-dots{display:none}.checks{grid-template-columns:1fr}}
 #lab-quakescape .lab-act .btn{flex-basis:calc(50% - 10px)}
