@@ -41,7 +41,7 @@ const copy = async (text, ok) => { try { await navigator.clipboard.writeText(tex
 
 /* ---------- 3D demos: three.js loads when the visitor gets near ---------- */
 let file3d; const load3d = () => file3d ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lab3d.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
-const resting = () => document.hidden || document.documentElement.classList.contains('packet-on');   // the demos stop drawing while Packet Mode is open
+const resting = () => document.hidden || document.documentElement.classList.contains('packet-rest');   // the demos stop drawing while Packet Mode's network draws
 window.load3d = load3d;   // motion.js uses the same file for the exploded views
 const box3d = $('lab');
 // popups.js picks a demo by name when an address such as #planner is opened
@@ -201,8 +201,7 @@ const fmtTime = s => {
   if (s > 31557600*1e9) return 'longer than the age of the universe';
   for (const [n,v] of [['years',31557600],['days',86400],['hours',3600],['minutes',60],['seconds',1]]) if (s >= v) { const x = s/v; return (x >= 1e6 ? x.toExponential(1) : Math.round(x).toLocaleString()) + ' ' + n; }
 };
-// also used by Packet Mode
-const strength = window.pwStrength = v => {
+const strength = v => {
   let pool = 0;
   if (/[a-z]/.test(v)) pool += 26; if (/[A-Z]/.test(v)) pool += 26; if (/\d/.test(v)) pool += 10; if (/[^A-Za-z0-9]/.test(v)) pool += 33;
   const common = commonPart(v);

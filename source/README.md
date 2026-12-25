@@ -10,7 +10,7 @@
 - `entry.js`: joins the demos and the robot together
 - `salt-robot.src.js`: the robot model, shared by the demos and Packet Mode
 - `packet3d.src.js`: the 3D network of Packet Mode, built into `packet3d.js`, which loads only when Packet Mode opens
-- `../packet.js`, `../packet.css`: Packet Mode's five stops, buttons, addresses and timeline (hand-written, not built)
+- `../packet.js`, `../packet.css`: Packet Mode's twelve stops. Each window holds the real section from the page while it is open (hand-written, not built)
 - `../motion.js`, `../motion.css`: movement and the exploded views (hand-written, not built)
 - `balatro-cover.src.js`: draws `img/balatro.webp`, the 3D cover of the Balatro Assist card. Not part of `lab3d.js`
 - `photosynthesis-cover.src.js`: draws `img/photosynthesis.webp`, the 3D cover of the PHOTOSYNTHESIS card, the same way
