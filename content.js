@@ -254,8 +254,8 @@ const cases = [
     ],
     tech:[['Built with',['Modified Dijkstra’s algorithm','HTML','AI coding tools']], ['Planned in the proposal',['CSS','JavaScript','VS Code','Network flow','Route capacity']], ['Planned checks',['Geolocation','Hand measurement','Likert scale','Big O']]],
     results:[],
-    resultsNote:'Measured results: TBD. The proposal sets out research questions and a validation plan, but no measured results are reported for the proposal or the app.',
-    lessons:['The planned checks have no reported results: load-time trials, a drill against the approved plan, and user ratings. They would show whether the routes really help.','The 3D demo on this site is a small version with a made-up floor. It isn’t the original app.','My own lessons and next change: TBD.'],
+    resultsNote:'We ran repeated test-and-fix cycles. We also planned 20 load-time trials and user ratings, but there are no documented numerical results.',
+    lessons:['I learned how important simple interfaces are during emergencies.','Next, I would improve the route display and run structured user testing with realistic evacuation scenarios.','The planned checks have no reported results: load-time trials, a drill against the approved plan, and user ratings. They would show whether the routes really help.','The 3D demo on this site is a small version with a made-up floor. It isn’t the original app.'],
     links:[['Read the proposal','research/quakescape/',false], ['Proposal (PDF)','manuscripts/quakescape.pdf',true]],
     demo:[['Try the planner','#planner']]},
 
@@ -301,11 +301,11 @@ const cases = [
     tech:[['Program',['C99','interface.c']], ['Interface',['Terminal','Keyboard controls']], ['On this site',['WebAssembly','JavaScript']], ['Tests',['C unit tests','Python','pyte']], ['Help',['Claude']]],
     results:[['30','Jokers supported, with up to 5 in play'], ['84 of 84','scoring checks pass'], ['500,578','random hands gave the same scores as the original graded version, as reported in the project README']],
     resultsNote:'The tests cover the scoring rules. They don’t measure how useful it is to players.',
-    lessons:['The README lists Linux and macOS as tested. The Windows version hasn’t been tested, so that is the next check to make.','It needs a terminal of at least 80 × 30 characters. Some terminals can’t draw the card suits, so there is a letters setting.','You type in your own cards. It doesn’t connect to the game.','My own lessons from the project: TBD.'],
+    lessons:['I learned to separate scoring logic from the interface and to test calculations systematically.','I also learned to make complex scoring rules easier to understand with step-by-step explanations.','The README lists Linux and macOS as tested. The Windows version hasn’t been tested, so that is the next check to make.','It needs a terminal of at least 80 × 30 characters. Some terminals can’t draw the card suits, so there is a letters setting.','You type in your own cards. It doesn’t connect to the game.'],
     links:[['C source on GitHub',GITHUB + '/Machine-Project-for-CCPROG1-BALATRO-ASSIST',true]],
     demo:[['Play Balatro Assist','#balatro']]},
 
-  {id:'photosynthesis', name:'PHOTOSYNTHESIS', kind:featured.kind, when:'Class project date TBD · public code since July 2026', where:'P-VALUE Club',
+  {id:'photosynthesis', name:'PHOTOSYNTHESIS', kind:featured.kind, when:'Started January 2026 · public code since July 2026', where:'P-VALUE Club',
     cover:null, coverAlt:'',
     tagline:'A browser photobooth led by Sean Michael Caguiwa.', tags:['JavaScript','Canvas','No framework','AI-assisted'],
     facts:[['Project lead','Sean Michael Caguiwa, main proponent and developer'], ['My role',featured.role], ['Team','Five students, AI-assisted'], ['Team result',featured.result]],
@@ -323,8 +323,8 @@ const cases = [
     ],
     tech:[['Page',['HTML','CSS','JavaScript','No framework']], ['Camera and strips',['getUserMedia','Canvas','MediaRecorder','Web Audio']], ['Sharing',['Cloudinary','QR code']], ['Help',['Claude Code']], ['Features Sean has since added',featured.later]],
     results:[['₱2,500','profit from ₱500 of materials, earned by the team'], ['30','frames in the public version, designed by a groupmate']],
-    resultsNote:'The profit is the whole team’s result. Number of guests and strips sold: TBD.',
-    lessons:['The booth needs a camera and a secure page, so opening the file directly doesn’t work.','The project has no automated tests. The camera steps have to be checked by hand.','A strip saved by QR code can be opened by anyone with the link, so the booth now asks first.','My own lessons and next change: TBD.'],
+    resultsNote:'The profit is the whole team’s result.',
+    lessons:['I learned how to build around limited resources and prepare a web application for real event use.','Next, I would improve camera compatibility, printing reliability and the guest experience.','The booth needs a camera and a secure page, so opening the file directly doesn’t work.','The project has no automated tests. The camera steps have to be checked by hand.','A strip saved by QR code can be opened by anyone with the link, so the booth now asks first.'],
     links:[['Try the live booth',featured.live,true], [featured.label,featured.link,true], ['Source code on GitHub','https://github.com/SeanYooo/photosynthesisbooth',true], ['Sean Michael Caguiwa on LinkedIn',featured.lead.link,true]],
     demo:[['Try the live booth',featured.live]]}
 ];
