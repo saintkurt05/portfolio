@@ -312,7 +312,7 @@ const cases = [
     demo:[['Try the chair','#chair']]},
 
   {id:'quakescape', name:'QuakEscape', kind:'Mathematics and Computational Sciences', when:'2024', where:'Emiliano Tria Tirona Memorial National Integrated High School',
-    cover:'img/shots/quakescape.webp', coverAlt:'The QuakEscape demo on this site, showing a route from Room 3 to the west exit',
+    cover:'img/shots/quakescape.webp', coverAlt:'The QuakEscape page, with a table for smoke, exits, distance, exit capacity, speed and population',
     tagline:'An evacuation planner that weighs smoke and crowds, not only distance.', tags:['Modified Dijkstra’s algorithm','HTML','AI-assisted'],
     facts:[['My role','Co-lead with Sean Michael S. Caguiwa'], ['Year','2024'], ['Team','Five students, AI-assisted build'], ['Award','2nd place, DSTF Cavite Province, Mathematics and Computational Sciences. Entered by another student who borrowed the project.']],
     overview:'QuakEscape is a web-based planner for earthquake and fire evacuation routes. It weighs conditions such as smoke and crowding, not only distance. It was made for citizens and disaster-response (DRRMO) staff.',

@@ -39,7 +39,7 @@ components:
 ## Overview
 The page opens on a full-screen pixel scene: a Cavite salt field at dusk, where a small pixel Kurt walks back and forth raking salt while SaltTech's robot sweeps. Everything after it is a light page where real pictures do the talking.
 
-**Rules for pictures:** only real photos from the research and real screenshots of the sites and tools. No generated art and no 3D illustrations as covers.
+**Rules for pictures:** only real photos from the research and real screenshots of the sites and tools. No generated art and no 3D illustrations as covers. On the project cards each picture is redrawn at 160 by 100 pixels in its own 20 colors (`img/pixel/`), and hovering or focusing the card shows the sharp original.
 
 ## Colors
 Salt-white paper, navy ink, one blue for links and figures. The sunset colors stay in the opening. Screenshots keep their own colors.
