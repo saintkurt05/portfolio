@@ -1,4 +1,7 @@
 /* Research section on the main page, and the page for each paper. Colors and fonts come from the main theme. */
+/* every page: selected text and scrollbars in the site's colors */
+::selection{background:#2563eb;color:#fff}
+html{scrollbar-color:#3f3f46 #070707}
 .ms-row{position:relative;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.6fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);padding:clamp(28px,3vw,44px) 0;border-top:1px solid var(--line)}
 .ms-row::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .ms-row:hover::before,.ms-row:focus-within::before{transform:none}
@@ -22,12 +25,12 @@
 .ms-mine li::before,.ms-side ul:not(.ms-chips) li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:2px;background:var(--blue)}
 .ms-todo{margin:12px 0 0;padding:12px;border:1px dashed #60a5fa;color:#bfdbfe;font-size:14px;line-height:1.5}
 .ms-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.ms-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid rgb(255 255 255/.2);color:var(--ink);font:500 14px/1.2 var(--body);text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.ms-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid rgb(255 255 255/.2);color:var(--ink);font:500 14px/1.2 var(--body);white-space:nowrap;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
 .ms-btn:hover{border-color:var(--blue);background:rgb(37 99 235/.14)}.ms-btn:active{transform:translateY(1px)}
 .ms-btn.pri{background:var(--royal);border-color:var(--royal)}.ms-btn.pri:hover{background:#1d4ed8}
 .ms-btn .i{width:17px;height:17px;transition:transform .2s}.ms-act .pri:hover .i{transform:translateX(3px)}
 @media(max-width:1080px){.ms-row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.ms-stat{grid-column:1/-1;display:flex;align-items:end;gap:14px}.ms-stat span{margin:0 0 6px}}
-@media(max-width:720px){.ms-row{grid-template-columns:minmax(0,1fr)}.ms-act .ms-btn{flex:1 1 140px}}
+@media(max-width:720px){.ms-row{grid-template-columns:minmax(0,1fr)}.ms-act .ms-btn{flex:1 1 auto;padding:0 12px}}
 
 /* everything below is only for the research pages */
 .paper{margin:0;background:var(--bg);color:var(--mute);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
