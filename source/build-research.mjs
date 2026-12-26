@@ -33,13 +33,6 @@ const row = (p, up, here, h) => `<article class="ms-row r" data-spot>
       <div class="ms-mine"><p class="m">My role</p>${role(p)}${mine(p)}<div class="ms-act"><a class="ms-btn pri" href="${here}${p.slug}/">Read manuscript<span class="sr">: ${esc(p.name)}</span>${go}</a><a class="ms-btn" href="${up}${p.pdf}" download>Download PDF<span class="sr">: ${esc(p.name)}</span></a></div></div>
     </article>`;
 
-// the front page keeps each paper to one short row; the details are on the research pages
-const brief = p => `<article class="ms-row ms-brief r" data-spot>
-      <div class="ms-stat"><b>${esc(p.stat[0])}</b><span>${esc(p.stat[1])}</span></div>
-      <div class="ms-main"><h3><a href="research/${p.slug}/">${esc(p.name)}</a></h3><p class="m">${esc(p.year)} <i aria-hidden="true">/</i> ${esc(p.field)} <i aria-hidden="true">/</i> ${esc(p.type)}</p>${p.note ? `<p class="ms-sum">${esc(p.note)}</p>` : ''}</div>
-      <div class="ms-mine"><p class="ms-role"><span class="sr">My role: </span>${esc(p.role)}</p><div class="ms-act"><a class="ms-btn pri" href="research/${p.slug}/">Read<span class="sr"> the manuscript: ${esc(p.name)}</span>${go}</a><a class="ms-btn" href="${p.pdf}" download>PDF<span class="sr">: download ${esc(p.name)}</span></a></div></div>
-    </article>`;
-
 const page = ({title, desc, path, up, theme, body, script}) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,8 +40,8 @@ const page = ({title, desc, path, up, theme, body, script}) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | Kurt Encarnacion</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#f4f6fb">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#070707">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="${HOME}research/${path}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(title)}">
@@ -57,7 +50,7 @@ const page = ({title, desc, path, up, theme, body, script}) => `<!DOCTYPE html>
 <meta property="og:image" content="${HOME}img/share-portfolio.jpg">
 <meta name="twitter:card" content="summary_large_image">
 ${icon}
-<link rel="preload" href="${up}fonts/newsreader-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${theme}">
 <link rel="stylesheet" href="${up}research.css">
 <link rel="stylesheet" href="${up}motion.css">
@@ -120,7 +113,7 @@ if (sub) {
 } else {
   const file = join(out, 'index.html'), a = '<!-- research:start -->', b = '<!-- research:end -->', h = readFileSync(file, 'utf8');
   if (!h.includes(a) || !h.includes(b)) { console.error('index.html has lost its research markers'); process.exit(1); }
-  writeFileSync(file, h.slice(0, h.indexOf(a) + a.length) + '\n    ' + shown.map(brief).join('\n    ') + '\n    ' + h.slice(h.indexOf(b)));
+  writeFileSync(file, h.slice(0, h.indexOf(a) + a.length) + '\n    ' + shown.map(p => row(p, '', 'research/', 'h3')).join('\n    ') + '\n    ' + h.slice(h.indexOf(b)));
   if (live) for (const p of held) rmSync(join(out, p.pdf), {force: true});
   writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'research/', ...papers.filter(ready).map(p => `research/${p.slug}/`)].map(u => `  <url><loc>${HOME}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 }

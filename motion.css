@@ -1,7 +1,10 @@
-/* All movement on the site. The matching code is motion.js; the hooks are data-reveal, data-tilt, data-spot, data-magnet and data-count.
+/* All movement on the site. The matching code is motion.js; the hooks are data-reveal, data-tilt, data-spot, data-magnet, data-count and #inside.
    Everything that starts hidden is inside a "motion allowed" rule, so visitors who prefer less motion always see the full page. */
 
-/* counting numbers: the real text stays in place, so nothing moves and screen readers get the final words */
+/* film grain, home page only */
+.js body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opacity:.03;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* scrambled headings and counting numbers: the real text stays in place, so nothing moves and screen readers get the final words */
 [data-x]{position:relative;-webkit-text-fill-color:transparent}
 [data-x]::after{content:attr(data-x);content:attr(data-x) / "";position:absolute;left:0;top:0;width:max-content;white-space:pre;pointer-events:none;-webkit-text-fill-color:currentColor}
 
@@ -15,8 +18,78 @@
   .js:not(.mo) :is(.r,[data-reveal]){animation:mo-safe .3s 4s forwards}
 }
 @keyframes mo-safe{to{opacity:1;transform:none;clip-path:none}}
-.w{display:inline-block;clip-path:inset(-.14em -.3em -.05em)}
-.w>span{display:inline-block}
+[data-reveal=words] .w{display:inline-block;clip-path:inset(-.14em -.3em -.05em)}
+[data-reveal=words] .w>span{display:inline-block}
+
+/* blue light under the cursor. --spot-out lets the light reach past the edges of its card */
+[data-spot]{position:relative}
+.spot{position:absolute;inset:calc(-1*var(--spot-out,0px));z-index:2;pointer-events:none;opacity:0;transition:opacity .35s}
+.lit>.spot,.lit>.glow{opacity:1}
+.spot::before,.spot::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,.12),transparent 70%)}
+.spot::after{padding:1px;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(96,165,250,.7),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* the hero's larger light: in front of PORTFOLIO, behind the portrait */
+.glow{position:absolute;z-index:5;left:0;top:0;width:min(84vw,1300px);aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity .7s;background:radial-gradient(circle closest-side,rgb(96 165 250/.42),rgb(59 130 246/.2) 34%,rgb(37 99 235/.07) 66%,transparent);mix-blend-mode:screen;will-change:transform}
+
+/* tilt */
+.glare{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(48% 62% at var(--mx,50%) var(--my,50%),rgb(191 219 254/.2),transparent 72%)}
+.lit>.glare{opacity:1}
+.lid{transform-style:preserve-3d}
+
+/* what's inside. Without 3D or JavaScript it is a normal section with plain lists of parts */
+#inside,.in-stage{position:relative}
+:where(.in-copy,.in-foot,.in-note){padding:0 var(--pad,24px)}
+html:not(.js) #inside :is(canvas,svg,.in-pick,.in-foot,.in-note),#inside.no3d :is(canvas,svg,.in-pick,.in-foot,.in-note){display:none}
+.in-labels:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 22px;padding:20px var(--pad,24px)}
+.in-labels span{font:400 13px/1.35 var(--mono,monospace);text-transform:uppercase;color:#fff}
+#inside.no3d .in-labels::before{font:400 13px/1.35 var(--mono,monospace);text-transform:uppercase;color:#60a5fa;content:"SaltTech"}#inside.no3d .in-labels[data-for=seatrack]::before{content:"SEATRACK"}
+.js #inside.no3d .in-stage{padding:clamp(56px,7vw,110px) 0}.js #inside.no3d .in-copy{position:static;width:auto}
+.js #inside:not(.no3d) .in-flat{display:none}
+.js #inside:not(.no3d) .in-stage{height:100svh;min-height:340px;overflow:hidden}
+:where(.js #inside:not(.no3d) .in-stage){background:radial-gradient(58% 52% at 62% 56%,rgb(37 99 235/.2),transparent 74%)}
+.js #inside:not(.no3d) :is(#in-cv,#in-lines){display:block;position:absolute;inset:0;width:100%;height:100%}
+#in-cv{opacity:0;transition:opacity .18s;touch-action:pan-y;cursor:grab}#in-cv:active{cursor:grabbing}
+#in-cv:focus-visible{outline:2px solid var(--blue,#3b82f6);outline-offset:-4px}
+.on #in-cv{opacity:1}.on.swap #in-cv{opacity:0}
+#in-lines{pointer-events:none}
+#in-lines g{opacity:0;transition:opacity .3s}#in-lines .on{opacity:1}
+#in-lines path{fill:none;stroke:#60a5fa;stroke-opacity:.75;stroke-width:1}
+#in-lines circle{fill:#3b82f6;stroke:#070707;stroke-width:1.5}
+#in-lines text{display:none}
+.listed #in-lines path{display:none}.listed #in-lines circle{fill:#1d4ed8;stroke:#bfdbfe}.listed #in-lines text{display:block;fill:#fff;font:400 11px/1 var(--mono,monospace);text-anchor:middle;dominant-baseline:central}
+.js #inside:not(.no3d) .in-labels:not([hidden]){display:block;padding:0;position:absolute;inset:0;pointer-events:none}
+.js #inside:not(.no3d) .in-labels span{position:absolute;left:0;top:0;width:max-content;max-width:var(--in-w,190px);opacity:0;transition:opacity .3s;padding:6px 10px;border:1px solid rgb(255 255 255/.16);background:rgb(7 7 7/.82)}
+.js #inside.listed .in-labels span{max-width:none;padding:0;border:0;background:none;font-size:12px;line-height:24px;white-space:nowrap}
+@media(max-width:340px){.js #inside.listed .in-labels span{font-size:11px;letter-spacing:-.04em}}
+.js #inside.listed .in-labels span::before{content:attr(data-n) " ";color:#60a5fa}
+.js #inside.on .in-labels span.on{opacity:1}
+.js #inside.turning.turning .in-labels span.on,.turning #in-lines .on{opacity:0;transition-duration:.12s}
+.js #inside:not(.no3d) :is(.in-copy,.in-foot,.in-note){z-index:2}
+/* the copy's empty areas let a drag reach the model */
+.js #inside:not(.no3d) :is(.in-copy,.in-foot,.in-note){pointer-events:none}.js #inside:not(.no3d) :is(.in-copy,.in-foot) :is(button,a){pointer-events:auto}
+:where(.js .in-copy){position:absolute;left:0;top:calc(72px + clamp(20px,6vh,64px));width:36%}
+:where(.js .in-foot){position:absolute;left:0;bottom:44px;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+:where(.js .in-note){position:absolute;left:0;bottom:14px;font-size:12px}
+:where(.in-pick){display:flex;gap:8px;margin-top:16px}
+:where(.in-foot button,.in-pick button){min-width:44px;min-height:44px}
+.in-bar{position:relative;flex:1 1 90px;height:2px;background:rgb(255 255 255/.16)}
+.in-bar i{position:absolute;inset:0;background:var(--blue,#3b82f6);transform:scaleX(0);transform-origin:left}
+@media(max-width:820px){:where(.js .in-copy){width:100%;top:88px}}
+@media(prefers-reduced-motion:no-preference){
+  .js #inside:not(.no3d){height:340vh;height:340svh}
+  .js #inside:not(.no3d) .in-stage{position:sticky;top:0}
+}
+@media(prefers-reduced-motion:reduce){.js #inside:not(.no3d) .in-stage{min-height:640px}.js .in-bar{display:none}}
+
+/* the hero arrives once, from the first paint. Name, role and buttons only slide, so they can be read at once */
+@media screen and (prefers-reduced-motion:no-preference){
+  .js .hero:not(.hero-in) .word{animation:hero-word .8s cubic-bezier(.2,.7,.2,1) backwards}
+  .js .hero:not(.hero-in) .me{animation:hero-me .85s cubic-bezier(.2,.7,.2,1) backwards;transform-origin:50% 100%}
+  .js .hero:not(.hero-in) .intro>*{animation:hero-text .55s cubic-bezier(.2,.7,.2,1) backwards}
+  .js .hero .intro>:nth-child(2){animation-delay:.05s}.js .hero .intro>:nth-child(3){animation-delay:.1s}.js .hero .intro>:nth-child(4){animation-delay:.15s}.js .hero .intro>:nth-child(5){animation-delay:.2s}.js .hero .intro>:nth-child(n+6){animation-delay:.25s}
+}
+@keyframes hero-word{from{opacity:0;translate:0 5%}}
+@keyframes hero-me{from{scale:1.035;translate:0 1.5%}}
+@keyframes hero-text{from{opacity:.65;translate:0 18px}}
 
 /* moving between a project card and its case study, and between the home and research pages */
 @media(prefers-reduced-motion:no-preference){

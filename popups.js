@@ -12,13 +12,12 @@
   const PROJECT = {salttech, seatrack, quakescape, quercetin:research}, ORDER = cases.map(c => c.id);
   const STATION = {'#robot':'robot', '#chair':'chair', '#planner':'planner', '#molecule':'molecule', '#guess':'shallot', '#balatro':'balatro'};
   const outside = h => !/^#/.test(h), demos = c => (c.demo || []).map(([label, href]) => [label, href, outside(href)]);
-  const photos = c => `<div class="cs-photos" tabindex="0" role="group" aria-label="Photos">${c.photos.map(([s, w, h, a, t]) => `<figure style="--r:${(w / h).toFixed(3)}"><img src="${url(s)}" width="${w}" height="${h}" alt="${esc(a)}"><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div>`;
-  const picture = c => c.photos ? photos(c) : `<img src="${url(c.cover)}" width="1200" height="750" alt="${esc(c.coverAlt)}">`;
+  const picture = c => `<img src="${url(c.cover)}" width="1280" height="771" alt="${esc(c.coverAlt)}">`;
   // the unit after a figure is set smaller: 154 s
   const figure = ([n, t]) => { const [, a, b] = n.match(/^(.*\d) ([a-z].*)$/i) || [0, n, '']; return `<li><b>${esc(a)}${b ? `<small> ${esc(b)}</small>` : ''}</b><span>${esc(t)}</span></li>`; };
   // an award shows the place first; the project's own wording says who entered it
   const fact = (c, [k, v]) => { const a = k === 'Award' && PROJECT[c.id]?.award; return `<div><dt class="m">${esc(k)}</dt><dd>${esc(a ? a.place : v)}${a ? `<small>${esc(a.event)}</small>` : ''}</dd></div>`; };
-  const poster = c => { const p = PROJECT[c.id]?.poster; return p ? `<div class="cs-poster"><a class="bx-poster" href="${url(p.full)}"${tab}><i class="bx-img"><img src="${url(p.thumb)}" width="720" height="460" loading="lazy" alt="Top of the ${esc(c.name)} research poster"></i><span class="m">View full poster${nt}</span></a>${p.note ? `<p class="bx-note">${esc(p.note)}</p>` : ''}</div>` : ''; };
+  const poster = c => { const p = PROJECT[c.id]?.poster; return p ? `<div class="cs-poster"><a class="bx-poster" href="${url(p.full)}"${tab}><i class="bx-tint"><img src="${url(p.thumb)}" width="720" height="460" loading="lazy" alt="Top of the ${esc(c.name)} research poster"></i><span class="m">View full poster${nt}</span></a>${p.note ? `<p class="bx-note">${esc(p.note)}</p>` : ''}</div>` : ''; };
   const results = c => {
     const a = PROJECT[c.id]?.award, p = poster(c), figs = c.results.length ? `<ul class="cs-figs">${c.results.map(figure).join('')}</ul>` : '';
     if (!figs && !c.resultsNote) return '';
@@ -28,7 +27,7 @@
   const demo = c => {
     const d = demos(c); if (!d.length) return '';
     const lines = d.map(([, h]) => siteCopy?.lab?.stations?.[STATION[h]]?.line).filter(Boolean).join(' ') || c.demoLine || (outside(d[0][1]) ? featured.flow.join('. ') + '.' : '');
-    return `<div class="cs-demo"><div class="cs-thumb"><img src="${url(c.cover)}" width="1200" height="750" loading="lazy" alt=""></div><div class="cs-try"><p>${esc(lines)}</p><p class="go2">${d.map((x, i) => act(x, i ? 'btn' : 'btn pri')).join('')}</p></div></div>`;
+    return `<div class="cs-demo" data-spot><div class="cs-thumb"><img src="${url(c.cover)}" width="1280" height="771" loading="lazy" alt=""></div><div class="cs-try"><p>${esc(lines)}</p><p class="go2">${d.map((x, i) => act(x, i ? 'btn' : 'btn pri')).join('')}</p></div></div>`;
   };
   // [name, content]. Every project shows all nine; one with nothing confirmed yet says TBD
   const sections = c => [
@@ -51,7 +50,7 @@
         <dl class="cs-facts">${c.facts.filter(f => f[1]).map(f => fact(c, f)).join('')}</dl></header>
       <div class="cs-main"><nav class="cs-index" aria-label="On this page">${index}</nav><details class="cs-toc"><summary>On this page</summary>${index}</details>
         <div class="cs-text">${list.map(([n, html], i) => `<section data-s="${i}"><h3 tabindex="-1">${esc(n)}</h3>${html}</section>`).join('')}</div></div>
-      <a class="cs-next" href="#${next.id}"><span class="m">Next project</span><b>${esc(next.name)}</b>${arrow}</a>`;
+      <a class="cs-next" href="#${next.id}" data-spot><span class="m">Next project</span><b>${esc(next.name)}</b>${arrow}</a>`;
   };
 
   /* ---------- the other pop-ups ---------- */

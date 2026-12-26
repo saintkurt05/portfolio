@@ -1,7 +1,7 @@
-// Packet Mode ("Follow the Packet"): a second way through the portfolio, as eleven stops on a 3D network, each with a small card. It opens over the page, which stays where it was.
-// Addresses: #packet and #packet/hop-1 to #packet/hop-11. The facts come from content.js, the styles are in packet.css, and the drawing is in packet3d.js, loaded on first use.
-// The demos, tools and Balatro open on top of a stop, at #packet/hop-4/robot for example, and closing them returns to that stop. The real section moves in and back out, so nothing is copied.
-// On phones, for less motion, and where 3D can't run, the same eleven stops are a simple timeline.
+// Packet Mode ("Follow the Packet"): a second way through the portfolio, as twelve stops on a 3D network, each with a small card. It opens over the page, which stays where it was.
+// Addresses: #packet and #packet/hop-1 to #packet/hop-12. The facts come from content.js, the styles are in packet.css, and the drawing is in packet3d.js, loaded on first use.
+// The demos, tools and Balatro open on top of a stop, at #packet/hop-5/robot for example, and closing them returns to that stop. The real section moves in and back out, so nothing is copied.
+// On phones, for less motion, and where 3D can't run, the same twelve stops are a simple timeline.
 {
   const html = document.documentElement, by = id => cases.find(c => c.id === id), bal = by('balatro-assist');
   const btn = (label, href, pri, more = '') => `<a class="btn${pri ? ' pri' : ''}" href="${href}"${more}>${esc(label)}</a>`, resume = 'files/Kurt-Encarnacion-Resume.pdf';
@@ -15,6 +15,8 @@
       btn('Inspect projects', '#salttech', 1)],
     ['Research & Manuscripts', 'research', 'Five papers', 'SEATRACK, shallot quercetin, solar street lighting, QuakEscape and SaltTech. Read each one online or download the PDF.', ['5 manuscripts', 'My role on each'],
       btn('Read papers', 'research/', 1)],
+    ['What’s Inside', 'inside', 'Take it apart', 'Pull SaltTech or SEATRACK apart in 3D and see where each part goes, from the Arduino UNO to the spiral brush.', ['2 models', 'Labeled parts'],
+      btn('Take it apart', '#inside', 1, ' data-pk-run="in-toggle"')],
     ['Interactive 3D Demos', 'try', 'Try the demos', 'Five small demos: the SEATRACK chair, SaltTech robot, QuakEscape planner, quercetin molecule and shallot game.', ['5 demos', 'Buttons or drag'],
       btn('Drive robot', '#robot', 1) + btn('Plan an escape', '#planner')],
     ['Encrypted Tunnel', 'playground', 'Encrypted tunnel', 'Two small tools for ideas I’m learning about: a password strength checker, and a Caesar cipher you can break yourself.', ['25 shifts to try', 'Runs in your browser'],
@@ -30,8 +32,8 @@
     ['Pageantry & Modeling', 'stage', 'Four titles', pageants.map(p => p.title).join(', ') + '.', [`${pageants.length} titles`, `${pageantAwards.length} special awards`],
       btn('Modeling inquiry', mail, 1)],
     ['Final Server', 'contact', 'Packet delivered', 'I’m looking for an entry-level internship, on-site or remote. Based in Imus, Calabarzon, Philippines.', [EMAIL],
-      '<button class="btn pri" type="button" data-pk-copy>Copy email</button>' + btn('Download resume', resume, 0, ' download')]
-  ], TOTAL = HOPS.length, TUNNEL = 5;
+      '<button class="btn pri" type="button" data-pk-copy>Copy email</button>' + btn('Download résumé', resume, 0, ' download')]
+  ], TOTAL = HOPS.length, TUNNEL = 6;
   const svg = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const two = n => String(n).padStart(2, '0');
   const box = document.createElement('dialog'); box.className = 'pk'; box.id = 'packet-mode'; box.setAttribute('aria-labelledby', 'pk-name');
@@ -40,7 +42,7 @@
 
   const POPUPS = [...cases.map(c => c.id), 'security', 'credentials', 'all-experience'], OWN = ['balatro', 'playground', 'cipher'];   // popups.js opens these; it also knows the way to the last three on the page
   // demos that open on top of a stop: the section that moves in, and which demo to pick there
-  const DEMOS = {models:['try'], robot:['try', 'robot'], chair:['try', 'chair'], planner:['try', 'planner'], molecule:['try', 'molecule'], guess:['try', 'shallot'], balatro:['balatro'], playground:['playground'], cipher:['playground']};
+  const DEMOS = {inside:['inside'], models:['try'], robot:['try', 'robot'], chair:['try', 'chair'], planner:['try', 'planner'], molecule:['try', 'molecule'], guess:['try', 'shallot'], balatro:['balatro'], playground:['playground'], cipher:['playground']};
   const make = () => {
     made = true;
     box.innerHTML = `<div class="pk-sky" aria-hidden="true"></div>
@@ -158,7 +160,7 @@
   };
 
   /* ---------- open, close and addresses ---------- */
-  const at = () => { const m = location.hash.match(/^#packet(?:\/hop-(\d+)(?:\/([a-z]+))?)?$/); return m && Math.min(+m[1] || 1, TOTAL); };
+  const at = () => { const m = location.hash.match(/^#packet(?:\/hop-(\d+)(?:\/([a-z]+))?)?$/); return m && (+m[1] <= TOTAL && +m[1] || 1); };
   const over = () => { const id = location.hash.split('/')[2]; return Object.hasOwn(DEMOS, id || '') && id; };   // the demo in the address, if any
   const open = n => {
     if (!made) make(); if (box.open) { if (n !== hop) to(n); return; }

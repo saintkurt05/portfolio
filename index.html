@@ -6,7 +6,7 @@
 <title>Kurt Encarnacion | Information Security Student</title>
 <meta name="description" content="Information Security student at De La Salle University who builds things you can test: a salt-harvesting robot, a playable C game and an evacuation planner.">
 <link rel="canonical" href="https://kurt-encarnacion.pages.dev/">
-<meta name="theme-color" content="#111c55">
+<meta name="theme-color" content="#070707">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kurt-encarnacion.pages.dev/">
 <meta property="og:site_name" content="Kurt Encarnacion">
@@ -15,134 +15,262 @@
 <meta property="og:image" content="https://kurt-encarnacion.pages.dev/img/share-portfolio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pixel art of a salt field at dusk, where a small Kurt rakes salt beside the SaltTech robot. From salt robots to security tools.">
+<meta property="og:image:alt" content="Portrait of Kurt Encarnacion in front of the word Portfolio in tall blue letters.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='.7' y='.7' width='22.600' height='22.600' rx='5.500' fill='%23070707' stroke='%233b82f6' stroke-width='1.200'/%3E%3Cg transform='translate%28-.2 1%29'%3E%3Cpath d='M5 9h2.6v10H5zM7.6 13.100 9.900 9h2.900L9.900 14l3 5H10l-2.400-4.100zM14.200 9h5.300v2.300h-2.700v1.600h2.300v2.200h-2.300v1.600h2.700V19h-5.300z' fill='%23fff'/%3E%3Cpath d='M6.300 7.500 5.700 3.700l2 1.400L8.900 2.900l1.200 2.200 2-1.400-.6 3.800z' fill='%233b82f6'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preload" href="fonts/newsreader-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* fonts: files are in fonts/, nothing loads from another site */
-@font-face{font-family:Newsreader;src:url(fonts/newsreader-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Anton;src:url(fonts/anton-400.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Satoshi;src:url(fonts/satoshi-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Satoshi;src:url(fonts/satoshi-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Satoshi;src:url(fonts/satoshi-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Space Mono";src:url(fonts/space-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
-/* light page. The demo stage, terminal and Packet Mode switch these to a dark set in widgets.css */
+/* Pen is Mr De Haviland */
+@font-face{font-family:Pen;src:url(fonts/pen.woff2) format("woff2");font-display:swap}
 :root{
-  --bg:#f4f6fb;--card:#fff;--card2:#fff;--well:#fff;
-  --blue:#1d4ed8;--sky:#1d4ed8;--royal:#0b1136;
-  --ink:#0b1136;--soft:#333c5e;--mute:#4b5475;--line:#dce1ee;--line2:#bcc5da;--cream:#fff8ec;
-  --disp:Newsreader,Georgia,serif;
+  --bg:#070707;--card:#111;--card2:#141414;
+  --blue:#3b82f6;--royal:#2563eb;--navy:#0b1f4d;
+  --ink:#fff;--mute:#a1a1aa;--line:rgb(255 255 255/.1);
+  --disp:Anton,Impact,"Arial Narrow",sans-serif;
   --body:Satoshi,system-ui,sans-serif;
+  --pen:Pen,cursive;
   --mono:"Space Mono",ui-monospace,Menlo,monospace;
-  --pad:clamp(20px,4vw,58px)
+  --pad:clamp(20px,4.4vw,72px)
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--mute);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 h1,h2,h3,blockquote{text-wrap-style:balance}p,li{text-wrap-style:pretty}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid #3b82f6;outline-offset:3px;border-radius:4px}
-.m{font:400 12px/1.5 var(--mono)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.m{font:400 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:-.01em}
+.b{color:var(--blue)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:fixed;left:16px;top:-80px;z-index:30;padding:12px 18px;background:var(--ink);color:#fff}
+.skip{position:fixed;left:16px;top:-80px;z-index:20;padding:12px 18px;background:var(--royal);color:#fff}
 .skip:focus{top:16px}
-.i{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
-h1,h2,.q{font:300 clamp(36px,4vw,56px)/1.06 var(--disp);letter-spacing:-.025em;color:var(--ink)}
-.lb{font:500 12px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.t{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--blue);white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
-.t:hover{text-decoration-color:currentColor}.t:hover .i{transform:translateX(4px)}
+.i{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s,color .3s}
+.star{fill:currentColor;stroke:none}
+.ring{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--blue);border-radius:50%;color:#fff;background:var(--bg);transition:background .25s,box-shadow .25s}
+h2,.d{font:400 clamp(35px,3.4vw,54px)/1.06 var(--disp);letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
+.t{white-space:nowrap;display:inline-flex;align-items:center;gap:14px;min-height:44px;color:#fff;transition:color .2s}
+.t:hover{color:#60a5fa}.t:hover .i{transform:translateX(5px)}
 
-/* menu: clear over the picture, solid once the page scrolls past it */
-.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(16px,2vw,30px);height:72px;padding:0 var(--pad);border-bottom:1px solid var(--line);background:rgb(244 246 251/.94);color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .3s,color .3s,border-color .3s}
-.nav,.nav .lb{color:var(--ink)}
-.brand{margin-right:auto;padding:12px 0}
-.nav nav{display:flex;gap:clamp(16px,2vw,30px)}
-.nav nav a{padding:13px 0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:7px;transition:text-decoration-color .2s}
-.nav nav a:hover,.nav nav a[aria-current]{text-decoration-color:currentColor}
-.cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font:500 15px/1.2 var(--body);white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
-.cta:hover{background:var(--blue);border-color:var(--blue)}
-.cta.alt{background:none;color:var(--ink)}.cta.alt:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-.js:not(.past) .nav{background:none;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
-.js:not(.past) .nav,.js:not(.past) .nav .lb{color:var(--cream)}
-.js:not(.past) .nav .cta{border-color:rgb(255 248 236/.6);background:rgb(11 17 54/.35);color:var(--cream)}.js:not(.past) .nav .cta:hover{background:var(--cream);color:var(--ink)}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(18px,2.8vw,42px);height:72px;padding:0 var(--pad);border-bottom:1px solid var(--line);background:rgb(7 7 7/.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{margin-right:auto;color:#fff;line-height:1.35}
+.brand b{display:block;font-weight:400;color:var(--blue)}
+.nav nav{display:flex;gap:clamp(18px,2.8vw,42px)}
+.nav nav a{position:relative;padding:14px 0;color:#d4d4d8;transition:color .2s}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav nav a:hover,.nav nav a[aria-current]{color:#fff}
+.nav nav a:hover::after,.nav nav a[aria-current]::after{transform:none}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--royal);color:#fff;transition:background .2s,box-shadow .3s}
+.cta:hover{background:#1d4ed8;box-shadow:0 0 34px rgb(37 99 235/.5)}
 
-/* the opening: a pixel salt field drawn by hero.js */
-.hero{position:relative;isolation:isolate;height:max(100svh,600px);overflow:hidden;background:linear-gradient(#0b1136,#2f4ba6 34%,#d99aa6 54%,#5a6cc0 56%,#b3c0f0);color:var(--cream)}
-#scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgb(8 13 48/.6),transparent 46%)}
-.say{position:absolute;z-index:2;left:var(--pad);top:clamp(112px,15.5svh,150px);width:fit-content;max-width:calc(100% - 2*var(--pad))}
-.say h1{font-size:clamp(42px,4.7vw,76px);line-height:1;letter-spacing:-.035em;color:inherit}
-.say h1 span{display:inline-block;overflow:clip;overflow-clip-margin:.18em}.say h1 i{display:inline-block;font-style:normal}
-.say .lb{margin:20px 0;color:#d5deff}
-.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.say .cta{min-height:46px;border-color:transparent;background:rgb(11 17 54/.42);color:inherit;padding:0 14px}.say .cta:hover{background:rgb(11 17 54/.75)}
-.say .cta.on{padding:0 20px;background:var(--cream);color:var(--ink)}.say .cta.on:hover{background:#fff}
-@media screen and (prefers-reduced-motion:no-preference){.js .say h1 i{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*70ms)}}
-@keyframes rise{from{transform:translateY(70%);opacity:0}}
+/* hero: one full screen. A single PORTFOLIO is stretched on purpose to fill it, from under the menu to the bottom edge, and fades out going down */
+.hero{--u:min(1vw,1.6svh);--h:max(100svh,620px);--n:72px;position:relative;isolation:isolate;overflow:hidden;height:var(--h);background:#050505;border-bottom:1px solid var(--line)}
+.word{position:absolute;z-index:0;inset:calc(var(--n) + 12px) .8% 0;pointer-events:none;user-select:none;-webkit-user-select:none}
+.word svg{display:block;width:100%;height:100%}
+.word text{font:400 100px/1 var(--disp);letter-spacing:-.02em;fill:url(#portfolioFade)}
+.me{position:absolute;z-index:10;left:50%;bottom:calc(var(--h)*-.2);transform:translateX(-50%);height:calc(var(--h)*1.05);aspect-ratio:900/1198}
+.me img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 1.5px rgb(96 165 250/.55)) drop-shadow(0 0 34px rgb(5 5 5/.8))}
+.hero::after{content:"";position:absolute;z-index:11;inset:0;pointer-events:none;background:radial-gradient(46% 56% at 0 100%,rgb(5 5 5/.7) 30%,transparent),radial-gradient(34% 46% at 100% 100%,rgb(5 5 5/.6) 25%,transparent),linear-gradient(0deg,#050505 2%,rgb(5 5 5/.6) 14%,transparent 38%)}
+.intro{position:absolute;z-index:20;left:var(--pad);bottom:32px;width:max(330px,28*var(--u))}
+.hello{font:400 calc(4.7*var(--u))/.9 var(--pen);color:#fff}
+.intro h1{font-size:max(38px,4.5*var(--u));line-height:1.02}
+.role{margin:.6em 0 .5em;font:700 max(16px,1.35*var(--u))/1.2 var(--body);letter-spacing:-.01em;color:var(--blue)}
+.intro .bio{color:#c4c4cc;font-size:max(14.5px,1.05*var(--u));line-height:1.5}
+.corner{position:absolute;z-index:20;right:var(--pad);bottom:32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;width:max(200px,17*var(--u))}
+.tag{display:flex;align-items:center;gap:14px;color:#fff;font-weight:500;font-size:max(14.5px,1.05*var(--u));line-height:1.4;padding-bottom:18px;border-bottom:1px solid rgb(255 255 255/.18)}
+.avail{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-bottom:20px;padding:0 16px;border:1px solid var(--blue);background:rgb(11 31 77/.82);color:#fff;transition:background .2s,box-shadow .3s}
+.avail:hover{background:var(--royal);box-shadow:0 0 30px -4px rgb(59 130 246/.8)}.avail:hover .dot,.avail:hover .dot::after{background:#fff}
+.avail .i{width:17px;height:17px;transition:transform .2s}.avail:hover .i{transform:translateX(4px)}
+.cred{width:fit-content;max-width:calc(52ch + 24px);margin:0 0 12px;padding:7px 11px;border:1px solid rgb(255 255 255/.18);background:rgb(5 5 5/.6);color:#dbeafe;font-size:11.5px;line-height:1.55}.cred span{white-space:nowrap}
+.dot{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--blue);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{to{transform:scale(3.4);opacity:0}}
+.down{display:flex;align-items:center;gap:12px;min-height:44px;color:#fff}
+.down i{margin:0 4px}
+.down i{position:relative;width:1px;height:28px;background:var(--line);overflow:hidden}
+.down i::after{content:"";position:absolute;inset:0;background:var(--blue);animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 
-/* sections */
-.pro{width:min(1200px,100% - 2*var(--pad));margin:auto;padding:clamp(56px,6vw,88px) 0}
-.pro+.pro,#about,#about+.pro{border-top:1px solid var(--line)}#about{width:min(1200px,100% - 2*var(--pad));margin:auto}#about .pro{width:100%}
-.top{display:flex;flex-wrap:wrap;align-items:end;gap:6px 26px;margin-bottom:clamp(26px,3vw,40px)}.top h2{margin-right:auto}
-.sp{display:grid;grid-template-columns:minmax(180px,24%) minmax(0,1fr)}.sp .lb{padding-top:12px}.sp .side .t{margin-top:2px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);padding:0 var(--pad);border-bottom:1px solid var(--line)}
+.nums>div{display:flex;align-items:center;gap:20px;padding:26px 24px 26px 0}
+.nums>div+div{border-left:1px solid var(--line);padding-left:clamp(18px,2.7vw,44px)}
+.nums dt{order:2;color:#d4d4d8;line-height:1.4}
+.nums dd{font:900 clamp(40px,4vw,68px)/.86 var(--disp);color:var(--blue)}
 
 /* projects */
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.work article{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--card);transition:border-color .25s,box-shadow .25s}
-.work article:hover{border-color:var(--line2);box-shadow:0 16px 36px -22px rgb(11 17 54/.4)}
-.pic{aspect-ratio:8/5;overflow:hidden;border-bottom:1px solid var(--line);background:#e6eaf4}.pic img{width:100%;height:100%;object-fit:cover}
-/* each real picture in the opening's pixel style; pointing at a card shows it sharp */
-.pic{position:relative}.pic .px{position:absolute;inset:0;image-rendering:pixelated;transition:opacity .25s}
-@media(hover:hover){.work article:hover .px{opacity:0}}.work article:focus-within .px{opacity:0}
-.bd{display:flex;flex-direction:column;flex:1;gap:10px;padding:20px 22px 10px}
-.bd .lb{display:flex;justify-content:space-between;gap:10px;font-size:11.5px}.bd .lb .m{letter-spacing:0;text-transform:none}
-.bd h3{font:300 clamp(28px,2.3vw,32px)/1.08 var(--disp);letter-spacing:-.025em;color:var(--ink)}
-.bd>p:not([class]){color:var(--ink);line-height:1.5}
+.pro{padding:clamp(36px,3.6vw,60px) var(--pad) clamp(48px,4.6vw,76px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:24px;margin-bottom:clamp(22px,2.4vw,38px)}
+.top i{flex:1;height:1px;background:rgb(255 255 255/.22)}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,3.2vw,52px) clamp(18px,1.9vw,30px)}
+.work article{position:relative;display:flex;flex-direction:column}
 .cover::after{content:"";position:absolute;inset:0;z-index:1}
-.cta2{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-top:auto}
-.cta2 a{display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;color:var(--blue);font-weight:500}
-.cta2 a+a{color:var(--ink);font:400 12px/1.5 var(--mono);text-decoration:underline;text-underline-offset:4px}.cta2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.cta2{position:relative;z-index:2;display:flex;gap:26px;margin-top:auto;padding-top:8px}
+.cta2 a{min-width:44px;display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#fff;transition:color .2s}.cta2 a:hover{color:#60a5fa}.cta2 a:last-child{color:#60a5fa}.cta2 .i{width:18px;height:18px}.cta2 a:hover .i{transform:translateX(4px)}
+.also{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;margin-top:clamp(28px,3vw,44px);padding-top:20px;border-top:1px solid var(--line)}.also a{color:#fff;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:4px}
+/* fills the ninth place in the grid; on phones it is a line under the last project */
+@media(min-width:821px){.work .also{flex-direction:column;flex-wrap:nowrap;justify-content:flex-end;gap:10px;align-self:start;aspect-ratio:1.66;margin:0;padding:clamp(18px,1.9vw,28px);border:1px solid var(--line)}}
+.pic{position:relative;aspect-ratio:1.66;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:border-color .3s,box-shadow .4s}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.work article:hover .pic{border-color:var(--blue);box-shadow:0 0 56px -16px rgb(37 99 235/.7)}
+.work article:hover .pic img{transform:scale(1.035)}
+.cap{display:grid;grid-template-columns:auto 1fr auto;gap:0 18px;align-items:center;margin-top:16px}
+@media(min-width:821px) and (max-width:960px){.cap{column-gap:11px}}
+.cap>b{font:900 clamp(40px,3.2vw,52px)/.85 var(--disp);color:var(--blue)}
+.cap h3{font:700 17px/1.3 var(--body);color:#fff;letter-spacing:-.005em}
+.cap .m{color:var(--mute)}
+.cap .i{width:26px;height:26px;color:#fff}
+.work article:hover .cap .i{color:var(--blue);transform:translateX(6px)}
+.work p.say{margin-top:12px;font-size:15px;line-height:1.55;max-width:50ch}
+.say strong{color:#fff;font-weight:500}
 
-/* about, experience, stage, contact */
-.q{margin-bottom:24px}
-.story{display:grid;gap:14px;max-width:64ch;font-size:18px;line-height:1.6}
-.nums{display:flex;flex-wrap:wrap;gap:22px clamp(32px,5vw,64px);margin:40px 0 20px}.nums div{display:flex;flex-direction:column}
-.nums .lb{padding:0}.nums dd{font:300 clamp(44px,4.4vw,60px)/1.1 var(--disp);letter-spacing:-.03em;color:var(--ink)}
-.rows{border-top:1px solid var(--line)}.rows>*{display:grid;grid-template-columns:140px minmax(0,1fr);gap:2px 18px;padding:17px 0;border-bottom:1px solid var(--line)}
-.rows .m,.rows dt{padding-top:3px;color:var(--mute)}.rows b{color:var(--ink);font-weight:500}.rows small{display:block;font-size:15px;line-height:1.5}
-.sub{margin:40px 0 14px;font:500 12px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.sub:first-child{margin-top:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips li{padding:7px 13px;border:1px solid var(--line2);border-radius:99px;color:var(--ink)}
-.now{max-width:52ch;margin-bottom:26px;font-size:18px}.now strong{color:var(--ink);font-weight:500}
-.crowns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ph{aspect-ratio:3/4;overflow:hidden;border-radius:8px}.ph img{width:100%;height:100%;object-fit:cover}
-.crowns b{display:block;margin-top:12px;color:var(--ink);font-weight:500;font-size:15px;line-height:1.35}.crowns small{display:block;margin-top:4px;font-size:13.5px;line-height:1.5}
-.end .big{margin:20px 0 28px;font-size:18px}
-.ways{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;width:min(1200px,100% - 2*var(--pad));margin:auto;padding:26px 0 36px;border-top:1px solid var(--line)}
-footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:13px 0;margin:-13px 0}
+/* three-part band */
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,88px);align-items:center}
+.story blockquote{margin:0;font:400 clamp(50px,6.6vw,112px)/1.04 var(--disp);letter-spacing:-.005em;text-transform:uppercase;color:var(--blue)}
+.story p{max-width:60ch;color:#c4c4cc;font-size:17px;line-height:1.65}.story p+p{margin-top:16px}
+.story .lead{color:#fff;font-size:clamp(19px,1.6vw,24px);line-height:1.5}
+.story .avail{margin:26px 0 0}
+.band{display:grid;grid-template-columns:minmax(0,37fr) minmax(0,40fr) minmax(0,23fr);border-bottom:1px solid var(--line)}
+.band>div{padding:clamp(34px,3.4vw,58px) clamp(24px,2.7vw,44px)}
+.band>div:first-child{padding-left:var(--pad)}
+.band>div+div{border-left:1px solid var(--line)}
+.sub{margin:clamp(24px,2.4vw,38px) 0 14px;font:700 15px/1.3 var(--body);letter-spacing:.02em;text-transform:uppercase;color:var(--blue)}
+.edu li{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:12px 0}
+.edu b,.log b{color:#fff;font-weight:500;line-height:1.4}
+.edu .m{color:var(--blue);padding-top:3px}
+.edu small,.log small{grid-column:1;font-size:14.5px;line-height:1.5}
+.skills{padding-top:1px;border-top:1px solid var(--line);margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips li{padding:8px 13px;border:1px solid rgb(255 255 255/.2);border-radius:3px;color:#fff;transition:border-color .2s}
+.chips li:hover{border-color:var(--blue)}
+.steps{margin-top:clamp(22px,2.2vw,36px)}
+.steps li{position:relative;display:grid;grid-template-columns:34px 48px 1fr;gap:16px;align-items:start;padding-bottom:26px}
+.steps li:last-child{padding-bottom:0}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:73px;top:48px;bottom:0;width:1px;background:rgb(59 130 246/.5)}
+.steps>li>b{font:900 27px/48px var(--disp);color:var(--blue)}
+.steps .ring{width:48px;height:48px}
+.steps h3{font:700 15px/1.3 var(--body);letter-spacing:.02em;text-transform:uppercase;color:var(--blue);padding-top:2px}
+.steps p{font-size:15px;line-height:1.5;margin-top:3px}
+.band>.quote{display:flex;flex-direction:column;border:0;background:radial-gradient(120% 70% at 100% 0,#3b82f6,transparent 62%),linear-gradient(200deg,#2563eb,#123a9c 58%,#0b1f4d);color:#fff}
+.quote .mark{font:900 128px/.8 var(--disp);height:62px;color:#bfdbfe}
+.quote blockquote{margin:0;font:500 clamp(25px,2.2vw,36px)/1.22 var(--body);letter-spacing:-.015em}
+.quote .sig{margin:26px 0 48px;font:400 78px/.9 var(--pen)}
+.quote .now{margin-top:auto;color:#dbeafe}
+.quote .now b{display:block;color:#fff;font-weight:400;margin-bottom:6px}
 
-@media(max-width:1000px){.work{grid-template-columns:repeat(2,minmax(0,1fr))}.nav nav{gap:16px}}
-@media(max-width:820px){
-  html{scroll-padding-top:124px}
-  .nav{height:64px;gap:14px;padding-right:12px}
-  .nav nav{position:absolute;inset:64px 0 auto;justify-content:space-between;gap:0;padding:0 var(--pad);border-bottom:1px solid var(--line);background:inherit}.nav nav a{font-size:11px;letter-spacing:.06em}
-  .js:not(.past) .nav nav{border-color:transparent}
-  .nav .cta{padding:0 16px}
-  .say{top:132px}.hero::after{background:linear-gradient(rgb(8 13 48/.6),transparent 46%)}
-  .say .cta,.say .cta.on{padding:0 14px;font-size:14.5px}
-  .sp{grid-template-columns:minmax(0,1fr);gap:18px}.sp .lb{padding:0}.side{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
-  .top h2{flex:1 0 100%}
+/* experience and stage */
+.two{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);border-bottom:1px solid var(--line)}
+.two>div{padding:clamp(34px,3.4vw,58px) var(--pad)}
+.two>div:first-child{padding-right:clamp(24px,2.7vw,44px)}
+.two>div+div{border-left:1px solid var(--line);padding-left:clamp(24px,2.7vw,44px)}
+.log{margin-top:22px}
+.log li{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.log b,.log small{display:block}.log .m{padding-top:3px;color:var(--blue)}
+.crowns{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 18px}
+.ph{height:clamp(240px,23vw,390px);overflow:hidden;border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.85);transition:filter .5s}
+.crowns li:hover .ph img{filter:none}
+.crowns b{display:block;margin-top:12px;color:#fff;font-weight:500;font-size:14.5px;line-height:1.35}
+.crowns small{display:block;margin-top:4px;font-size:13px;line-height:1.5}
+
+/* contact */
+.end{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-columns:minmax(0,29fr) minmax(0,28fr) minmax(0,43fr);gap:clamp(24px,3.4vw,60px);align-items:center;padding:clamp(48px,5vw,84px) var(--pad)}
+.end::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(38% 80% at var(--gx,84%) 58%,rgb(37 99 235/.34),transparent 74%)}
+.end h2{font-size:clamp(52px,5.4vw,98px);line-height:1.02;white-space:nowrap}
+.end h2 .i{width:.34em;height:.34em;color:var(--blue);vertical-align:.24em}
+.end .lead{margin:22px 0 26px;max-width:36ch}
+.go{display:inline-flex;align-items:center;gap:16px;color:var(--blue);min-height:48px}
+.go:hover .ring,.ways a:hover .ring{background:var(--royal);box-shadow:0 0 26px rgb(37 99 235/.6)}
+.ways li+li{border-top:1px solid rgb(59 130 246/.35)}
+.ways a,.ways span.row{display:flex;align-items:center;gap:18px;min-height:72px;color:#fff;overflow-wrap:anywhere}
+.lap{display:block;perspective:1500px}
+.lap .scr{position:relative;width:84%;margin:0 auto;padding:10px 10px 14px;border-radius:14px 14px 0 0;background:#0c0d10;border:1px solid #30343d;border-bottom:0;transform:rotateX(-6deg);transform-origin:50% 100%}
+.lap img{width:100%;border-radius:4px;filter:grayscale(.65) brightness(.9);transition:filter .4s}
+.lap .scr::after{content:"";position:absolute;inset:10px 10px 14px;background:var(--royal);mix-blend-mode:color;opacity:.75;transition:opacity .4s}
+.lap:hover img{filter:none}.lap:hover .scr::after{opacity:0}
+.lap .base{height:20px;border-radius:3px 3px 18px 18px;background:linear-gradient(#3a3f49,#15171b 45%,#08090b);box-shadow:0 34px 54px -12px rgb(37 99 235/.45)}
+.lap .base::before{content:"";display:block;width:16%;height:7px;margin:0 auto;border-radius:0 0 7px 7px;background:#08090b}
+.lap .t{margin-top:26px;justify-content:center;width:100%}
+footer a{color:#fff;text-decoration:underline;text-underline-offset:4px;padding:13px 0;margin:-13px 0}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:22px var(--pad) 28px;border-top:1px solid var(--line)}
+
+
+@media(max-width:1100px){
+  .band{grid-template-columns:1fr 1fr}.band>.quote{grid-column:1/-1;padding-left:var(--pad)}
+  .band>div:nth-child(2){padding-right:var(--pad)}
+  .two{grid-template-columns:1fr}.two>div:first-child{padding-right:var(--pad)}.two>div+div{border-left:0;border-top:1px solid var(--line);padding-left:var(--pad)}
+  .ph{height:33vw}
+  .end{grid-template-columns:1fr 1fr}.lap{grid-column:1/-1;margin-top:24px}
+  .intro{width:36vw}.quote .sig{margin-bottom:32px}
 }
-@media(max-width:620px){.work{grid-template-columns:minmax(0,1fr)}.crowns{grid-template-columns:1fr 1fr;gap:24px 14px}.rows>*{grid-template-columns:minmax(0,1fr)}.nums dd{font-size:42px}.say .lb{margin:14px 0}}
-@media(max-width:360px){.nav nav{padding:0 14px}.nav nav a{font-size:10px;letter-spacing:.02em}.say h1{font-size:37px}}
+@media(max-width:820px){
+  .nav{height:64px;padding-right:12px}
+  .nav nav{position:fixed;inset:64px 0 auto;justify-content:space-between;gap:0;padding:0 var(--pad);border-bottom:1px solid var(--line);background:rgb(7 7 7/.95)}
+  html{scroll-padding-top:110px}
+  .nums{grid-template-columns:1fr;padding:8px var(--pad)}.nums>div{display:grid;grid-template-columns:136px 1fr;gap:12px;padding:16px 0}.nums>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}.nums dd{font-size:50px}
+  .work{grid-template-columns:1fr}
+  .top{flex-wrap:wrap;gap:6px 24px}.top h2{flex:1 0 100%}.top i{flex:1 1 40px}.top .t{font-size:12px;flex-basis:100%}
+  .story{grid-template-columns:1fr}.band,.end{grid-template-columns:1fr}.end{--gx:50%}
+  .band>div,.band>div:first-child,.band>div:nth-child(2){padding:44px var(--pad)}.band>div+div{border-left:0;border-top:1px solid var(--line)}
+  .two>div,.two>div:first-child{padding:44px var(--pad)}
+  h2{font-size:42px}.end h2{font-size:18vw}
+  .log li{grid-template-columns:1fr;gap:2px}
+  .crowns{grid-template-columns:1fr 1fr;gap:24px 12px}.ph{height:62vw}
+  .lap .scr{width:92%}
+}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+  .hero{display:grid;grid-template-rows:minmax(330px,1fr) auto auto;height:auto;min-height:100svh;padding:calc(var(--n) + 14px) 0 24px}
+  .word{bottom:44%} /* ends with the photo, so the word still reads when it is this narrow */
+  .hero::after{background:linear-gradient(0deg,#050505 34%,rgb(5 5 5/.8) 43%,transparent 56%)}
+  .intro,.corner{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:0 var(--pad)}
+  .hello{font-size:min(12.5vw,64px)}.intro h1{font-size:min(12.6vw,72px)}.role{margin:.4em 0 .3em;font-size:18px}.intro .bio{font-size:15px;max-width:52ch}
+  .corner{margin-top:14px;gap:10px}.corner .tag{font-size:15px;line-height:1.3;width:100%;padding-bottom:10px}.down{display:none}
+  .me{order:-1;position:relative;left:auto;bottom:auto;transform:none;width:100%;height:auto;aspect-ratio:auto;margin-bottom:-64px}
+  .me img{position:absolute;left:0;top:0;height:124%}
+}
+@media(min-width:560px) and (max-width:820px),(min-width:560px) and (max-aspect-ratio:1/1){
+  .hero{grid-template:minmax(330px,1fr) auto/minmax(0,1.5fr) minmax(0,1fr)}.corner{align-self:end;margin:0 var(--pad) 0 0}.me{grid-column:1/-1}
+}
+/* squarer screens: the photo reaches under the words, so the corner behind them is darker */
+@media(min-width:821px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:7/5){.hero::after{background:radial-gradient(64% 66% at 0 100%,rgb(5 5 5/.88) 44%,transparent),radial-gradient(34% 46% at 100% 100%,rgb(5 5 5/.6) 25%,transparent),linear-gradient(0deg,#050505 2%,rgb(5 5 5/.6) 14%,transparent 38%)}.role{color:#60a5fa}}
+@media(max-width:820px){.hero{--n:110px}}
+@media(max-width:559px){.hero{grid-template-rows:minmax(268px,1fr) auto auto}.intro .acts{margin-top:14px}.intro .acts .cta{flex:1 1 0;justify-content:center;padding:0 8px;white-space:nowrap}}
+
+/* what's inside: the exploded views. The stage itself is in motion.css */
+#inside{border-bottom:1px solid var(--line)}
+.js #inside:not(.no3d) .in-stage.in-stage{background:radial-gradient(60% 60% at 58% 48%,#10275c,#0a1226 55%,#070707 100%)}
+.in-copy{top:calc(72px + clamp(36px,3.6vw,60px));width:34%}
+.in-copy p{max-width:38ch;margin-top:14px}
+.in-pick{margin-top:20px}
+.in-foot{bottom:32px}.in-foot .btn[aria-label]{width:46px;padding:0}
+.in-stage .in-note{padding:0 var(--pad);font-size:14px}
+.js #inside:not(.no3d) .in-note{position:absolute;z-index:2;right:0;bottom:44px;text-align:right}
+.in-flat{padding:0 var(--pad)}.in-flat img{width:100%;max-width:900px;margin:20px 0}
+html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
+@media(max-width:1240px){
+  .in-foot{bottom:calc(46px + env(safe-area-inset-bottom))}.js #inside:not(.no3d) .in-note{left:0;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));font-size:13px;text-align:left}
+}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cta.alt{border:1px solid var(--blue);background:rgb(11 31 77/.82)}.cta.alt:hover{background:var(--royal)}
+.cta .i{width:17px;height:17px;margin-left:12px}
+.work article{--spot-out:9px}
+@media(max-width:820px){
+  .in-copy{top:126px;width:100%}.in-copy h2{font-size:38px}.in-copy p{max-width:44ch;margin-top:8px;font-size:15px;line-height:1.45}.in-pick{margin-top:12px}
+}
+@media(max-width:360px){.nav nav{padding:0 14px}.nav nav a{font-size:10.5px}.cta2{gap:14px}.cta2 a{gap:8px}.in-copy p{display:none}.in-foot{gap:8px}.in-foot .btn{padding:0 11px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,::before,::after{animation:none!important;transition:none!important}
+  .move-only{display:none}.calm-only{display:inline}
 }
 </style>
 <link rel="stylesheet" href="widgets.css">
@@ -169,73 +297,107 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;pa
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
-  <a class="brand lb" href="#top">Kurt Encarnacion</a>
-  <nav class="lb" aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="#try">Demos</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-  <a class="cta pk-nav" href="#packet"><svg class="i" aria-hidden="true"><use href="#net"/></svg><span aria-hidden="true">Packet Mode</span><span class="sr">Packet Mode: explore as a network</span></a>
-  <a class="cta" href="files/Kurt-Encarnacion-Resume.pdf" download data-magnet>Resume<span class="sr"> (download PDF)</span></a>
+<header class="nav m">
+  <a class="brand" href="#top"><b>Kurt Encarnacion</b>Information Security student</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="#try">Demos</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <a class="pk-nav" href="#packet"><svg class="i" aria-hidden="true"><use href="#net"/></svg><span aria-hidden="true">Packet Mode</span><span class="sr">Packet Mode: explore as a network</span></a>
+  <a class="cta" href="files/Kurt-Encarnacion-Resume.pdf" download data-magnet data-scramble>Resume<span class="sr"> (download PDF)</span></a>
 </header>
 
 <main id="main">
-<section class="hero" id="top" aria-labelledby="name">
-  <canvas id="scene" role="img" aria-label="Pixel art of a salt field at dusk, where a small Kurt rakes salt and the SaltTech robot sweeps"></canvas>
-  <div class="say">
-    <h1 id="name" aria-label="From salt robots to security tools."><span aria-hidden="true"><i style="--n:0">From</i></span> <span aria-hidden="true"><i style="--n:1">salt</i></span> <span aria-hidden="true"><i style="--n:2">robots</i></span><br><span aria-hidden="true"><i style="--n:3">to</i></span> <span aria-hidden="true"><i style="--n:4">security</i></span> <span aria-hidden="true"><i style="--n:5">tools.</i></span></h1>
-    <p class="lb">Information Security student<br>De La Salle University</p>
-    <div class="acts"><a class="cta on" href="#work" data-magnet>Explore projects <span aria-hidden="true">→</span></a><a class="cta" href="#contact">Open for internships</a></div>
+<section class="hero" id="top" data-spot="hero" aria-labelledby="name">
+  <div class="word" aria-hidden="true"><svg viewBox="3.8 0 359.7 87.5" preserveAspectRatio="none"><defs><linearGradient id="portfolioFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="87.5"><stop offset="0" stop-color="#3b82f6" stop-opacity=".9"/><stop offset=".55" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><text id="word" x="0" y="86.7">PORTFOLIO</text></svg></div>
+  <figure class="me"><img src="img/kurt.webp" width="900" height="1198" alt="Portrait of Kurt Encarnacion, arms folded on a table" fetchpriority="high"></figure>
+  <div class="intro">
+    <a class="avail m" href="#contact" data-magnet data-scramble><span class="dot" aria-hidden="true"></span>Open for internships<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    <p class="hello">Hello, I’m</p>
+    <h1 class="d" id="name">Kurt<br>Encarnacion</h1>
+    <p class="role">Information Security Student</p>
+    <p class="cred m">BS Information Security @ De La Salle University&nbsp;• <span>Jonathan M. Sterling Scholar</span></p>
+    <p class="bio">Student, builder and researcher. I believe rejection is redirection. Every setback is fuel to build smarter and push harder.</p>
+    <div class="acts m"><a class="cta" href="#work" data-magnet data-scramble>Explore work</a><a class="cta alt" href="files/Kurt-Encarnacion-Resume.pdf" download data-magnet data-scramble>Download résumé</a></div>
+  </div>
+  <div class="corner">
+    <p class="tag"><span class="ring"><svg class="i star" aria-hidden="true"><use href="#star"/></svg></span>I build things you can test.</p>
+    <a class="pk-hero m" href="#packet"><svg class="i" aria-hidden="true"><use href="#net"/></svg>Follow the packet</a>
+    <a class="down m" href="#work"><i aria-hidden="true"></i>Scroll</a>
   </div>
 </section>
+<dl class="nums">
+  <div><dt class="m">Of 981 senior high graduates</dt><dd>5th</dd></div>
+  <div><dt class="m">Scholarships</dt><dd>4</dd></div>
+  <div><dt class="m">Papers, led quality checks</dt><dd>1,000+</dd></div>
+</dl>
 
 <section class="pro" id="work" aria-labelledby="h-work">
-  <div class="top r"><h2 id="h-work">Things I helped build,<br>with my part stated.</h2><a class="t m pk-way" href="#packet/hop-2">Packet Mode<span class="sr">: selected projects</span></a><a class="t m" href="#security">Cybersecurity so far <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
+  <div class="top r"><h2 id="h-work">Selected projects</h2><i></i><a class="t m pk-way" href="#packet/hop-2">Packet Mode<span class="sr">: selected projects</span></a><a class="t m" href="#security">Cybersecurity so far <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
   <div class="work">
-    <article class="r"><div class="pic"><img src="img/photos/salttech-salt.webp" width="411" height="730" alt="The wooden SaltTech robot with its blue rolling brush, on concrete scattered with salt" loading="lazy" style="object-position:50% 62%"><img class="px" src="img/pixel/salttech.png" width="160" height="100" alt="" loading="lazy"></div><div class="bd"><p class="lb"><span>Robotics</span><span class="m">2023</span></p><h3><a class="cover" href="#salttech">SaltTech</a></h3><p>A salt-harvesting robot. It recovered 80.58% of the salt on average, over five trials.</p><p class="m">Main Proponent. I led the concept and research, wrote the Arduino code and built the robot. 3rd place, DSTF Cavite Province.</p><div class="cta2"><a href="#salttech">Case study <span aria-hidden="true">→</span><span class="sr">: SaltTech</span></a><a href="#robot">Drive it<span class="sr">: SaltTech</span></a></div></div></article>
-    <article class="r"><div class="pic"><img src="img/shots/albularyo.webp" width="1200" height="750" alt="The Albularyo website: a drawn Kapre beside log lines of failed SSH logins" loading="lazy"><img class="px" src="img/pixel/albularyo.png" width="160" height="100" alt="" loading="lazy"></div><div class="bd"><p class="lb"><span>Security tool, C</span><span class="m">2026</span></p><h3><a class="cover" href="#albularyo">Albularyo</a></h3><p>Finds password-guessing attacks in a login log and names them after creatures from Philippine folklore.</p><p class="m">My idea and requirements, with code written by Claude.</p><div class="cta2"><a href="#albularyo">Case study <span aria-hidden="true">→</span><span class="sr">: Albularyo</span></a><a href="https://saintkurt05.github.io/Albularyo/" target="_blank" rel="noopener">Try it<span class="sr">: Albularyo (opens in a new tab)</span></a></div></div></article>
-    <article class="r"><div class="pic"><img src="img/shots/phishing.webp" width="1200" height="750" alt="The Check before you click website, with sample scam emails to test" loading="lazy" style="object-position:50% 0"><img class="px" src="img/pixel/phishing.png" width="160" height="100" alt="" loading="lazy"></div><div class="bd"><p class="lb"><span>Security tool, Python</span><span class="m">2026</span></p><h3><a class="cover" href="#phishing-checker">Phishing Email Checker</a></h3><p>Checks a saved email for signs of a scam and explains each one in plain words.</p><p class="m">My idea and requirements, with code written by Claude.</p><div class="cta2"><a href="#phishing-checker">Case study <span aria-hidden="true">→</span><span class="sr">: Phishing Email Checker</span></a><a href="https://check-before-you-click.streamlit.app" target="_blank" rel="noopener">Try it<span class="sr">: Phishing Email Checker (opens in a new tab)</span></a></div></div></article>
-    <article class="r"><div class="pic"><img src="img/photos/quercetin-extracts.webp" width="487" height="298" alt="Eight bottles of shallot extract in green, tan, dark red and pink" loading="lazy"><img class="px" src="img/pixel/quercetin.png" width="160" height="100" alt="" loading="lazy"></div><div class="bd"><p class="lb"><span>Life science</span><span class="m">2025</span></p><h3><a class="cover" href="#quercetin">Shallot quercetin</a></h3><p>Computer modeling and lab tests for lupus research. Early findings, not a treatment.</p><p class="m">Co-lead, team of five. 1st place, DSTF Cavite Province.</p><div class="cta2"><a href="#quercetin">Case study <span aria-hidden="true">→</span><span class="sr">: Shallot quercetin</span></a><a href="#molecule">Turn the molecule<span class="sr">: Shallot quercetin</span></a></div></div></article>
-    <article class="r"><div class="pic"><img src="img/shots/seatrack.webp" width="1200" height="750" alt="The SEATRACK login page, with Student, Faculty and Admin access and a student portal form" loading="lazy"><img class="px" src="img/pixel/seatrack.png" width="160" height="100" alt="" loading="lazy"></div><div class="bd"><p class="lb"><span>Embedded systems</span><span class="m">2026</span></p><h3><a class="cover" href="#seatrack">SEATRACK</a></h3><p>Seat sensors and RFID recorded 98.33% of expected attendance entries correctly.</p><p class="m">Project leader and main idea, code by Sean Michael S. Caguiwa. Best Capstone Project, Grade 12 STEM.</p><div class="cta2"><a href="#seatrack">Case study <span aria-hidden="true">→</span><span class="sr">: SEATRACK</span></a><a href="#chair">Try the chair<span class="sr">: SEATRACK</span></a></div></div></article>
-    <article class="r"><div class="pic"><img src="img/shots/quakescape.webp" width="1200" height="750" alt="The QuakEscape page, with a table for smoke, exits, distance, exit capacity, speed and population" loading="lazy"><img class="px" src="img/pixel/quakescape.png" width="160" height="100" alt="" loading="lazy"></div><div class="bd"><p class="lb"><span>Evacuation planner</span><span class="m"></span></p><h3><a class="cover" href="#quakescape">QuakEscape</a></h3><p>Routes weigh smoke and crowding, not only distance. The demo uses a made-up floor.</p><p class="m">Co-led with Sean Michael S. Caguiwa, the lead programmer, with AI help.</p><div class="cta2"><a href="#quakescape">Case study <span aria-hidden="true">→</span><span class="sr">: QuakEscape</span></a><a href="#planner">Try the planner<span class="sr">: QuakEscape</span></a></div></div></article>
-    <article class="r"><div class="pic"><img src="img/shots/balatro.webp" width="1200" height="750" alt="The Balatro Assist title screen in a terminal, with five playing cards and a menu" loading="lazy"><img class="px" src="img/pixel/balatro.png" width="160" height="100" alt="" loading="lazy"></div><div class="bd"><p class="lb"><span>Coursework, C</span><span class="m">2026</span></p><h3><a class="cover" href="#balatro-assist">Balatro Assist</a></h3><p>A poker-hand scorer that runs in your browser.</p><p class="m">My C coursework, enhanced after grading with AI help.</p><div class="cta2"><a href="#balatro-assist">Case study <span aria-hidden="true">→</span><span class="sr">: Balatro Assist</span></a><a href="#balatro">Play it<span class="sr">: Balatro Assist</span></a></div></div></article>
-    <article class="r"><div class="pic"><img src="img/shots/photosynthesis.webp" width="1200" height="750" alt="The PHOTOSYNTHESIS start screen with its logo and an Initiate booth button" loading="lazy"><img class="px" src="img/pixel/photosynthesis.png" width="160" height="100" alt="" loading="lazy"></div><div class="bd"><p class="lb"><span>Browser photobooth</span><span class="m">2026</span></p><h3><a class="cover" href="#photosynthesis">PHOTOSYNTHESIS</a></h3><p>A photobooth that runs in the browser.</p><p class="m">Led by Sean Michael Caguiwa, the main proponent and developer. I’m a collaborator, helping enhance the code.</p><div class="cta2"><a href="#photosynthesis">Case study <span aria-hidden="true">→</span><span class="sr">: PHOTOSYNTHESIS</span></a><a href="https://seanyooo.github.io/photosynthesisbooth/" target="_blank" rel="noopener">Try the booth<span class="sr">: PHOTOSYNTHESIS (opens in a new tab)</span></a></div></div></article>
-    <article class="r"><div class="pic"><img src="img/shots/grade-tracker.webp" width="1200" height="750" alt="The Grade Tracker page before any grades are added" loading="lazy"><img class="px" src="img/pixel/grade-tracker.png" width="160" height="100" alt="" loading="lazy"></div><div class="bd"><p class="lb"><span>Student tool</span><span class="m">2026</span></p><h3><a class="cover" href="https://github.com/saintkurt05/DLSU-CCS-Term-1-Grade-Tracker" target="_blank" rel="noopener">DLSU CCS Grade Tracker<span class="sr"> (opens in a new tab)</span></a></h3><p>Works out weighted grades and GWA, and the scores needed for a target grade.</p><p class="m">For Term 1. Made for myself.</p><div class="cta2"><a href="https://github.com/saintkurt05/DLSU-CCS-Term-1-Grade-Tracker" target="_blank" rel="noopener">See it on GitHub<span class="sr">: DLSU CCS Grade Tracker (opens in a new tab)</span></a></div></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/salttech.webp" alt="3D model of the SaltTech robot" loading="lazy"></div><div class="cap"><b>01</b><div><h3><a class="cover" href="#salttech">SaltTech</a></h3><p class="m">Salt-harvesting robot</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Main Proponent. I led the concept and research, wrote the Arduino code and built the robot.</strong> It recovered 80.58% of the salt on average over five trials. 3rd place, Robotics team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#salttech">Details<span class="sr">: salttech</span></a><a href="#inside" data-in="salttech">Inside<span class="sr"> SaltTech</span></a><a href="#robot">Drive the robot <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/seatrack.webp" alt="3D model of the SEATRACK chair with a card reader" loading="lazy"></div><div class="cap"><b>02</b><div><h3><a class="cover" href="#seatrack">SEATRACK</a></h3><p class="m">Attendance system</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Project leader and main idea, code by Sean Michael S. Caguiwa.</strong> Seat sensors and RFID recorded 98.33% of expected entries correctly. Best Capstone Project, Grade 12 STEM.</p><div class="cta2 m"><a href="#seatrack">Details<span class="sr">: seatrack</span></a><a href="#inside" data-in="seatrack">Inside<span class="sr"> SEATRACK</span></a><a href="#chair">Try the chair <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/quakescape.webp" alt="3D school floor with an evacuation route" loading="lazy"></div><div class="cap"><b>03</b><div><h3><a class="cover" href="#quakescape">QuakEscape</a></h3><p class="m">Evacuation planner</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-led with Sean Michael S. Caguiwa, the lead programmer, with AI help.</strong> Routes weigh smoke and crowding, not only distance. The 3D demo uses a made-up floor.</p><div class="cta2 m"><a href="#quakescape">Details<span class="sr">: quakescape</span></a><a href="#planner">Try the planner <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/quercetin.webp" alt="3D model of the quercetin molecule" loading="lazy"></div><div class="cap"><b>04</b><div><h3><a class="cover" href="#quercetin">Shallot quercetin study</a></h3><p class="m">Life science research</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-lead, team of five.</strong> Computer modeling and lab tests for lupus research. Early findings, not a treatment. 1st place, Life Science team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#quercetin">Details<span class="sr">: quercetin</span></a><a href="#molecule">Turn the molecule <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/balatro.webp" alt="Balatro Assist title screen: a block-letter logo, five playing cards and a menu on a red and blue swirl" loading="lazy"></div><div class="cap"><b>05</b><div><h3><a class="cover" href="#balatro-assist">Balatro Assist</a></h3><p class="m">Playable C program</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>My C coursework, enhanced after grading with AI help.</strong> A poker-hand scorer that runs in your browser.</p><div class="cta2 m"><a href="#balatro-assist">Details<span class="sr">: Balatro Assist</span></a><a href="#balatro">Play it <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/photosynthesis.webp" alt="3D camera booth printing a photo strip with four numbered steps: take six photos, choose four, select a frame, get your strip" loading="lazy"></div><div class="cap"><b>06</b><div><h3><a class="cover" href="#photosynthesis">PHOTOSYNTHESIS</a></h3><p class="m">Browser photobooth</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Led by Sean Michael Caguiwa, the main proponent and developer.</strong> I’m a collaborator, helping enhance the code.</p><div class="cta2 m"><a href="#photosynthesis">Details<span class="sr">: photosynthesis</span></a><a href="https://seanyooo.github.io/photosynthesisbooth/" target="_blank" rel="noopener">Try the live booth<span class=sr> (opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/albularyo.webp" alt="3D Kapre with a lit cigar holding a terminal that reports an SSH brute-force attack from one address" loading="lazy"></div><div class="cap"><b>07</b><div><h3><a class="cover" href="#albularyo">Albularyo</a></h3><p class="m">SSH log analyzer</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>My idea and requirements, with code written by Claude.</strong> A C tool that finds password-guessing attacks in a login log and names them after a creature from Philippine folklore.</p><div class="cta2 m"><a href="#albularyo">Details<span class="sr">: Albularyo</span></a><a href="https://saintkurt05.github.io/Albularyo/" target="_blank" rel="noopener">Try the viewer<span class="sr"> (opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="r" data-spot><div data-tilt class="pic"><img src="img/phishing.webp" alt="3D envelope caught on a fishing hook, with a letter inside marked high risk, 100 out of 100" loading="lazy"></div><div class="cap"><b>08</b><div><h3><a class="cover" href="#phishing-checker">Phishing Email Checker</a></h3><p class="m">Email security tool</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>My idea and requirements, with code written by Claude.</strong> A Python tool that checks a saved email for signs of a scam and explains each one in plain words.</p><div class="cta2 m"><a href="#phishing-checker">Details<span class="sr">: Phishing Email Checker</span></a><a href="https://check-before-you-click.streamlit.app" target="_blank" rel="noopener">Try the checker<span class="sr"> (opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <p class="also r"><span class="m b">Also on GitHub</span><span><a href="https://github.com/saintkurt05/DLSU-CCS-Term-1-Grade-Tracker" target="_blank" rel="noopener">DLSU CCS Term 1 Grade Tracker<span class="sr"> (opens in a new tab)</span></a> works out weighted grades and GWA, and the scores needed for a target grade.</span></p>
   </div>
 </section>
 
 <section class="pro" id="research" aria-labelledby="h-research">
-  <div class="top r"><h2 id="h-research">Research &amp; manuscripts</h2><a class="t m pk-way" href="#packet/hop-3">Packet Mode<span class="sr">: research</span></a><a class="t m" href="research/">All papers <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
+  <div class="top r"><h2 id="h-research">Research &amp; manuscripts</h2><i></i><a class="t m pk-way" href="#packet/hop-3">Packet Mode<span class="sr">: research</span></a><a class="t m" href="research/">All papers <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
   <div class="ms-list">
     <!-- research:start -->
-    <article class="ms-row ms-brief r" data-spot>
+    <article class="ms-row r" data-spot>
       <div class="ms-stat"><b>98.33%</b><span>of expected attendance entries recorded</span></div>
-      <div class="ms-main"><h3><a href="research/seatrack/">SEATRACK</a></h3><p class="m">2026 <i aria-hidden="true">/</i> Engineering <i aria-hidden="true">/</i> Grade 12 capstone</p></div>
-      <div class="ms-mine"><p class="ms-role"><span class="sr">My role: </span>Project leader</p><div class="ms-act"><a class="ms-btn pri" href="research/seatrack/">Read<span class="sr"> the manuscript: SEATRACK</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/seatrack.pdf" download>PDF<span class="sr">: download SEATRACK</span></a></div></div>
+      <div class="ms-main"><p class="m">2026 <i aria-hidden="true">/</i> Engineering <i aria-hidden="true">/</i> Grade 12 capstone</p><h3><a href="research/seatrack/">SEATRACK</a></h3><p class="ms-full">SEATRACK: An Automated Classroom Attendance System Integrating Force-Sensitive Resistors (FSR) for Seat Occupancy Detection and RFID-Based Student Identification with Arduino Data Logging</p><p class="ms-sum">A classroom attendance system that pairs pressure sensors under the seats with RFID student cards, then logs each entry online. The team checked its accuracy against expected attendance and its speed against a manual roll call.</p></div>
+      <div class="ms-mine"><p class="m">My role</p><p class="ms-role">Project leader</p><ul><li>Led the team of five.</li><li>Came up with the main idea.</li><li>Helped with the code, which Sean Michael S. Caguiwa wrote.</li></ul><div class="ms-act"><a class="ms-btn pri" href="research/seatrack/">Read manuscript<span class="sr">: SEATRACK</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/seatrack.pdf" download>Download PDF<span class="sr">: SEATRACK</span></a></div></div>
     </article>
-    <article class="ms-row ms-brief r" data-spot>
+    <article class="ms-row r" data-spot>
       <div class="ms-stat"><b>92.78%</b><span>inhibition of protein denaturation by fresh shallot skin, in a lab test</span></div>
-      <div class="ms-main"><h3><a href="research/shallot-quercetin/">Shallot quercetin</a></h3><p class="m">2025 <i aria-hidden="true">/</i> Life science <i aria-hidden="true">/</i> Experimental study</p><p class="ms-sum">These are computer and laboratory findings only. They don’t show that quercetin treats lupus.</p></div>
-      <div class="ms-mine"><p class="ms-role"><span class="sr">My role: </span>Co-lead</p><div class="ms-act"><a class="ms-btn pri" href="research/shallot-quercetin/">Read<span class="sr"> the manuscript: Shallot quercetin</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/shallot-quercetin.pdf" download>PDF<span class="sr">: download Shallot quercetin</span></a></div></div>
+      <div class="ms-main"><p class="m">2025 <i aria-hidden="true">/</i> Life science <i aria-hidden="true">/</i> Experimental study</p><h3><a href="research/shallot-quercetin/">Shallot quercetin</a></h3><p class="ms-full">In Silico and In Vitro Analyses of the Antioxidant, Immunotropic, and Pharmacokinetic Properties of Isolated Quercetin from Shallot (A. ascalonicum) Parts Ethanolic Extract for Systemic Lupus Erythematosus Therapeutic Potential</p><p class="ms-sum">A study of quercetin from shallot skin, flesh, shoots and roots as a possible research candidate for lupus, using computer modeling followed by laboratory tests.</p><p class="ms-note">These are computer and laboratory findings only. They don’t show that quercetin treats lupus.</p></div>
+      <div class="ms-mine"><p class="m">My role</p><p class="ms-role">Co-lead</p><ul><li>Co-led the multi-phase study.</li><li>Helped evaluate the data in Jamovi.</li><li>Led technical documentation for the team’s manuscripts.</li></ul><div class="ms-act"><a class="ms-btn pri" href="research/shallot-quercetin/">Read manuscript<span class="sr">: Shallot quercetin</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/shallot-quercetin.pdf" download>Download PDF<span class="sr">: Shallot quercetin</span></a></div></div>
     </article>
-    <article class="ms-row ms-brief r" data-spot>
+    <article class="ms-row r" data-spot>
       <div class="ms-stat"><b>0.667</b><span>correlation between lighting quality and feeling safe</span></div>
-      <div class="ms-main"><h3><a href="research/solar-lighting/">Solar street lighting</a></h3><p class="m">2026 <i aria-hidden="true">/</i> Community study <i aria-hidden="true">/</i> Survey research</p><p class="ms-sum">A correlation shows that two things move together, not that one causes the other.</p></div>
-      <div class="ms-mine"><p class="ms-role"><span class="sr">My role: </span>Main Proponent</p><div class="ms-act"><a class="ms-btn pri" href="research/solar-lighting/">Read<span class="sr"> the manuscript: Solar street lighting</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/solar-lighting.pdf" download>PDF<span class="sr">: download Solar street lighting</span></a></div></div>
+      <div class="ms-main"><p class="m">2026 <i aria-hidden="true">/</i> Community study <i aria-hidden="true">/</i> Survey research</p><h3><a href="research/solar-lighting/">Solar street lighting</a></h3><p class="ms-full">Perceived Lighting Quality and its Relationship to Residents’ Sense of Safety and Satisfaction with Solar Street Lighting in Selected Communities of Imus and Kawit, Cavite</p><p class="ms-sum">A survey of 91 residents on how they rate solar street lights, and whether people who rate the lighting higher also feel safer and more satisfied.</p><p class="ms-note">A correlation shows that two things move together, not that one causes the other.</p></div>
+      <div class="ms-mine"><p class="m">My role</p><p class="ms-role tag">Main Proponent</p><ul><li>Led the core concept of the study.</li><li>Led its research design and development.</li><li>Led the overall research, carried out with four teammates.</li></ul><div class="ms-act"><a class="ms-btn pri" href="research/solar-lighting/">Read manuscript<span class="sr">: Solar street lighting</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/solar-lighting.pdf" download>Download PDF<span class="sr">: Solar street lighting</span></a></div></div>
     </article>
-    <article class="ms-row ms-brief r" data-spot>
-      <div class="ms-stat"><b>Proposal</b><span>with route measurements planned for 1 to 10 rooms</span></div>
-      <div class="ms-main"><h3><a href="research/quakescape/">QuakEscape</a></h3><p class="m">2024 <i aria-hidden="true">/</i> Computational science <i aria-hidden="true">/</i> Research proposal</p></div>
-      <div class="ms-mine"><p class="ms-role"><span class="sr">My role: </span>Co-lead</p><div class="ms-act"><a class="ms-btn pri" href="research/quakescape/">Read<span class="sr"> the manuscript: QuakEscape</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/quakescape.pdf" download>PDF<span class="sr">: download QuakEscape</span></a></div></div>
+    <article class="ms-row r" data-spot>
+      <div class="ms-stat"><b>1 to 10</b><span>rooms planned for route measurements</span></div>
+      <div class="ms-main"><p class="m">2024 <i aria-hidden="true">/</i> Computational science <i aria-hidden="true">/</i> Research proposal</p><h3><a href="research/quakescape/">QuakEscape</a></h3><p class="ms-full">QuakEscape: Webpage for Optimal Earthquake and Fire Emergency Evacuation Route Planning</p><p class="ms-sum">The proposal behind QuakEscape, a webpage meant to work out the best evacuation route for a school building during an earthquake or fire.</p></div>
+      <div class="ms-mine"><p class="m">My role</p><p class="ms-role">Co-lead</p><ul><li>Co-led the project with Sean Michael S. Caguiwa, the team leader and lead programmer.</li><li>Helped set requirements for the AI-assisted build, then reviewed and tested it.</li><li>Designed the interface for panicked users with no technical background.</li></ul><div class="ms-act"><a class="ms-btn pri" href="research/quakescape/">Read manuscript<span class="sr">: QuakEscape</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/quakescape.pdf" download>Download PDF<span class="sr">: QuakEscape</span></a></div></div>
     </article>
-    <article class="ms-row ms-brief r" data-spot>
+    <article class="ms-row r" data-spot>
       <div class="ms-stat"><b>80.58%</b><span>of the salt collected, on average</span></div>
-      <div class="ms-main"><h3><a href="research/salttech/">SaltTech</a></h3><p class="m">2023 <i aria-hidden="true">/</i> Robotics <i aria-hidden="true">/</i> Prototype study</p></div>
-      <div class="ms-mine"><p class="ms-role"><span class="sr">My role: </span>Main Proponent</p><div class="ms-act"><a class="ms-btn pri" href="research/salttech/">Read<span class="sr"> the manuscript: SaltTech</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/salttech.pdf" download>PDF<span class="sr">: download SaltTech</span></a></div></div>
+      <div class="ms-main"><p class="m">2023 <i aria-hidden="true">/</i> Robotics <i aria-hidden="true">/</i> Prototype study</p><h3><a href="research/salttech/">SaltTech</a></h3><p class="ms-full">SaltTech: An Arduino-based Salt Harvesting Technology</p><p class="ms-sum">A Bluetooth-controlled robot that scrapes and collects salt, built to ease the heavy work of salt farmers. The team tested it on a small simulated salt pan.</p></div>
+      <div class="ms-mine"><p class="m">My role</p><p class="ms-role tag">Main Proponent</p><ul><li>Led the core concept and the overall research.</li><li>Led the technical design and development of the prototype.</li><li>Wrote the Arduino code and built the robot.</li></ul><div class="ms-act"><a class="ms-btn pri" href="research/salttech/">Read manuscript<span class="sr">: SaltTech</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><a class="ms-btn" href="manuscripts/salttech.pdf" download>Download PDF<span class="sr">: SaltTech</span></a></div></div>
     </article>
     <!-- research:end -->
   </div>
 </section>
 
+<section id="inside" aria-labelledby="h-inside">
+  <div class="in-stage">
+    <canvas id="in-cv" tabindex="0" role="img" aria-label="Illustrative 3D model of the SaltTech robot"></canvas>
+    <svg id="in-lines" aria-hidden="true"></svg>
+    <div class="in-copy"><h2 id="h-inside">What’s inside</h2><p><span class="move-only">Scroll to take the project apart, or use the buttons.</span><span class="calm-only">Use the button to take it apart or put it together.</span> Pick a model to look at.</p>
+      <div class="in-pick" role="group" aria-label="Model"><button class="sm" type="button" data-in-model="salttech" aria-pressed="true">SaltTech</button><button class="sm" type="button" data-in-model="seatrack" aria-pressed="false">SEATRACK</button></div></div>
+    <div class="in-labels" data-for="salttech">
+      <span data-part="cover">Cover</span><span data-part="shield">L293D motor shield</span><span data-part="uno">Arduino UNO</span><span data-part="bt">Bluetooth HC-05</span><span data-part="motors">DC motors</span><span data-part="base">Wooden base</span><span data-part="wedge">Carbon fiber wedge</span><span data-part="brush">Spiral brush</span>
+    </div>
+    <div class="in-labels" data-for="seatrack" hidden>
+      <span data-part="card">RFID card</span><span data-part="reader">RFID reader</span><span data-part="seat">Seat</span><span data-part="fsr">FSR sensor</span><span data-part="chair">Chair</span>
+    </div>
+    <div class="in-foot"><button class="btn pri" id="in-toggle" type="button">Take it apart</button><button class="btn" type="button" data-in-turn="-1" aria-label="Rotate left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.500 8.500 0 1 1-.5 5M4 4v5h5"/></svg></button><button class="btn" type="button" data-in-turn="1" aria-label="Rotate right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8.500 8.500 0 1 0 .5 5M20 4v5h-5"/></svg></button><button class="btn" type="button" id="in-reset">Reset</button><div class="in-bar" aria-hidden="true"><i></i></div></div>
+    <p class="in-note">Illustrative 3D model, not an exact CAD drawing.</p>
+    <p class="sr" id="in-say" role="status"></p>
+    <p class="in-flat"><img src="img/salttech.webp" width="1280" height="771" alt="The SaltTech robot with its cover open" loading="lazy"></p>
+  </div>
+</section>
+
 <section class="pro" id="try" aria-labelledby="h-try">
-  <div class="top r"><h2 id="h-try">Try the demos</h2><a class="t m pk-way" href="#packet/hop-4">Packet Mode<span class="sr">: 3D demos</span></a><button class="sm m" type="button" id="sound-btn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.500 6a8 8 0 0 1 0 12"/></svg><span>Sound off</span></button></div>
+  <div class="top r"><h2 id="h-try">Try the demos</h2><i></i><a class="t m pk-way" href="#packet/hop-5">Packet Mode<span class="sr">: 3D demos</span></a><button class="sm m" type="button" id="sound-btn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.500 6a8 8 0 0 1 0 12"/></svg><span>Sound off</span></button></div>
   <p class="lede r">Five small 3D demos of my projects and research. Pick one, press the buttons, and drag to turn it.</p>
   <article class="lab m-chair" id="lab" aria-label="3D demos">
     <div class="lab-pick" role="group" aria-label="Choose a demo"><button type="button" data-model="seatrack" aria-pressed="true"><b aria-hidden="true">01</b>SEATRACK chair</button><button type="button" data-model="robot" aria-pressed="false"><b aria-hidden="true">02</b>SaltTech robot</button><button type="button" data-model="quakescape" aria-pressed="false"><b aria-hidden="true">03</b>QuakEscape planner</button><button type="button" data-model="quercetin" aria-pressed="false"><b aria-hidden="true">04</b>Quercetin molecule</button><button type="button" data-model="shallot" aria-pressed="false"><b aria-hidden="true">05</b>Shallot game</button></div>
@@ -249,7 +411,7 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;pa
           <g data-part="flesh"><path d="M110 156c-8 26-62 44-62 90 0 36 26 58 62 58s62-22 62-58c0-46-54-64-62-90z"/><path class="ln" d="M110 188c-5 18-38 32-38 62 0 23 16 36 38 36s38-13 38-36c0-30-33-44-38-62z"/></g>
         </svg>
       <div class="lab-turn m"><button class="sm" type="button" data-turn="-0.6" aria-label="Turn the model left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span aria-hidden="true">Drag to turn</span><button class="sm" type="button" data-turn="0.6" aria-label="Turn the model right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
-      <img class="salt-flat" src="img/photos/salttech-arduino.webp" alt="The SaltTech robot" loading="lazy">
+      <img class="salt-flat" src="img/salttech.webp" alt="The SaltTech robot" loading="lazy">
       <canvas class="salt-only" id="salt-cv" role="img" aria-label="3D model of the SaltTech robot on a salt pan"></canvas>
       <div class="salt-lbls salt-only" aria-hidden="true"><svg id="salt-lines"></svg><span style="left:12px;bottom:14px">Spiral brush</span><span style="right:12px;bottom:14px">Wedge</span><span style="right:12px;top:14px">Arduino UNO</span><span style="left:12px;top:14px">HC-05</span><span style="left:12px;top:44%">DC motor</span><span style="left:12px;top:14px">Cover</span></div>
     </div>
@@ -313,7 +475,7 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;pa
 </section>
 
 <section class="pro play" id="balatro" aria-labelledby="h-bal">
-  <div class="top r"><h2 id="h-bal">Balatro Assist</h2><a class="t m pk-way" href="#packet/hop-6">Packet Mode<span class="sr">: Balatro Assist</span></a></div>
+  <div class="top r"><h2 id="h-bal">Balatro Assist</h2><i></i><a class="t m pk-way" href="#packet/hop-7">Packet Mode<span class="sr">: Balatro Assist</span></a><span class="m b">C, playable</span></div>
   <div class="play-head r"><p>A poker-hand scorer inspired by the game Balatro. This is the real C program, compiled to WebAssembly and running in a terminal on this page.</p><button class="btn pri" type="button" id="tw-play">Play Balatro Assist</button></div>
   <div class="tw" id="tw">
           <div class="tw-bar"><span class="tw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="tw-title">~/balatro</span>
@@ -335,10 +497,10 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;pa
 </section>
 
 <section class="pro" id="playground" aria-labelledby="h-pg">
-  <div class="top r"><h2 id="h-pg">Try two security basics</h2><a class="t m pk-way" href="#packet/hop-5">Packet Mode<span class="sr">: encrypted tunnel</span></a></div>
+  <div class="top r"><h2 id="h-pg">Try two security basics</h2><i></i><a class="t m pk-way" href="#packet/hop-6">Packet Mode<span class="sr">: encrypted tunnel</span></a></div>
   <p class="lede r">Small demos of ideas I’m learning about. They run entirely in your browser, and nothing you type leaves this page.</p>
   <div class="tools2">
-    <div class="tool"><h3>Password strength</h3><p>Estimates entropy, the statistics behind how hard a password is to guess, and how long a brute-force attack might take.</p>
+    <div class="tool" data-spot><h3>Password strength</h3><p>Estimates entropy, the statistics behind how hard a password is to guess, and how long a brute-force attack might take.</p>
           <label for="pw">Try a password (not a real one)</label>
           <div class="field">
             <input id="pw" type="password" autocomplete="off" spellcheck="false" aria-describedby="pw-verdict">
@@ -349,7 +511,7 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;pa
           <p id="pw-time">Estimated crack time: —</p>
           <ul class="checks" id="pw-checks"></ul>
           <p class="note">Assumes an offline attacker guessing 10 billion passwords a second. A rough model: it catches common words and swaps like @ for a, but real attackers use far bigger wordlists.</p></div>
-    <div class="tool" id="cipher"><h3>Caesar cipher</h3><p>One of the oldest ciphers: shift every letter by a fixed amount. Encrypt a message, then see how easily it breaks.</p>
+    <div class="tool" id="cipher" data-spot><h3>Caesar cipher</h3><p>One of the oldest ciphers: shift every letter by a fixed amount. Encrypt a message, then see how easily it breaks.</p>
           <div class="seg" role="group" aria-label="Mode">
             <button type="button" data-mode="enc" aria-pressed="true">Encrypt</button>
             <button type="button" data-mode="dec" aria-pressed="false">Decrypt</button>
@@ -365,82 +527,92 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;pa
 </section>
 
 <div id="about">
-<section class="pro sp" aria-labelledby="h-about">
-  <div class="side"><h2 class="lb" id="h-about">About me</h2><a class="t m pk-way" href="#packet/hop-7">Packet Mode<span class="sr">: about me</span></a></div>
-  <div>
-    <blockquote class="q r">Rejection is redirection.</blockquote>
-    <div class="story r"><p>I’m a BS Information Security student at De La Salle University and a proud Jonathan M. Sterling Scholar. I treat every opportunity as both a privilege and a responsibility.</p><p>A lot of my learning happens outside class. I’m working through CS50, Python, Docker and GitHub on my own time, and I learn best by building. With my teammates, I’ve worked on research and tech projects from the ground up, from a salt-harvesting robot to a classroom attendance system.</p><p>I want to keep learning, contribute to a real engineering or security team through an internship, and one day give back to the people and communities that helped me get here.</p></div>
-    <dl class="nums r">
-      <div><dt class="lb">Of 981 senior high graduates</dt><dd data-count>5th</dd></div>
-      <div><dt class="lb">Scholarships</dt><dd data-count>4</dd></div>
-      <div><dt class="lb">Papers, led quality checks</dt><dd data-count>1,000+</dd></div>
-    </dl>
-    <a class="t" href="#contact">Talk to me about internships <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+<section class="pro" aria-labelledby="h-about">
+  <div class="top r"><h2 id="h-about">About me</h2><i></i><a class="t m pk-way" href="#packet/hop-8">Packet Mode<span class="sr">: about me</span></a></div>
+  <div class="story">
+    <blockquote class="r">Rejection is redirection.</blockquote>
+    <div class="r">
+      <p class="lead">I’m a BS Information Security student at De La Salle University and a proud Jonathan M. Sterling Scholar. I treat every opportunity as both a privilege and a responsibility.</p>
+      <p>A lot of my learning happens outside class. I’m working through CS50, Python, Docker and GitHub on my own time, and I learn best by building. With my teammates, I’ve worked on research and tech projects from the ground up, from a salt-harvesting robot to a classroom attendance system.</p>
+      <p>I want to keep learning, contribute to a real engineering or security team through an internship, and one day give back to the people and communities that helped me get here.</p>
+      <a class="avail m" href="#contact"><span class="dot" aria-hidden="true"></span>Talk to me about internships<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    </div>
   </div>
 </section>
-<section class="pro sp" id="edu" aria-labelledby="h-edu">
-  <div class="side"><h2 class="lb" id="h-edu">Education &amp; skills</h2></div>
+<section class="band" id="edu" aria-labelledby="h-edu">
   <div>
-    <ul class="rows r"><li><span class="m">2026 – 2030</span><div><b>BS in Information Security</b><small>De La Salle University. Term 1 GPA: 3.13</small></div></li><li><span class="m">2024 – 2026</span><div><b>Senior high school, STEM</b><small>Emiliano Tria Tirona Memorial National Integrated High School</small></div></li><li><span class="m">2026</span><div><b>DevFest Manila, attendee</b><small>Google Developer Group Manila</small></div></li></ul>
-    <h3 class="sub">Skills</h3>
-    <ul class="chips m"><li>C</li><li>Python</li><li>HTML</li><li>Arduino IDE</li><li>Tinkercad</li><li>Packet Tracer</li><li>Statistics</li><li>Jamovi</li><li>SwissADME</li><li>GitHub</li><li>VS Code</li></ul>
-    <a class="t" style="margin-top:14px" href="#credentials">Scholarships and certificates <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
-    <h3 class="sub">How I’ve worked</h3>
-    <p class="now r"><strong>Cybersecurity is the career I’m building.</strong> Learning now: cybersecurity, information security and AI application security.</p>
-    <dl class="rows did r">
-      <div><dt class="m">Plan</dt><dd>Helped set requirements and split up the tasks for QuakEscape.</dd></div>
-      <div><dt class="m">Design</dt><dd>Kept QuakEscape to a few clear steps for people in a panic.</dd></div>
-      <div><dt class="m">Build</dt><dd>Coded the Arduino and built the SaltTech robot.</dd></div>
-      <div><dt class="m">Test</dt><dd>Five salt-pan trials for SaltTech. Ten attendance trials for SEATRACK.</dd></div>
-      <div><dt class="m">Document</dt><dd>Led quality checks on more than 1,000 research papers.</dd></div>
-    </dl>
+    <h2 class="r" id="h-edu">Education &amp; skills</h2>
+    <h3 class="sub">Education</h3>
+    <ul class="edu r">
+      <li><b>BS in Information Security</b><span class="m">2026 – 2030</span><small>De La Salle University. Term 1 GPA: 3.13</small></li>
+      <li><b>Senior high school, STEM</b><span class="m">2024 – 2026</span><small>Emiliano Tria Tirona Memorial National Integrated High School</small></li>
+      <li><b>DevFest Manila, attendee</b><span class="m">2026</span><small>Google Developer Group Manila</small></li>
+    </ul>
+    <div class="skills r"><h3 class="sub">Skills</h3>
+      <ul class="chips m"><li>C</li><li>Python</li><li>HTML</li><li>Arduino IDE</li><li>Tinkercad</li><li>Packet Tracer</li><li>Statistics</li><li>Jamovi</li><li>SwissADME</li><li>GitHub</li><li>VS Code</li></ul>
+      <a class="t m" style="margin-top:18px" href="#credentials">Scholarships and certificates <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    </div>
+  </div>
+  <div>
+    <h2 class="r">How I’ve worked</h2>
+    <ol class="steps">
+      <li class="r"><b>01</b><span class="ring"><svg class="i" aria-hidden="true"><use href="#plan"/></svg></span><div><h3>Plan</h3><p>Helped set requirements and split up the tasks for QuakEscape.</p></div></li>
+      <li class="r"><b>02</b><span class="ring"><svg class="i" aria-hidden="true"><use href="#pen"/></svg></span><div><h3>Design</h3><p>Kept QuakEscape to a few clear steps for people in a panic.</p></div></li>
+      <li class="r"><b>03</b><span class="ring"><svg class="i" aria-hidden="true"><use href="#code"/></svg></span><div><h3>Build</h3><p>Coded the Arduino and built the SaltTech robot.</p></div></li>
+      <li class="r"><b>04</b><span class="ring"><svg class="i" aria-hidden="true"><use href="#test"/></svg></span><div><h3>Test</h3><p>Five salt-pan trials for SaltTech. Ten attendance trials for SEATRACK.</p></div></li>
+      <li class="r"><b>05</b><span class="ring"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></span><div><h3>Document</h3><p>Led quality checks on more than 1,000 research papers.</p></div></li>
+    </ol>
+  </div>
+  <div class="quote">
+    <span class="mark" aria-hidden="true">“</span>
+    <blockquote>Cybersecurity is the career I’m building.</blockquote>
+    <p class="sig" aria-hidden="true">Kurt</p>
+    <p class="m now"><b>Learning now</b>Cybersecurity, information security, AI application security</p>
   </div>
 </section>
 </div>
 
-<section class="pro sp" id="experience" aria-labelledby="h-exp">
-  <div class="side"><h2 class="lb" id="h-exp">Experience</h2></div>
+<section class="two" id="experience" aria-labelledby="h-exp">
   <div>
-    <ol class="rows r">
+    <h2 class="r" id="h-exp">Experience</h2>
+    <ol class="log r">
       <li><span class="m">Since Oct 2026</span><div><b>Google Developer Groups on Campus, DLSU</b><small>Committee Officer, Educators, Technology Department</small></div></li>
       <li><span class="m">Since Oct 2026</span><div><b>IEEE Industrial Electronics &amp; Photonics Philippine Joint Chapter</b><small>Documentation &amp; Technical Development Associate</small></div></li>
       <li><span class="m">Leadership</span><div><b>P-VALUE Club</b><small>Co-Chairperson, later invited back as a resource speaker</small></div></li>
       <li><span class="m">May – Oct 2026</span><div><b>McDonald’s Philippines</b><small>Guest Experience Leader</small></div></li>
     </ol>
-    <a class="t" style="margin-top:10px" href="#all-experience">All experience <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    <a class="t m" href="#all-experience">All experience <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
   </div>
-</section>
-
-<section class="pro sp" aria-labelledby="stage">
-  <div class="side"><h2 class="lb" id="stage">Pageantry &amp; modeling</h2></div>
   <div>
+    <h2 class="r" id="stage">Pageantry &amp; modeling</h2>
     <ul class="crowns r">
-      <li><div class="ph"><img src="img/pageants/academic-learning-camp.webp" style="object-position:52% 0" alt="Kurt in a crown, gold cape and sash, holding a scepter" loading="lazy"></div><b>King of Academic Learning Camp</b><small>2025, Cavite Province • Represented my school (ETTMNIHS)</small></li>
-      <li><div class="ph"><img src="img/pageants/united-nations.webp" style="object-position:60% 30%" alt="Kurt as Mr. Ukraine in a winged national costume" loading="lazy"></div><b>King of United Nations</b><small>2024 • Represented Ukraine</small></li>
-      <li><div class="ph"><img src="img/pageants/science-technology-week.webp" style="object-position:45% 0" alt="Kurt in a costume with gold and silver shoulder pieces" loading="lazy"></div><b>King of National Science Technology Week</b><small>2024 • Represented my section (STEM 1)</small></li>
-      <li><div class="ph"><img src="img/pageants/shs-caravan.webp" style="object-position:50% 0" alt="Kurt in a rose suit, sash and gold crown" loading="lazy"></div><b>King of Senior High School Caravan</b><small>2025 • Represented my strand (STEM)</small></li>
+      <li><div class="ph"><img src="img/pageants/academic-learning-camp.jpg" style="object-position:52% 0" alt="Kurt in a crown, gold cape and sash, holding a scepter" loading="lazy"></div><b>King of Academic Learning Camp</b><small>2025, Cavite Province • Represented my school (ETTMNIHS)</small></li>
+      <li><div class="ph"><img src="img/pageants/united-nations.jpg" style="object-position:60% 30%" alt="Kurt as Mr. Ukraine in a winged national costume" loading="lazy"></div><b>King of United Nations</b><small>2024 • Represented Ukraine</small></li>
+      <li><div class="ph"><img src="img/pageants/science-technology-week.jpg" style="object-position:45% 0" alt="Kurt in a costume with gold and silver shoulder pieces" loading="lazy"></div><b>King of National Science Technology Week</b><small>2024 • Represented my section (STEM 1)</small></li>
+      <li><div class="ph"><img src="img/pageants/shs-caravan.jpg" style="object-position:50% 0" alt="Kurt in a rose suit, sash and gold crown" loading="lazy"></div><b>King of Senior High School Caravan</b><small>2025 • Represented my strand (STEM)</small></li>
     </ul>
     <h3 class="sub">Special awards</h3>
     <ul class="chips m r" style="margin-bottom:14px"><li>Best in National Costume</li><li>Best in Advocacy Video</li><li>Mr. Photogenic: Faces of Change</li><li>Best in Futuristic Future Wear</li><li>Best in Career Wear</li><li>Best in Casual Wear</li></ul>
-    <a class="t" href="mailto:kurtenca05@gmail.com?subject=Modeling%20%26%20creative%20inquiry">Open to modeling: email me <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    <a class="t m" href="mailto:kurtenca05@gmail.com?subject=Modeling%20%26%20creative%20inquiry">Open to modeling: email me <svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
   </div>
 </section>
 
-<section class="pro sp end" id="contact" aria-labelledby="h-contact">
-  <div class="side"><p class="lb">Contact</p></div>
-  <div class="r">
-    <h2 id="h-contact">Let’s work together.</h2>
-    <p class="big">I’m looking for an entry-level internship, on-site or remote.</p>
-    <ul class="ways">
-      <li><a class="cta" data-magnet href="mailto:kurtenca05@gmail.com">kurtenca05@gmail.com <span aria-hidden="true">→</span></a></li>
-      <li><a class="cta alt" href="https://www.linkedin.com/in/kurt-encarnacion/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
-      <li><a class="cta alt" href="https://github.com/saintkurt05" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a></li>
-      <li><a class="cta alt" href="files/Kurt-Encarnacion-Resume.pdf" download>Resume<span class="sr"> (download PDF)</span></a></li>
-      <li><a class="cta alt" href="files/Kurt-Encarnacion-CV.pdf" target="_blank" rel="noopener">CV<span class="sr">, awards and education (PDF, opens in a new tab)</span></a></li>
-    </ul>
-    <p class="m">Imus, Calabarzon, Philippines</p>
-    <a class="t m pk-pill" href="#packet/hop-11"><svg class="i" aria-hidden="true"><use href="#net"/></svg>See this in Packet Mode<span class="sr">: contact</span></a>
-  </div>
+<section class="end" id="contact" aria-labelledby="h-contact">
+  <div class="r"><h2 id="h-contact">Let’s<br>work<br>together<svg class="i star" aria-hidden="true"><use href="#star"/></svg></h2>
+    <p class="lead">I’m looking for an entry-level internship, on-site or remote.</p>
+    <div class="contact-actions">
+      <a class="go m" data-magnet href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#go"/></svg></span>Send me an email</a>
+      <a class="m pk-pill" href="#packet/hop-12"><svg class="i" aria-hidden="true"><use href="#net"/></svg>See this in Packet Mode<span class="sr">: contact</span></a>
+    </div></div>
+  <ul class="ways r">
+    <li><a data-magnet=".ring" href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#mail"/></svg></span>kurtenca05@gmail.com</a></li>
+    <li><a data-magnet=".ring" href="https://www.linkedin.com/in/kurt-encarnacion/" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#in"/></svg></span>linkedin.com/in/kurt-encarnacion<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a data-magnet=".ring" href="https://github.com/saintkurt05" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#gh"/></svg></span>github.com/saintkurt05<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a data-magnet=".ring" href="files/Kurt-Encarnacion-Resume.pdf" download><span class="ring"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></span>Download my resume<span class="sr"> (PDF)</span></a></li>
+    <li><a data-magnet=".ring" href="files/Kurt-Encarnacion-CV.pdf" target="_blank" rel="noopener"><span class="ring"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></span>CV, awards and education<span class="sr"> (PDF, opens in a new tab)</span></a></li>
+    <li><span class="row"><span class="ring"><svg class="i" aria-hidden="true"><use href="#pin"/></svg></span>Imus, Calabarzon, Philippines</span></li>
+  </ul>
+  <a class="lap r" href="#planner"><div class="lid"><div class="scr"><img src="img/quakescape.webp" width="1280" height="771" alt="The QuakEscape 3D planner" loading="lazy"></div><div class="base"></div></div><span class="t m">Try the 3D planner <svg class="i" aria-hidden="true"><use href="#go"/></svg></span></a>
 </section>
 </main>
 <footer class="m"><span>© 2026 Kurt Alvin G. Encarnacion</span><a href="https://strava.app.link/0xeOjSqOV8b" target="_blank" rel="noopener noreferrer">My Strava<span class="sr"> (opens in a new tab)</span></a><span>Information Security Student</span></footer>
@@ -455,15 +627,15 @@ footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;pa
   if (!('IntersectionObserver' in window)) return;
   // mark the section being read in the menu
   const links = [...document.querySelectorAll('.nav nav a')];
-  const spy = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) links.forEach(a => a.hash === '#' + (['balatro', 'playground', 'security'].includes(e.target.id) ? 'try' : e.target.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin:'-45% 0px -50% 0px'});
+  const spy = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) links.forEach(a => a.hash === '#' + (e.target.id === 'inside' ? 'try' : e.target.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('main>section,#about').forEach(s => spy.observe(s));
 })();
 </script>
 <script src="content.js"></script>
 <script src="site.js"></script>
-<script src="hero.js"></script>
 <script src="popups.js"></script>
 <script src="motion.js"></script>
 <script src="packet.js"></script>
+<script src="balatro.js"></script>
 </body>
 </html>
