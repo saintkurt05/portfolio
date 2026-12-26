@@ -192,7 +192,8 @@ const recruiter = {
 // results: [figure, what it measures]. links: [label, address, opens in a new tab]. An empty list or '' means nothing is on file, so leave that part out.
 const cases = [
   {id:'salttech', name:'SaltTech', kind:'Robotics · Arduino prototype', when:'June – October 2023', where:'Emiliano Tria Tirona Memorial National Integrated High School',
-    cover:'img/salttech.webp', coverAlt:'3D model of the SaltTech robot',
+    cover:'img/photos/salttech-salt.webp', coverAlt:'The wooden SaltTech robot with its blue rolling brush, on concrete scattered with salt',
+    photos:[['img/photos/salttech-salt.webp',411,730,'The robot with its blue rolling brush, on concrete scattered with salt','In the salt'], ['img/photos/salttech-shafts.webp',437,583,'Two metal shafts with pulleys and couplings on paper','Shafts and pulleys'], ['img/photos/salttech-motors.webp',392,522,'Two motors mounted on a wooden base','Motors on the base'], ['img/photos/salttech-arduino.webp',360,480,'The robot base with motors, batteries, an Arduino and wiring','Arduino wired in'], ['img/photos/salttech-brush.webp',403,488,'The wooden front frame with a blue brush and a clear wedge','Brush and wedge']],
     tagline:'A Bluetooth robot that scrapes and collects salt.', tags:['Arduino UNO','L293D','HC-05','DC motors'],
     facts:[['My role','Main Proponent'], ['Year','2023'], ['Team','Three students'], ['Award','3rd place, DSTF Cavite Province, Robotics and Intelligent Machines, Team category']],
     overview:'SaltTech is a prototype salt harvester driven from a phone. A spiral brush and a wedge scrape salt off the ground and collect it while the operator stands clear. We tested it on a small simulated salt pan.',
@@ -215,7 +216,7 @@ const cases = [
     demo:[['Drive the robot','#robot']]},
 
   {id:'albularyo', name:'Albularyo', kind:'C · Security tool', when:'Version 1, December 2026', where:'Personal project',
-    cover:'img/albularyo.webp', coverAlt:'3D Kapre with a lit cigar holding a terminal that reports an SSH brute-force attack from one address',
+    cover:'img/shots/albularyo.webp', coverAlt:'The Albularyo website: a drawn Kapre beside log lines of failed SSH logins',
     tagline:'An SSH log analyzer that names each attack after a creature from Philippine folklore.', tags:['C11','Command line','Log analysis','Built with Claude'],
     facts:[['My role','Idea, requirements and testing'], ['Year','2026'], ['Built with','Claude, which wrote the code'], ['Checked','23 unit tests pass']],
     overview:'Albularyo reads an SSH login log and looks for brute-force attacks, where one address keeps guessing passwords. Each finding is written as a diagnosis: a creature from Philippine folklore beside the real technical details and what to do next. Version 1 detects one thing, the Kapre, a giant who camps outside your home and won’t leave.',
@@ -238,7 +239,7 @@ const cases = [
     demo:[['Try the web viewer','https://saintkurt05.github.io/Albularyo/']]},
 
   {id:'phishing-checker', name:'Phishing Email Checker', kind:'Python · Security tool', when:'December 2026', where:'Personal project',
-    cover:'img/phishing.webp', coverAlt:'3D envelope caught on a fishing hook, with a letter inside marked high risk, 100 out of 100',
+    cover:'img/shots/phishing.webp', coverAlt:'The Check before you click website, with sample scam emails to test',
     tagline:'Checks a saved email for signs of phishing and explains each one in plain words.', tags:['Python','Streamlit','Email security','Built with Claude'],
     facts:[['My role','Idea, requirements and testing'], ['Year','2026'], ['Built with','Claude, which wrote the code'], ['Checked','255 automated tests pass']],
     overview:'Phishing Email Checker reads a saved email file and gives it a Low, Medium or High risk level, with the reason for each warning. It pays extra attention to scams common in the Philippines, such as fake GCash, Maya, bank and parcel messages. It runs as a web page or in the terminal.',
@@ -261,7 +262,8 @@ const cases = [
     demo:[['Try the checker','https://check-before-you-click.streamlit.app']]},
 
   {id:'quercetin', name:'Shallot-derived quercetin', kind:'Life Science · in silico + in vitro', when:'January – October 2025', where:'Emiliano Tria Tirona Memorial National Integrated High School',
-    cover:'img/quercetin.webp', coverAlt:'3D model of the quercetin molecule',
+    cover:'img/photos/quercetin-extracts.webp', coverAlt:'Eight bottles of shallot extract in green, tan, dark red and pink',
+    photos:[['img/photos/quercetin-drying.webp',437,329,'Shallot shoots, flesh, skin and roots on the shelves of a drying incubator','Drying shallots'], ['img/photos/quercetin-extracts.webp',487,298,'Eight bottles of shallot extract in green, tan, dark red and pink','Shallot extracts'], ['img/photos/quercetin-test.webp',481,361,'A rack of labeled test tubes with extracts from yellow to dark red','Testing for flavonoids'], ['img/photos/quercetin-samples.webp',457,363,'Seven small labeled brown vials on a lab bench','Samples for HPLC']],
     tagline:'Computer modeling and lab tests of a shallot compound for lupus research.', tags:['AutoDock Vina','SwissADME','HPLC','Jamovi'],
     facts:[['My role','Co-lead'], ['Year','2025'], ['Team','Five students'], ['Award','1st place, DSTF Cavite Province, Life Science, Team category']],
     overview:'We studied quercetin, a compound found in shallots, first with computer models and then in the laboratory. We compared skin, flesh, shoots and roots, both fresh and dried. The findings are early and don’t show that quercetin treats lupus.',
@@ -285,7 +287,8 @@ const cases = [
     demo:[['Turn the molecule','#molecule'], ['Play the shallot game','#guess']]},
 
   {id:'seatrack', name:'SEATRACK', kind:'Engineering · Embedded systems', when:'February 2026', where:'Grade 12 STEM capstone · Emiliano Tria Tirona Memorial National Integrated High School',
-    cover:'img/seatrack.webp', coverAlt:'3D model of the SEATRACK chair with a card reader',
+    cover:'img/photos/seatrack-dashboard.webp', coverAlt:'A hand pointing at the SEATRACK attendance list on a laptop, with the names blurred',
+    photos:[['img/photos/seatrack-sensor.webp',879,641,'Two hands holding a small circuit board with wires','Preparing the hardware'], ['img/photos/seatrack-arduino.webp',537,380,'An Arduino Uno wired to a breadboard','Arduino on a breadboard'], ['img/photos/seatrack-dashboard.webp',897,640,'A hand pointing at the SEATRACK attendance list on a laptop, with the names blurred','Attendance screen, names blurred']],
     tagline:'Classroom attendance that checks the seat, not only the card.', tags:['Arduino Uno','RFID','FSR','ESP8266','GitHub'],
     facts:[['My role','Project leader and main idea'], ['Year','2026'], ['Team','Five students'], ['Award','Best Capstone Project, Grade 12 STEM']],
     overview:'SEATRACK pairs pressure sensors under the seats with RFID student cards and logs attendance online. The study asked whether a low-cost system like this can record attendance accurately while taking less class time than a manual roll call.',
@@ -309,7 +312,7 @@ const cases = [
     demo:[['Try the chair','#chair']]},
 
   {id:'quakescape', name:'QuakEscape', kind:'Mathematics and Computational Sciences', when:'2024', where:'Emiliano Tria Tirona Memorial National Integrated High School',
-    cover:'img/quakescape.webp', coverAlt:'3D school floor with an evacuation route',
+    cover:'img/shots/quakescape.webp', coverAlt:'The QuakEscape demo on this site, showing a route from Room 3 to the west exit',
     tagline:'An evacuation planner that weighs smoke and crowds, not only distance.', tags:['Modified Dijkstra’s algorithm','HTML','AI-assisted'],
     facts:[['My role','Co-lead with Sean Michael S. Caguiwa'], ['Year','2024'], ['Team','Five students, AI-assisted build'], ['Award','2nd place, DSTF Cavite Province, Mathematics and Computational Sciences. Entered by another student who borrowed the project.']],
     overview:'QuakEscape is a web-based planner for earthquake and fire evacuation routes. It weighs conditions such as smoke and crowding, not only distance. It was made for citizens and disaster-response (DRRMO) staff.',
@@ -332,7 +335,7 @@ const cases = [
     demo:[['Try the planner','#planner']]},
 
   {id:'balatro-assist', name:'Balatro Assist', kind:'C · Coursework', when:'Enhanced edition, December 2026', where:'CCPROG1, De La Salle University',
-    cover:'img/balatro.webp', coverAlt:'Balatro Assist title screen: a block-letter logo, five playing cards and a menu on a red and blue swirl',
+    cover:'img/shots/balatro.webp', coverAlt:'The Balatro Assist title screen in a terminal, with five playing cards and a menu',
     tagline:'A terminal companion that scores poker hands the way Balatro does.', tags:['C99','Terminal UI','WebAssembly','AI-assisted'],
     facts:[['My role','Author'], ['Year','2026'], ['Team','I’m the only listed author. Enhanced with AI help.'], ['Checked','84 scoring tests pass']],
     overview:'Balatro Assist scores poker hands like the card game Balatro. You enter your Jokers and the 8 cards you were dealt, choose up to 5 to play, and it shows how the score adds up. It also points out the best play in your hand. It began as my CCPROG1 machine project, and the real C program runs on this site.',
@@ -356,7 +359,7 @@ const cases = [
     demo:[['Play Balatro Assist','#balatro']]},
 
   {id:'photosynthesis', name:'PHOTOSYNTHESIS', kind:featured.kind, when:'Started January 2026 · public code since July 2026', where:'P-VALUE Club',
-    cover:'img/photosynthesis.webp', coverAlt:'3D camera booth printing a photo strip with four numbered steps: take six photos, choose four, select a frame, get your strip',
+    cover:'img/shots/photosynthesis.webp', coverAlt:'The PHOTOSYNTHESIS start screen with its logo and an Initiate booth button',
     tagline:'A browser photobooth led by Sean Michael Caguiwa.', tags:['JavaScript','Canvas','No framework','AI-assisted'],
     facts:[['Project lead','Sean Michael Caguiwa, main proponent and developer'], ['My role',featured.role], ['Team','Five students, AI-assisted'], ['Team result',featured.result]],
     overview:'A browser photobooth led by Sean Michael Caguiwa, the project’s main proponent and developer. You take six photos, choose four, select a frame and get your strip.',

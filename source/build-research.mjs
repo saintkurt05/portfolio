@@ -47,8 +47,8 @@ const page = ({title, desc, path, up, theme, body, script}) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | Kurt Encarnacion</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#070707">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="${HOME}research/${path}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(title)}">
@@ -57,7 +57,7 @@ const page = ({title, desc, path, up, theme, body, script}) => `<!DOCTYPE html>
 <meta property="og:image" content="${HOME}img/share-portfolio.jpg">
 <meta name="twitter:card" content="summary_large_image">
 ${icon}
-<link rel="preload" href="${up}fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}fonts/newsreader-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${theme}">
 <link rel="stylesheet" href="${up}research.css">
 <link rel="stylesheet" href="${up}motion.css">
