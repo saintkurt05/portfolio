@@ -138,4 +138,4 @@
 }
 
 .cs-facts,.cs-demo,.box .cs-award,.box .bx-poster{border-radius:8px;overflow:hidden}
-@media(min-width:821px){.box{border-radius:12px}}
+@media(min-width:821px){.box{border-radius:12px}.cs-photos figure{min-width:0}}

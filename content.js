@@ -287,8 +287,8 @@ const cases = [
     demo:[['Turn the molecule','#molecule'], ['Play the shallot game','#guess']]},
 
   {id:'seatrack', name:'SEATRACK', kind:'Engineering · Embedded systems', when:'February 2026', where:'Grade 12 STEM capstone · Emiliano Tria Tirona Memorial National Integrated High School',
-    cover:'img/photos/seatrack-dashboard.webp', coverAlt:'A hand pointing at the SEATRACK attendance list on a laptop, with the names blurred',
-    photos:[['img/photos/seatrack-sensor.webp',879,641,'Two hands holding a small circuit board with wires','Preparing the hardware'], ['img/photos/seatrack-arduino.webp',537,380,'An Arduino Uno wired to a breadboard','Arduino on a breadboard'], ['img/photos/seatrack-dashboard.webp',897,640,'A hand pointing at the SEATRACK attendance list on a laptop, with the names blurred','Attendance screen, names blurred']],
+    cover:'img/shots/seatrack.webp', coverAlt:'The SEATRACK login page, with Student, Faculty and Admin access and a student portal form',
+    photos:[['img/shots/seatrack.webp',1200,750,'The SEATRACK login page, with Student, Faculty and Admin access and a student portal form','Login page'], ['img/photos/seatrack-sensor.webp',879,641,'Two hands holding a small circuit board with wires','Preparing the hardware'], ['img/photos/seatrack-arduino.webp',537,380,'An Arduino Uno wired to a breadboard','Arduino on a breadboard'], ['img/photos/seatrack-dashboard.webp',897,640,'A hand pointing at the SEATRACK attendance list on a laptop, with the names blurred','Attendance screen, names blurred']],
     tagline:'Classroom attendance that checks the seat, not only the card.', tags:['Arduino Uno','RFID','FSR','ESP8266','GitHub'],
     facts:[['My role','Project leader and main idea'], ['Year','2026'], ['Team','Five students'], ['Award','Best Capstone Project, Grade 12 STEM']],
     overview:'SEATRACK pairs pressure sensors under the seats with RFID student cards and logs attendance online. The study asked whether a low-cost system like this can record attendance accurately while taking less class time than a manual roll call.',
