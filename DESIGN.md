@@ -56,7 +56,7 @@ A dark page where the size of the type and the real projects carry the personali
 - **Mr De Haviland**: only "Hello, I'm".
 
 ## Layout
-Full-width sections split by 1px rules, with side padding of clamp(20px, 4.4vw, 72px). Projects run from one lead, to the two security tools side by side, to a ruled list. Papers on the front page are one short row each. Breakpoints: 1240, 1100, 820, 559 and 360px.
+Full-width sections split by 1px rules, with side padding of clamp(20px, 4.4vw, 72px). SaltTech and the quercetin study are edge-to-edge panels of touching photos from the research papers. The two security tools sit side by side between them, and the rest are a ruled list. Papers on the front page are one short row each. Breakpoints: 1240, 1100, 820, 559 and 360px.
 
 ## Elevation & Depth
 Mostly flat. Depth comes from the 3D pictures and the portrait in front of the type. Blue glow is for hover and stages, not for labels.
@@ -73,8 +73,10 @@ Square corners. Circles only around icons.
 ### Do:
 - **Do** let real project facts drive a visual idea.
 - **Do** give every motion a still version for reduced motion.
+- **Do** use real build and lab photos where they exist, in their natural color.
 - **Do** show who did what beside each project.
 ### Don't:
 - **Don't** use generic cards, rounded panels, stock icon rows or device mockups.
+- **Don't** use AI-generated pictures.
 - **Don't** add colors outside black, white, gray and blue.
 - **Don't** stretch PORTFOLIO's treatment to other headings.
