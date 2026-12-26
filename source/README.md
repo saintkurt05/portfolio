@@ -34,3 +34,5 @@ npm run build
 Keep `"type": "commonjs"` in `package.json`. Without it the build still works, but the output isn't byte for byte the same.
 
 `build-research.mjs` and `prepare-pdf.swift` make the research pages. See [RESEARCH.md](RESEARCH.md).
+
+`hero-robot.src.js` draws `img/hero-robot.webp`, the robot that crosses the front page in `hero.js`. It uses the same model as the demos (`salt-robot.src.js`).

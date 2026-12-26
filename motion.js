@@ -99,7 +99,6 @@
     each('.r,[data-reveal],[data-count]', 'in', el => eye ? eye.observe(el) : el.classList.add('in'));
     each('[data-spot]', 'spot', el => el.dataset.spot === 'hero' ? glow(el) : light(el, 'spot')); each('[data-tilt]', 'tilt', tilt); each('[data-magnet]', 'magnet', magnet); each('[data-scramble]', 'noisy', noisy);
     each('.hero', 'depth', hero => { const word = hero.querySelector('.word'), me = hero.querySelector('.me'), put = (el, x, y, a, b) => { if (el) el.style.translate = x || y ? `${(x * a).toFixed(2)}px ${(y * b).toFixed(2)}px` : ''; }; follow(hero, (x, y) => { put(word, x, y, -6, -4); put(me, x, y, 9, 5); }); });
-    each('.lap', 'lid', lap => { const lid = lap.querySelector('.lid'); if (lid) follow(lap, (x, y) => { lid.style.transform = x || y ? `rotateX(${(y * -4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)` : ''; }); });
   };
   scan(); window.motionScan = scan;
 

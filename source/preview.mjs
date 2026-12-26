@@ -5,7 +5,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
-const pages = ['index.html', '404.html', 'widgets.css', 'popups.css', 'motion.css', 'packet.css', 'content.js', 'site.js', 'popups.js', 'motion.js', 'packet.js', 'research.css', 'research.js', 'balatro.js', 'lab3d.js', 'packet3d.js'], folders = ['img', 'files', 'sounds', 'fonts', 'pdfjs', 'manuscripts', 'research'];
+const pages = ['index.html', '404.html', 'widgets.css', 'popups.css', 'motion.css', 'packet.css', 'content.js', 'site.js', 'hero.js', 'popups.js', 'motion.js', 'packet.js', 'research.css', 'research.js', 'balatro.js', 'lab3d.js', 'packet3d.js'], folders = ['img', 'files', 'sounds', 'fonts', 'pdfjs', 'manuscripts', 'research'];
 const types = {'.html':'text/html; charset=utf-8', '.js':'text/javascript', '.css':'text/css', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.pdf':'application/pdf', '.mp3':'audio/mpeg', '.woff2':'font/woff2'};
 http.createServer((req, res) => {
   try {

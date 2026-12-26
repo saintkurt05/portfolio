@@ -32,7 +32,7 @@
     ['Pageantry & Modeling', 'stage', 'Four titles', pageants.map(p => p.title).join(', ') + '.', [`${pageants.length} titles`, `${pageantAwards.length} special awards`],
       btn('Modeling inquiry', mail, 1)],
     ['Final Server', 'contact', 'Packet delivered', 'I’m looking for an entry-level internship, on-site or remote. Based in Imus, Calabarzon, Philippines.', [EMAIL],
-      '<button class="btn pri" type="button" data-pk-copy>Copy email</button>' + btn('Download résumé', resume, 0, ' download')]
+      '<button class="btn pri" type="button" data-pk-copy>Copy email</button>' + btn('Download resume', resume, 0, ' download')]
   ], TOTAL = HOPS.length, TUNNEL = 6;
   const svg = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const two = n => String(n).padStart(2, '0');

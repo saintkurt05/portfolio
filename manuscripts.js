@@ -73,7 +73,7 @@ module.exports = [
     title: 'QuakEscape: Webpage for Optimal Earthquake and Fire Emergency Evacuation Route Planning',
     year: '2024', date: '2024', field: 'Computational science', type: 'Research proposal',
     pdf: 'manuscripts/quakescape.pdf', pages: 13, complete: true,
-    stat: ['1 to 10', 'rooms planned for route measurements'],
+    stat: ['Proposal', 'with route measurements planned for 1 to 10 rooms'],
     summary: 'The proposal behind QuakEscape, a webpage meant to work out the best evacuation route for a school building during an earthquake or fire.',
     finding: 'This is a proposal, so it has no findings yet: it sets out the research questions, the planned webpage and how the team meant to test it.',
     role: 'Co-lead',

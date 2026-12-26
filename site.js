@@ -42,6 +42,13 @@ const copy = async (text, ok) => { try { await navigator.clipboard.writeText(tex
 /* ---------- 3D demos: three.js loads when the visitor gets near ---------- */
 let file3d; const load3d = () => file3d ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lab3d.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
 const resting = () => document.hidden || document.documentElement.matches('.packet-on:not(.packet-demo)');   // the demos stop drawing while Packet Mode is open, unless one is open on top of it
+// the C game is a large file, so it loads when the visitor gets near its terminal or presses Play
+{
+  const play = $('tw-play'); let file; const get = () => file ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + 'balatro.js'; s.onload = () => { play.removeEventListener('click', early, true); ok(); }; s.onerror = no; document.head.append(s); });
+  const early = e => { e.stopImmediatePropagation(); get().then(() => play.click(), () => say('The game didn’t load. Check your connection and try again.')); };
+  play.addEventListener('click', early, true);
+  if ('IntersectionObserver' in window) { const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); get().catch(() => {}); } }, {rootMargin:'900px 0px'}); near.observe($('balatro')); } else get().catch(() => {});
+}
 window.load3d = load3d;   // motion.js uses the same file for the exploded views
 const box3d = $('lab');
 // popups.js picks a demo by name when an address such as #planner is opened
