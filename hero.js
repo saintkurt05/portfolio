@@ -1,4 +1,4 @@
-// A salt field at dusk, drawn pixel by pixel in code. The person is Kurt's own photo and the robot is drawn after the real SaltTech.
+// A salt field at dusk, drawn pixel by pixel in code. A small Kurt rakes the salt while a robot drawn after the real SaltTech sweeps it.
 (() => {
   const cv = document.getElementById('scene'), g = cv.getContext('2d', {willReadFrequently: true}), calm = matchMedia('(prefers-reduced-motion: reduce)'); if (!g) return; let still = calm.matches;
   const B = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => (v + .5) / 16 - .5), bay = (x, y) => B[(y & 3) * 4 + (x & 3)];
@@ -7,13 +7,12 @@
   const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
   const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
   const fbm = (x, y) => noise(x, y) * .55 + noise(x * 2.1, y * 2.1) * .28 + noise(x * 4.3, y * 4.3) * .17;
-  let W, H, hz, sx, sr, base, stars, glints, robotY, deck, me, small;
-  const img = new Image; img.src = 'img/kurt.webp';
+  let W, H, hz, sx, sr, base, stars, glints, bank, small;
 
   function build() {
-    deck = null; const vw = cv.clientWidth, vh = cv.clientHeight; small = vw < 760;
+    const vw = cv.clientWidth, vh = cv.clientHeight; small = vw < 760;
     const px = small ? 3 : Math.max(3, Math.round(vw / 400)); W = Math.ceil(vw / px); H = Math.ceil(vh / px); cv.width = W; cv.height = H;
-    hz = Math.round(H * (small ? .56 : .55)); sx = Math.round(W * (small ? .24 : .4)); sr = Math.round(H * (small ? .05 : .1));
+    hz = Math.round(H * (small ? .56 : .55)); sx = Math.round(W * (small ? .7 : .62)); sr = Math.round(H * (small ? .06 : .12));
     base = g.createImageData(W, H); const d = base.data;
     const put = (x, y, c) => { if (x < 0 || y < 0 || x >= W || y >= H) return; const k = (y * W + x) * 4; d[k] = c[0]; d[k + 1] = c[1]; d[k + 2] = c[2]; d[k + 3] = 255; };
     const get = (x, y) => { const k = (y * W + x) * 4; return [d[k], d[k + 1], d[k + 2]]; };
@@ -46,46 +45,48 @@
     const heap = (cx, by, w, h) => { for (let y = 0; y < h; y++) { const half = w / 2 * Math.pow(y / h, .82); for (let x = -half; x <= half; x++) { const u = x / (half + 1) + bay(Math.round(cx + x), by - h + y) * .5 + (hash(Math.round(x), y + cx) - .5) * .3; put(Math.round(cx + x), Math.round(by - h + y), hex(u < -.45 ? '#fff0d6' : u < .1 ? '#e8edff' : u < .55 ? '#a7b6ee' : '#6677c4')); } }
       for (let x = -w / 2; x < w / 2; x++) if (bay(Math.round(cx + x), by) > -.2) put(Math.round(cx + x + 1), by, hex('#1d2358')); };
     [[.07, .07, .035], [.17, .1, .05], [.29, .075, .035], [.52, .08, .04], [.6, .13, .065], [.73, .09, .045], [.86, .07, .035], [.95, .12, .06]].forEach(([x, y, s]) => heap(W * x | 0, hz + deep * y | 0, H * s * 1.9, Math.max(3, H * s | 0)));
-    if (!small) { heap(W * .055 | 0, hz + deep * .5 | 0, H * .3, H * .15 | 0); heap(W * .175 | 0, hz + deep * .43 | 0, H * .17, H * .085 | 0); }
+    if (!small) { heap(W * .055 | 0, hz + deep * .5 | 0, H * .3, H * .15 | 0); heap(W * .175 | 0, hz + deep * .43 | 0, H * .17, H * .085 | 0); heap(W * .955 | 0, hz + deep * .5 | 0, H * .34, H * .17 | 0); heap(W * .83 | 0, hz + deep * .42 | 0, H * .18, H * .09 | 0); }
     // near bank, crusted with salt
     const top = x => H - deep * (small ? .3 : .27) - fbm(x / 34, 1) * deep * .12 + (small ? 0 : (x / W) * -deep * .05);
     for (let x = 0; x < W; x++) for (let y = Math.round(top(x)); y < H; y++) { const e = y - top(x), n = fbm(x / 30, y / 5) * .55 + .34 - e / (deep * .5) * .42 + bay(x, y) * .2; put(x, y, hex(e < 1.2 ? '#fbe3cf' : n > .56 ? '#e3e9ff' : n > .38 ? '#b3c0f0' : n > .2 ? '#8494d6' : '#5f70bd')); }
-    robotY = x => Math.round(top(x) + deep * .12);
+    bank = x => Math.round(top(x));
     for (let k = 0; k < 120; k++) { const x = hash(k, 5) * W | 0, y = H - hash(k, 6) * deep * .2 | 0; put(x, y, [255, 255, 255]); put(x + 1, y + 1, hex('#2a3479')); }
     stars = Array.from({length: small ? 34 : 70}, (_, k) => [hash(k, 1) * W | 0, Math.pow(hash(k, 2), 1.5) * hz * .5 | 0, hash(k, 3) * 6.28, hash(k, 4) > .9]).filter(([x, y]) => !(y > H * .09 && x < W * (small ? .8 : .36)));
-    person();
   }
-
-  // the photo, cut down to big pixels and a small set of colors, then lit by the sunset
-  function person() {
-    if (!img.naturalWidth) { me = null; return; }
-    const h = Math.round(H * (small ? .47 : .74)), w = Math.round(h * 900 / 1198), c = document.createElement('canvas'); c.width = w + 2; c.height = h + 2; const q = c.getContext('2d', {willReadFrequently: true});
-    const half = document.createElement('canvas'); half.width = w * 2; half.height = h * 2; const hq = half.getContext('2d'); hq.imageSmoothingQuality = 'high'; hq.drawImage(img, 0, 0, w * 2, h * 2);
-    q.imageSmoothingQuality = 'high'; q.drawImage(half, 1, 1, w, h); const p = q.getImageData(0, 0, w + 2, h + 2), d = p.data, w2 = w + 2, A = new Uint8Array(w2 * (h + 2)); for (let i = 0; i < A.length; i++) A[i] = d[i * 4 + 3] > 120 ? 1 : 0;
-    const HAIR = ['#0a0d28','#171b46','#2c3270','#4a4f94'], SKIN = ['#3a1f3f','#6d3a52','#a65f5f','#d08d74','#efb68e','#ffd8ae'], TEE = ['#3b4a9a','#5e70bf','#8c9ede','#bccaf5','#e6ecff','#fff6e6'], pal = [HAIR, SKIN, TEE].map(a => a.map(hex));
-    for (let y = 0; y < h + 2; y++) for (let x = 0; x < w2; x++) { const i = y * w2 + x, k = i * 4;
-      if (!A[i]) { const edge = A[i - 1] || A[i + 1] || A[i - w2] || A[i + w2]; d[k] = 12; d[k + 1] = 15; d[k + 2] = 46; d[k + 3] = edge ? 255 : 0; continue; }
-      const r = d[k], gg = d[k + 1], b = d[k + 2], l = (r * .4 + gg * .45 + b * .15) / 255, sat = Math.max(r, gg, b) - Math.min(r, gg, b), kind = l < .24 && sat < 46 ? 0 : sat > 34 && r > b + 22 ? 1 : l < .3 ? 0 : 2, face = y < h * .37 && kind === 2, P = pal[face ? (l < .42 ? 0 : 1) : kind];
-      let v = face ? (l < .42 ? l * 1.1 : (l - .12) * 1.35) : kind === 0 ? l * (y > h * .13 && y < h * .47 ? 1.5 : 3.6) : kind === 1 ? (l - .12) * 1.35 : (l - .34) * 1.55; if (!A[i - 1] || !A[i - 2]) v += .3; if (!A[i + 1] || !A[i + 2]) v -= .16;
-      const o = P[Math.max(0, Math.min(P.length - 1, Math.round(v * (P.length - 1) + bay(x, y) * .5)))]; d[k] = o[0]; d[k + 1] = o[1]; d[k + 2] = o[2]; d[k + 3] = 255; }
-    q.putImageData(p, 0, 0); me = {c, x: Math.round(small ? W * .5 - w * .44 : W * .735 - w / 2), y: H - h + Math.round(h * (small ? .03 : .025))};
-  }
-
-  function plank() { const th = Math.round(H * (small ? .04 : .075)), y0 = H - th, x0 = small ? 0 : me.x - W * .035 | 0, x1 = small ? W : me.x + me.c.width + W * .035 | 0;
-    for (let y = y0; y < H; y++) for (let x = x0; x < x1; x++) { const e = y - y0, n = noise(x / 13, y * 1.7) + bay(x, y) * .25; g.fillStyle = e < 1 ? '#ffd7a0' : e === 1 ? '#d99a66' : n > .62 ? '#b97a50' : n > .3 ? '#96593f' : '#6b3c38'; g.fillRect(x, y, 1, 1); } }
 
   // the robot, side on: wood base, motors, batteries, board, belt, blue brush, blue-rimmed wheels
   const K = {w:'#b57d4c',W:'#d9a468',d:'#6e4530',k:'#10143c',m:'#8d93b8',M:'#5a6090',g:'#7fe08a',G:'#3f9a68',b:'#3b82f6',B:'#8fbaff',n:'#1d4fc4',c:'#cfe0ff',a:'#2f6fd0',y:'#ffdc9c'};
   const BOT = ['...........gggg..............','..........gGGGGg.mm..........','....mmmm..kkkkkk.mMk.........','...mMMMMk.aaaaaaakMk.........','...mMMMMkyaakaaaak.k.c.......','..WWWWWWWWWWWWWWWWWWkcc......','..wwwwwwwwwwwwwwwwwwwkccc....','..wddwwwwwwwwwwddwwwwwkccc...','..wwwwwwwwwwwwwwwwwwwwwkccb.b','...kkkk.......kkkk..WWWWkbBbb','..kbbbbk.....kbbbbk.wdddkBbnb','..kbkkbk.....kbkkbk.wwwwkbBbb','..kbbbbk.....kbbbbk......bnb.','...kkkk.......kkkk.......b.b.'];
-  function robot(x, y, t) { const z = small ? 1 : Math.max(1, Math.round(H / 112)); BOT.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === '.') return; if (i > 23 && j > 7 && 'bBn'.includes(ch)) ch = 'bBn'[(i + j + (t * 7 | 0)) % 3]; g.fillStyle = K[ch]; g.fillRect(x + i * z, y + (j - 14) * z, z, z); })); }
+  const zoom = () => small ? 2 : Math.max(1, Math.round(H / 112));
+  function robot(x, y, t) { const z = zoom(); BOT.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === '.') return; if (i > 23 && j > 7 && 'bBn'.includes(ch)) ch = 'bBn'[(i + j + (t * 7 | 0)) % 3]; g.fillStyle = K[ch]; g.fillRect(x + i * z, y + (j - 14) * z, z, z); })); }
+
+  // Kurt, 14 by 30 sprite pixels: black hair, white tee, a wooden salt rake. The legs and the rake are placed by the step he's in
+  const C = {h:'#0f1233',H:'#343b7a',s:'#e9ae85',S:'#c07f63',k:'#0b0e2c',t:'#f3f6ff',T:'#a9b7ec',n:'#26408f',N:'#1a2c6b',w:'#c98b56',f:'#fff6e6',F:'#3b82f6',i:'#ffffff'};
+  const KURT = ['......hhhhh...','...hhhHHhhhh..','..hhHHhhhhhh..','..hhhhhhhhhh..','..hhhhhsshsh..','..hhhsssssss..','..hSsskssks...','..hSsssssss...','...Ssssssss...','....SSsssS....','.....SSS......','...tttttttt...','..Tttttttttt..','..Tttttttttt..','..Tttttttttt..','..Tttttttttt..','..TTtttttttt..','...TTttttttt..','...TTtttttt...','...NNnnnnnn...'];
+  const spr = document.createElement('canvas'), lit = document.createElement('canvas'); spr.width = lit.width = 36; spr.height = lit.height = 36; const sg = spr.getContext('2d'), lg = lit.getContext('2d');
+  function kurt(x, y, left, step, blink) {
+    const z = zoom(), dot = (c, i, j, w = 1, h = 1) => { sg.fillStyle = C[c]; sg.fillRect(i + 3, j + 2, w, h); }, bob = Math.abs(Math.sin(step)) > .7 ? 1 : 0, push = Math.round(Math.sin(step) * 1.4);
+    sg.clearRect(0, 0, 36, 36);
+    const leg = (hip, ph, back) => { const s = Math.sin(ph) * 3.4, up = Math.cos(ph) > .35 ? Math.round(Math.cos(ph) * 2) : 0; for (let j = 0; j < 9 - up; j++) { const q = j / 8, i = Math.round(hip + s * q); dot(j < 4 ? (back ? 'N' : 'n') : back ? 'S' : 's', i, 20 + j, j < 4 ? 4 : 3); } const i = Math.round(hip + s * (8 - up) / 8); dot(back ? 'T' : 'f', i, 28 - up, 5); dot('F', i, 29 - up, 5); };
+    leg(3, step + Math.PI, true); leg(5, step, false);
+    KURT.forEach((r, j) => [...r].forEach((c, i) => { if (c !== '.') dot(blink && c === 'k' ? 'S' : c, i, j + bob); }));
+    for (let q = 4; q <= 18; q++) dot('w', Math.round(9 + push + q * .78), Math.round(12 + bob + q * (16 - bob) / 18));   // the handle
+    dot('w', 22 + push, 27, 3, 2); dot('w', 23 + push, 29, 1);
+    for (let q = 0; q < 6; q++) dot(q < 2 ? 't' : 's', Math.round(6 + q + push * q / 6), Math.round(13 + bob + q * .7), 2, 2);   // the near arm
+    for (let j = 0; j < 4; j++) dot(j ? 'i' : 'f', 26 + push - (j > 1 ? 1 : 0), 26 + j, 1 + j + (j > 1 ? 1 : 0));   // the salt he's pushing
+    lg.clearRect(0, 0, 36, 36); lg.globalCompositeOperation = 'source-over'; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) lg.drawImage(spr, a, b); lg.globalCompositeOperation = 'source-in'; lg.fillStyle = '#0c0f2e'; lg.fillRect(0, 0, 36, 36); lg.globalCompositeOperation = 'source-over'; lg.drawImage(spr, 0, 0);
+    g.fillStyle = 'rgb(38 52 121/.45)'; g.fillRect(x - 7 * z, y, 15 * z, z);
+    g.save(); g.imageSmoothingEnabled = false; g.translate(x, y - 32 * z); if (left) g.scale(-1, 1); g.drawImage(lit, -10 * z, 0, 36 * z, 36 * z); g.restore();
+  }
 
   function draw(ms) { const t = ms / 1000; g.putImageData(base, 0, 0);
     for (const [x, y, p, big] of stars) { const a = .45 + .55 * Math.sin(t * 1.3 + p); if (a < .1) continue; g.globalAlpha = a; g.fillStyle = '#fff'; g.fillRect(x, y, 1, 1); if (big) { g.globalAlpha = a * .5; g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); } }
     g.globalAlpha = 1; g.fillStyle = '#fff6df'; glints.forEach(([x, y], i) => { if (Math.sin(t * 2.2 + i * 1.7) > .55) g.fillRect(x, y, 2, 1); });
-    const x0 = small ? -34 : W * .03, x1 = small ? W * .1 : W * .43, u = still ? .72 : (Math.sin(t * .11 - 1.2) * .5 + .5); const x = Math.round(x0 + (x1 - x0) * u); robot(x, small ? robotY(8) : robotY(x + 20) + (still ? 0 : (t * 3 | 0) % 2 ? 0 : 0), still ? 0 : t);
-    if (me) { g.drawImage(me.c, me.x, me.y); if (!deck) { deck = document.createElement('canvas'); deck.width = W; deck.height = H; const save = g.getImageData(0, 0, W, H); g.clearRect(0, 0, W, H); plank(); deck.getContext('2d').drawImage(cv, 0, 0); g.putImageData(save, 0, 0); } g.drawImage(deck, 0, 0); } }
+    const z = zoom(), low = H - bank(W / 2), k0 = W * (small ? .22 : .47), k1 = W * (small ? .78 : .92), run = k1 - k0, go = still ? run * .45 : t * z * 10, lap = go % (run * 2), left = lap > run, kx = Math.round(k0 + (left ? run * 2 - lap : lap));
+    kurt(kx, bank(kx) + Math.round(low * (small ? .3 : .42)), left, still ? .9 : go / (z * 13) * 6.283, !still && t % 4.3 < .16);
+    const x0 = small ? -8 * z : W * .03, x1 = small ? W - 24 * z : W * .32, u = still ? .5 : Math.sin(t * .16 - 1.2) * .5 + .5, x = Math.round(x0 + (x1 - x0) * u); robot(x, small ? H - 5 : bank(x + 20) + Math.round(low * .45), still ? 0 : t); }
   let last = 0, on = true; const loop = ms => { if (on && !still && !document.querySelector('dialog[open]') && ms - last > 110) { last = ms; draw(ms); } requestAnimationFrame(loop); };
-  const start = () => { build(); draw(performance.now()); }; img.onload = () => { person(); draw(performance.now()); }; start();
+  const start = () => { build(); draw(performance.now()); }; start();
   let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== w0 || !small) { w0 = innerWidth; start(); } });
   new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(cv);
   calm.addEventListener('change', () => { still = calm.matches; draw(performance.now()); });

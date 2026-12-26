@@ -35,4 +35,4 @@ Keep `"type": "commonjs"` in `package.json`. Without it the build still works, b
 
 `build-research.mjs` and `prepare-pdf.swift` make the research pages. See [RESEARCH.md](RESEARCH.md).
 
-`hero.js` draws the pixel opening straight on a canvas from `img/kurt.webp`; nothing is built for it. `hero-robot.src.js`, `room3d.src.js`, `icons3d.src.js`, `sprite.src.js` and the `*-cover*.src.js` files made pictures for the older black design and aren't used by the current pages. That design is kept under the git tag `black-version`.
+`hero.js` draws the pixel opening straight on a canvas, with no picture files; nothing is built for it. `hero-robot.src.js`, `room3d.src.js`, `icons3d.src.js`, `sprite.src.js` and the `*-cover*.src.js` files made pictures for the older black design and aren't used by the current pages. That design is kept under the git tag `black-version`.

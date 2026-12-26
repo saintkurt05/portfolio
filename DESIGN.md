@@ -37,7 +37,7 @@ components:
 # Design System: Kurt Encarnacion portfolio
 
 ## Overview
-The page opens on a full-screen pixel scene: Kurt, pixelated from their own photo, beside a Cavite salt field at dusk while SaltTech's robot sweeps. Everything after it is a light page where real pictures do the talking.
+The page opens on a full-screen pixel scene: a Cavite salt field at dusk, where a small pixel Kurt walks back and forth raking salt while SaltTech's robot sweeps. Everything after it is a light page where real pictures do the talking.
 
 **Rules for pictures:** only real photos from the research and real screenshots of the sites and tools. No generated art and no 3D illustrations as covers.
 
