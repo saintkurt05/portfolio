@@ -19,7 +19,7 @@ Kurt Encarnacion's portfolio. It shows what a first-year BS Information Security
 - Static HTML, CSS and JavaScript on Cloudflare Pages. No framework.
 - Everything is self-hosted. Security rules allow only the site's own scripts, with no onclick-style attributes.
 - Three.js loads only when a 3D demo or Packet Mode is near or opened.
-- Packet Mode is a second, 12-hop way through the same content. Its addresses must keep working.
+- Packet Mode is a second, 11-hop way through the same content. Its addresses must keep working.
 - Every action works by click or tap. Dragging is never required.
 
 ## Brand Commitments

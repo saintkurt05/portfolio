@@ -1,7 +1,6 @@
-// The SaltTech robot: KurtSalt is the drivable demo, KurtExplode takes the same model, or the SEATRACK chair, apart. Built with three.js and bundled into lab3d.js.
+// The SaltTech robot: KurtSalt is the drivable demo. Built with three.js and bundled into lab3d.js.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { chair } from './lab3d.src.js';
 import { V, PW, PD, mat, box, robot } from './salt-robot.src.js';
 
 window.KurtSalt = function (cv, { still = false, onAnchors, onSalt }) {
@@ -74,91 +73,4 @@ window.KurtSalt = function (cv, { still = false, onAnchors, onSalt }) {
     mode(d) { drive = d; cmd.f = cmd.t = 0; if (!d) { touched = false; tYaw = .75; } kick(); }, go(f, t) { cmd.f = f; cmd.t = t; kick(); }, refill() { refill(); kick(); },
     still(s) { still = s; if (s) { cancelAnimationFrame(raf); raf = 0; } kick(); }, show(s) { shown = s; if (!s) { cancelAnimationFrame(raf); raf = 0; cmd.f = cmd.t = 0; } else kick(); }, info: () => ({ ...pos, head, got, N, mix })
   };
-};
-
-// The robot or the SEATRACK chair coming apart. set(t): 0 is assembled, 1 is fully apart. It draws only when something changes
-// labels: where each named part's line ends. moves: when a part starts and stops, then how far it goes: up, along x, along z
-const SETS = {
-  salttech: {
-    labels: { cover: [-.48, .615, .1], shield: [-.25, .405, -.14], uno: [-.24, .345, -.14], bt: [-.42, .335, .27], motor1: [-.45, .2, .44], base: [.1, .3, .1], wedge: [.56, .24, .1], brush: [.92, .29, .2] },
-    moves: { cover: [0, .44, 1.2, 0, 0], shield: [.14, .56, .8, 0, 0], uno: [.24, .64, .42, 0, 0], bt: [.3, .7, .6, 0, 0], wheel0: [.34, .76, 0, 0, -.72], wheel1: [.34, .76, 0, 0, .72], motor0: [.42, .84, 0, 0, -.36], motor1: [.42, .84, 0, 0, .36], brush: [.44, .9, 0, .86, 0], wedge: [.54, 1, 0, .34, 0], base: [0, 1, 0, 0, 0] },
-    yaw: .72, up: 1.9, out: .6,
-    build() {
-      const { bot, part } = robot();
-      for (const [n, c] of [['wedge', '#3a4656'], ['wheel0', '#323b47'], ['wheel1', '#323b47'], ['uno', '#1748b4']]) part[n].traverse(o => { if (o.material && (n === 'uno' ? o.position.y < .34 : o.material.color.getHex() < 0x30303a)) o.material = mat(c, { roughness: .4, metalness: .25 }); });   // black parts need a lighter tone to show on a black page, and the board a deeper blue
-      return { group: bot, part };
-    }
-  },
-  // the frame, backrest and writing arm stay together as the chair. The electronics box moves but has no label: the model doesn't show what is in it
-  seatrack: {
-    labels: { card: [.92, 1.75, .3], reader: [.98, 1.712, .2], seat: [.35, 1.07, .3], fsr: [.05, 1.085, .02], chair: [-.3, 2.02, -.565] },
-    moves: { card: [0, .42, .95, 0, 0], reader: [.12, .54, .45, 0, 0], seat: [.2, .66, 0, 0, 1.36], fsr: [.62, .92, .34, 0, 0], box: [.5, 1, 0, -1.3, 0], chair: [0, 1, 0, 0, 0] },
-    yaw: -.52, up: 1.15, out: .85,
-    build() {
-      const c = chair(); c.pose(1, 0, null); c.group.position.set(0, 0, 0);
-      c.part.fsr.children.forEach(o => { o.position.y -= .102; });   // the paper puts the sensor under the seat
-      c.part.box.children[0].material = mat('#33435f', { roughness: .45 }); c.part.reader.children[0].material = mat('#33435f', { roughness: .4 });
-      return c;
-    }
-  }
-};
-window.KurtExplode = function (cv, { model = 'salttech', still = false, onAnchors = () => {} } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.toneMapping = THREE.NeutralToneMapping;
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, .1, 60);
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .7; pm.dispose();
-  const light = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); cam.add(l, l.target); };   // the lights stay with the camera, like a studio around a turntable
-  light('#ffffff', 1.8, 2, 5, 4); light('#8fb4ff', .7, -4, 1, 5); light('#3b82f6', 5, -6, 3, -5); light('#3b82f6', 3.5, 6, 1, -5); scene.add(cam);
-  const clamp = v => Math.max(0, Math.min(1, v)), smooth = v => v * v * (3 - 2 * v), mean = a => a.reduce((s, v) => s + v, 0) / a.length, N = 40, made = {};
-  // builds a model the first time it is asked for
-  const get = name => made[name] ||= (() => {
-    const { group, part } = SETS[name].build(); scene.add(group); group.updateMatrixWorld(true); part.extra.visible = false;
-    const wires = part.wires.children.map(w => w.material); wires.forEach(m => { m.transparent = true; });
-    return { ...SETS[name], group, part, wires, rest: Object.keys(SETS[name].moves).map(n => [n, new THREE.Box3().setFromObject(part[n])]) };
-  })();
-  let M = get(model), W = 0, H = 0, at = 0, spin = 0, shown = true, free = { l: 0, t: 0, r: 0, b: 0 }, tall = 1, long = 1, view = null, pr = 0;
-  const done = (n, t) => smooth(clamp((t - M.moves[n][0]) / (M.moves[n][1] - M.moves[n][0])));
-  const shift = (n, t) => { const [, , y, x, z] = M.moves[n], k = done(n, t), m = n.startsWith('motor') ? -.1 * smooth(clamp((t - .3) / .12)) : 0; return V(x * k * long, y * k * tall + m, z * k * long); };
-  const turn = t => M.yaw - (1 - smooth(clamp(t / .94))) * Math.PI * 200 / 180;
-  // camera axes for a moment in the move
-  const axes = (t, more = spin) => { const a = turn(t) + more, p = .5 - .06 * t, d = V(Math.sin(a) * Math.cos(p), Math.sin(p), Math.cos(a) * Math.cos(p)), r = V(Math.cos(a), 0, -Math.sin(a)); return { d, r, u: d.clone().cross(r) }; };
-  const corners = t => M.rest.flatMap(([n, b]) => { const s = shift(n, t); return [0, 1, 2, 3, 4, 5, 6, 7].map(i => V(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).add(s)); });
-  // the shortest distance that keeps every part inside the free area
-  const need = (all, { d, r, u }, c) => { const v = V(), h = Math.tan(cam.fov * Math.PI / 360), fw = h * (W - free.l - free.r) / H, fh = h * (H - free.t - free.b) / H; return Math.max(...all.map(p => { v.copy(p).sub(c); return v.dot(d) + Math.max(Math.abs(v.dot(r)) / fw, Math.abs(v.dot(u)) / fh); })); };
-  const middle = (all, ax) => { const { d, r, u } = ax, c = V(0, .4, 0), v = V(); for (let i = 0; i < 6; i++) { const D = need(all, ax, c), e = [1e9, -1e9, 1e9, -1e9]; for (const p of all) { v.copy(p).sub(c); const z = D - v.dot(d), x = v.dot(r) / z, y = v.dot(u) / z; e[0] = Math.min(e[0], x); e[1] = Math.max(e[1], x); e[2] = Math.min(e[2], y); e[3] = Math.max(e[3], y); } c.addScaledVector(r, (e[0] + e[1]) / 2 * D).addScaledVector(u, (e[2] + e[3]) / 2 * D); } return c; };
-  // sample the move, then smooth the camera path so it never cuts a part off and never jumps
-  const near = (a, i, f) => f([-4, -3, -2, -1, 0, 1, 2, 3, 4].map(k => a[Math.max(0, Math.min(N, i + k))])), path = (mids, dist) => { const c = mids.map((_, i) => near(mids, i, a => a.reduce((s, v) => s.add(v), V()).divideScalar(a.length))), far = c.map((v, i) => dist(i, v) * (1.12 - .09 * smooth(i / N))), top = far.map((_, i) => near(far, i, a => Math.max(...a))); return { c, d: top.map((_, i) => near(top, i, mean)) }; };
-  const plan = () => {
-    const q = clamp(((W - free.l - free.r) / (H - free.t - free.b) - .5) / .6); tall = M.up + (1 - M.up) * q; long = M.out + (1 - M.out) * q;   // a tall screen stacks higher and spreads less
-    const all = Array.from({ length: N + 1 }, (_, i) => corners(i / N));
-    view = path(all.map((a, i) => middle(a, axes(i / N, 0))), (i, c) => need(all[i], axes(i / N, 0), c)); view.all = all;
-    cam.aspect = W / H; cam.setViewOffset(W, H, (free.r - free.l) / 2, (free.b - free.t) / 2, W, H);
-  };
-  // a second path that fits the model from every side, for when the visitor turns it
-  const round = () => view.round ||= path(view.all.map(a => new THREE.Box3().setFromPoints(a).getCenter(V())), (i, c) => Math.max(...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => need(view.all[i], axes(i / N, k * Math.PI / 5), c))));
-  const on = (p, t) => { const i = Math.min(N - 1, Math.floor(t * N)), f = t * N - i; return { c: p.c[i].clone().lerp(p.c[i + 1], f), d: p.d[i] + (p.d[i + 1] - p.d[i]) * f }; };
-  const aim = t => { const s = on(view, t), w = smooth(clamp(Math.abs(spin) / .8)); if (w) { const o = on(round(), t); s.c.lerp(o.c, w); s.d += (o.d - s.d) * w; } cam.position.copy(s.c).addScaledVector(axes(t).d, s.d); cam.lookAt(s.c); cam.updateMatrixWorld(); };
-  const spots = t => { aim(t); return Object.fromEntries(Object.entries(M.labels).map(([n, p]) => { const q = V(...p).add(shift(n, t)); if (n === 'fsr') q.y -= .102; q.project(cam); return [n === 'motor1' ? 'motors' : n, { x: (q.x + 1) / 2 * W, y: (1 - q.y) / 2 * H, k: done(n, t) }]; })); };
-  const paint = () => {
-    if (!view || !shown) return;
-    for (const n in made) made[n].group.visible = made[n] === M;
-    for (const n in M.moves) M.part[n].position.copy(shift(n, at));
-    const w = 1 - clamp(at / .12); M.part.wires.visible = w > 0; M.wires.forEach(m => { m.opacity = w; });   // drawings of parts leave the wiring out
-    const s = spots(at); renderer.render(scene, cam); onAnchors(s);
-  };
-  const size = () => {
-    const a = cv.clientWidth, b = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!a || !b || (a === W && b === H && d === pr)) return;
-    W = a; H = b; if (d !== pr) renderer.setPixelRatio(pr = d); renderer.setSize(W, H, false); plan(); paint();
-  };
-  new ResizeObserver(size).observe(cv); size();
-  const api = {
-    get parts() { return Object.keys(M.labels).map(n => n === 'motor1' ? 'motors' : n); },
-    model(name) { if (!SETS[name] || M === get(name)) return; M = get(name); if (W) { plan(); paint(); } },
-    // t: how far apart. a: how far the visitor has turned it, in radians
-    set(t, a = spin) { t = clamp(+t || 0); if (still) t = Math.round(t); if (t !== at || a !== spin) { at = t; spin = a; paint(); } },
-    frame(f) { if (['l', 't', 'r', 'b'].every(k => f[k] === free[k])) return; free = { ...f }; if (W) { plan(); paint(); } },   // px on each side to keep clear of the model
-    anchors: t => view ? spots(t) : null,
-    show(s) { if (s !== shown) { shown = s; paint(); } }, still(s) { still = s; if (s) api.set(at); }
-  };
-  return api;
 };

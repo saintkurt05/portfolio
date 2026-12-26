@@ -1,4 +1,4 @@
-/* Packet Mode: the twelve-stop network in packet.js. Colors and type come from :root in index.html */
+/* Packet Mode: the eleven-stop network in packet.js. Colors and type come from :root in index.html */
 .packet-on{overflow:hidden}
 .pk{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#050505;color:#d4d4d8;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#27272a #050505}
 .pk::backdrop{background:#050505}
@@ -15,7 +15,7 @@
 .pk-bar{gap:10px}.pk-wait{margin:0 10px 0 auto;color:var(--mute)}.pk-bar .btn{white-space:nowrap}.pk-step{width:46px;padding:0}.pk-step:disabled{opacity:.35;pointer-events:none}
 .pk kbd{padding:1px 7px;border:1px solid var(--line);color:var(--mute);font-size:11px}
 .pk-rail{position:fixed;z-index:3;right:max(14px,calc(var(--pad) - 12px));top:calc(50% + 36px);transform:translateY(-50%);display:grid;justify-items:end}
-.pk-rail a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:44px;min-height:min(34px,(100dvh - 104px)/12);color:var(--mute);transition:color .2s}
+.pk-rail a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:44px;min-height:min(34px,(100dvh - 104px)/11);color:var(--mute);transition:color .2s}
 .pk-rail b{display:flex;align-items:center;gap:9px;font-weight:400}
 .pk-rail b::after{content:"";width:9px;height:9px;border:1px solid #71717a;border-radius:50%;background:#050505;transition:all .2s}
 .pk-rail span{position:absolute;right:calc(100% + 6px);padding:5px 9px;border:1px solid var(--line);background:rgb(5 5 5/.86);color:#fff;opacity:0;visibility:hidden;transition:opacity .2s;white-space:nowrap}
@@ -50,8 +50,6 @@
 .pk-demo-body{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#27272a #070707}
 .pk-demo-body>section{border:0}.pk-demo :is(.pk-way,.lede){display:none}
 .pk-demo-body>.pro{padding-top:28px;padding-bottom:28px}
-.js .pk-demo #inside#inside:not(.no3d),.js .pk-demo #inside#inside:not(.no3d) .in-stage{position:relative;height:100%;min-height:0}
-.pk-demo #inside .move-only,.pk-demo .in-bar{display:none}.pk-demo #inside:not(.no3d) .calm-only{display:inline}
 @media(max-width:820px){.pk-demo{width:100%;height:100dvh;border:0}.pk-demo kbd{display:none}}
 
 /* timeline: phones, less motion, or no 3D */

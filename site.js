@@ -49,11 +49,9 @@ const resting = () => document.hidden || document.documentElement.matches('.pack
   play.addEventListener('click', early, true);
   if ('IntersectionObserver' in window) { const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); get().catch(() => {}); } }, {rootMargin:'900px 0px'}); near.observe($('balatro')); } else get().catch(() => {});
 }
-window.load3d = load3d;   // motion.js uses the same file for the exploded views
 const box3d = $('lab');
 // popups.js picks a demo by name when an address such as #planner is opened
 window.labPick = name => document.querySelector(`[data-model=${{robot:'robot', chair:'seatrack', planner:'quakescape', molecule:'quercetin', shallot:'shallot'}[name]}]`)?.click();
-document.querySelectorAll('[data-in]').forEach(a => a.addEventListener('click', () => { const b = document.querySelector(`[data-in-model=${a.dataset.in}]`); if (b.getAttribute('aria-pressed') === 'false') b.click(); }));
 {
   const box = box3d, cv = $('lab-cv'), msg = $('lab-msg'); let lab = null, near = false, card = false, sit = false, model = 'seatrack', part = '';
   const LABEL = {seatrack:'3D model of the SEATRACK chair', quercetin:'3D model of the quercetin molecule', shallot:'3D model of a shallot cut open, showing its skin, flesh, roots and shoots', quakescape:'3D model of a sample school floor with ten rooms, two exits and the safest route marked. The controls beside it do the same things.'};

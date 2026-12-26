@@ -242,32 +242,17 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
 @media(max-width:820px){.hero{--n:110px}}
 @media(max-width:559px){.intro{display:flex;flex-direction:column;align-items:flex-start}.intro .acts{order:1;width:100%}.intro .cred{order:2;margin-top:16px}.intro .bio{order:3}.hero{grid-template-rows:minmax(268px,1fr) auto auto}.intro .acts{margin-top:14px}.intro .acts .cta{flex:1 1 0;justify-content:center;padding:0 8px;white-space:nowrap}}
 
-/* what's inside: the exploded views. The stage itself is in motion.css */
-#inside{border-bottom:1px solid var(--line)}
-.js #inside:not(.no3d) .in-stage.in-stage{background:radial-gradient(60% 60% at 58% 48%,#10275c,#0a1226 55%,#070707 100%)}
-.in-copy{top:calc(72px + clamp(36px,3.6vw,60px));width:34%}
-.in-copy p{max-width:38ch;margin-top:14px}
-.in-pick{margin-top:20px}
-.in-foot{bottom:32px}.in-foot .btn[aria-label]{width:46px;padding:0}
-.in-stage .in-note{padding:0 var(--pad);font-size:14px}
-.js #inside:not(.no3d) .in-note{position:absolute;z-index:2;right:0;bottom:44px;text-align:right}
-.in-flat{padding:0 var(--pad)}.in-flat img{width:100%;max-width:900px;margin:20px 0}
-html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
-@media(max-width:1240px){
-  .in-foot{bottom:calc(46px + env(safe-area-inset-bottom))}.js #inside:not(.no3d) .in-note{left:0;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));font-size:13px;text-align:left}
-}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .cta.alt{border:1px solid var(--blue);background:rgb(11 31 77/.82)}.cta.alt:hover{background:var(--royal)}
 .cta .i{width:17px;height:17px;margin-left:12px}
 .work article{--spot-out:9px}
 @media(max-width:820px){
-  .in-copy{top:126px;width:100%}.in-copy h2{font-size:38px}.in-copy p{max-width:44ch;margin-top:8px;font-size:15px;line-height:1.45}.in-pick{margin-top:12px}
 }
-@media(max-width:360px){.work .line{grid-template-columns:84px minmax(0,1fr);gap:0 12px}.line .cap{gap:0 10px}.line .cap>b{font-size:27px}.line .cap h3{font-size:16px}.nav nav{padding:0 14px}.nav nav a{font-size:10.5px}.cta2{gap:14px}.cta2 a{gap:8px}.in-copy p{display:none}.in-foot{gap:8px}.in-foot .btn{padding:0 11px;font-size:14px}}
+@media(max-width:360px){.work .line{grid-template-columns:84px minmax(0,1fr);gap:0 12px}.line .cap{gap:0 10px}.line .cap>b{font-size:27px}.line .cap h3{font-size:16px}.nav nav{padding:0 14px}.nav nav a{font-size:10.5px}.cta2{gap:14px}.cta2 a{gap:8px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,::before,::after{animation:none!important;transition:none!important}
-  .move-only,.tally .move-only{display:none}.calm-only{display:inline}
+  .move-only,.tally .move-only{display:none}
 }
 </style>
 <link rel="stylesheet" href="widgets.css">
@@ -330,10 +315,10 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 <section class="pro" id="work" aria-labelledby="h-work">
   <div class="top r"><h2 id="h-work">Selected projects</h2><i></i><a class="t m pk-way" href="#packet/hop-2">Packet Mode<span class="sr">: selected projects</span></a><a class="t m" href="#security">Cybersecurity so far <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div>
   <div class="work">
-    <article class="lead r" data-spot><div data-tilt class="pic"><img src="img/salttech.webp" alt="3D model of the SaltTech robot" loading="lazy"></div><div class="cap"><b>01</b><div><h3><a class="cover" href="#salttech">SaltTech</a></h3><p class="m">Salt-harvesting robot</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Main Proponent. I led the concept and research, wrote the Arduino code and built the robot.</strong> It recovered 80.58% of the salt on average over five trials. 3rd place, Robotics team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#salttech">Details<span class="sr">: salttech</span></a><a href="#inside" data-in="salttech">Inside<span class="sr"> SaltTech</span></a><a href="#robot">Drive the robot <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="lead r" data-spot><div data-tilt class="pic"><img src="img/salttech.webp" alt="3D model of the SaltTech robot" loading="lazy"></div><div class="cap"><b>01</b><div><h3><a class="cover" href="#salttech">SaltTech</a></h3><p class="m">Salt-harvesting robot</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Main Proponent. I led the concept and research, wrote the Arduino code and built the robot.</strong> It recovered 80.58% of the salt on average over five trials. 3rd place, Robotics team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#salttech">Details<span class="sr">: salttech</span></a><a href="#robot">Drive the robot <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
     <article class="duo r" data-spot><div data-tilt class="pic"><img src="img/albularyo.webp" alt="3D Kapre with a lit cigar holding a terminal that reports an SSH brute-force attack from one address" loading="lazy"></div><div class="cap"><b>02</b><div><h3><a class="cover" href="#albularyo">Albularyo</a></h3><p class="m">SSH log analyzer</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>My idea and requirements, with code written by Claude.</strong> A C tool that finds password-guessing attacks in a login log and names them after a creature from Philippine folklore.</p><div class="cta2 m"><a href="#albularyo">Details<span class="sr">: Albularyo</span></a><a href="https://saintkurt05.github.io/Albularyo/" target="_blank" rel="noopener">Try the viewer<span class="sr"> (opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
     <article class="duo r" data-spot><div data-tilt class="pic"><img src="img/phishing.webp" alt="3D envelope caught on a fishing hook, with a letter inside marked high risk, 100 out of 100" loading="lazy"></div><div class="cap"><b>03</b><div><h3><a class="cover" href="#phishing-checker">Phishing Email Checker</a></h3><p class="m">Email security tool</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>My idea and requirements, with code written by Claude.</strong> A Python tool that checks a saved email for signs of a scam and explains each one in plain words.</p><div class="cta2 m"><a href="#phishing-checker">Details<span class="sr">: Phishing Email Checker</span></a><a href="https://check-before-you-click.streamlit.app" target="_blank" rel="noopener">Try the checker<span class="sr"> (opens in a new tab)</span><svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
-    <article class="line r" data-spot><div data-tilt class="pic"><img src="img/seatrack.webp" alt="3D model of the SEATRACK chair with a card reader" loading="lazy"></div><div class="cap"><b>04</b><div><h3><a class="cover" href="#seatrack">SEATRACK</a></h3><p class="m">Attendance system</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Project leader and main idea, code by Sean Michael S. Caguiwa.</strong> Seat sensors and RFID recorded 98.33% of expected entries correctly. Best Capstone Project, Grade 12 STEM.</p><div class="cta2 m"><a href="#seatrack">Details<span class="sr">: seatrack</span></a><a href="#inside" data-in="seatrack">Inside<span class="sr"> SEATRACK</span></a><a href="#chair">Try the chair <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <article class="line r" data-spot><div data-tilt class="pic"><img src="img/seatrack.webp" alt="3D model of the SEATRACK chair with a card reader" loading="lazy"></div><div class="cap"><b>04</b><div><h3><a class="cover" href="#seatrack">SEATRACK</a></h3><p class="m">Attendance system</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Project leader and main idea, code by Sean Michael S. Caguiwa.</strong> Seat sensors and RFID recorded 98.33% of expected entries correctly. Best Capstone Project, Grade 12 STEM.</p><div class="cta2 m"><a href="#seatrack">Details<span class="sr">: seatrack</span></a><a href="#chair">Try the chair <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
     <article class="line r" data-spot><div data-tilt class="pic"><img src="img/quercetin.webp" alt="3D model of the quercetin molecule" loading="lazy"></div><div class="cap"><b>05</b><div><h3><a class="cover" href="#quercetin">Shallot quercetin study</a></h3><p class="m">Life science research</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-lead, team of five.</strong> Computer modeling and lab tests for lupus research. Early findings, not a treatment. 1st place, Life Science team category, DSTF Cavite Province.</p><div class="cta2 m"><a href="#quercetin">Details<span class="sr">: quercetin</span></a><a href="#molecule">Turn the molecule <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
     <article class="line r" data-spot><div data-tilt class="pic"><img src="img/quakescape.webp" alt="3D school floor with an evacuation route" loading="lazy"></div><div class="cap"><b>06</b><div><h3><a class="cover" href="#quakescape">QuakEscape</a></h3><p class="m">Evacuation planner</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>Co-led with Sean Michael S. Caguiwa, the lead programmer, with AI help.</strong> Routes weigh smoke and crowding, not only distance. The 3D demo uses a made-up floor.</p><div class="cta2 m"><a href="#quakescape">Details<span class="sr">: quakescape</span></a><a href="#planner">Try the planner <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
     <article class="line r" data-spot><div data-tilt class="pic"><img src="img/balatro.webp" alt="Balatro Assist title screen: a block-letter logo, five playing cards and a menu on a red and blue swirl" loading="lazy"></div><div class="cap"><b>07</b><div><h3><a class="cover" href="#balatro-assist">Balatro Assist</a></h3><p class="m">Playable C program</p></div><svg class="i" aria-hidden="true"><use href="#go"/></svg></div><p class="say"><strong>My C coursework, enhanced after grading with AI help.</strong> A poker-hand scorer that runs in your browser.</p><div class="cta2 m"><a href="#balatro-assist">Details<span class="sr">: Balatro Assist</span></a><a href="#balatro">Play it <svg class="i" aria-hidden="true"><use href="#go"/></svg></a></div></article>
@@ -375,27 +360,8 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
   </div>
 </section>
 
-<section id="inside" aria-labelledby="h-inside">
-  <div class="in-stage">
-    <canvas id="in-cv" tabindex="0" role="img" aria-label="Illustrative 3D model of the SaltTech robot"></canvas>
-    <svg id="in-lines" aria-hidden="true"></svg>
-    <div class="in-copy"><h2 id="h-inside">What’s inside</h2><p><span class="move-only">Scroll to take the project apart, or use the buttons.</span><span class="calm-only">Use the button to take it apart or put it together.</span> Pick a model to look at.</p>
-      <div class="in-pick" role="group" aria-label="Model"><button class="sm" type="button" data-in-model="salttech" aria-pressed="true">SaltTech</button><button class="sm" type="button" data-in-model="seatrack" aria-pressed="false">SEATRACK</button></div></div>
-    <div class="in-labels" data-for="salttech">
-      <span data-part="cover">Cover</span><span data-part="shield">L293D motor shield</span><span data-part="uno">Arduino UNO</span><span data-part="bt">Bluetooth HC-05</span><span data-part="motors">DC motors</span><span data-part="base">Wooden base</span><span data-part="wedge">Carbon fiber wedge</span><span data-part="brush">Spiral brush</span>
-    </div>
-    <div class="in-labels" data-for="seatrack" hidden>
-      <span data-part="card">RFID card</span><span data-part="reader">RFID reader</span><span data-part="seat">Seat</span><span data-part="fsr">FSR sensor</span><span data-part="chair">Chair</span>
-    </div>
-    <div class="in-foot"><button class="btn pri" id="in-toggle" type="button">Take it apart</button><button class="btn" type="button" data-in-turn="-1" aria-label="Rotate left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.500 8.500 0 1 1-.5 5M4 4v5h5"/></svg></button><button class="btn" type="button" data-in-turn="1" aria-label="Rotate right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8.500 8.500 0 1 0 .5 5M20 4v5h-5"/></svg></button><button class="btn" type="button" id="in-reset">Reset</button><div class="in-bar" aria-hidden="true"><i></i></div></div>
-    <p class="in-note">Illustrative 3D model, not an exact CAD drawing.</p>
-    <p class="sr" id="in-say" role="status"></p>
-    <p class="in-flat"><img src="img/salttech.webp" width="1280" height="771" alt="The SaltTech robot with its cover open" loading="lazy"></p>
-  </div>
-</section>
-
 <section class="pro" id="try" aria-labelledby="h-try">
-  <div class="top r"><h2 id="h-try">Try the demos</h2><i></i><a class="t m pk-way" href="#packet/hop-5">Packet Mode<span class="sr">: 3D demos</span></a><button class="sm m" type="button" id="sound-btn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.500 6a8 8 0 0 1 0 12"/></svg><span>Sound off</span></button></div>
+  <div class="top r"><h2 id="h-try">Try the demos</h2><i></i><a class="t m pk-way" href="#packet/hop-4">Packet Mode<span class="sr">: 3D demos</span></a><button class="sm m" type="button" id="sound-btn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.500 6a8 8 0 0 1 0 12"/></svg><span>Sound off</span></button></div>
   <p class="lede r">Five small 3D demos of my projects and research. Pick one, press the buttons, and drag to turn it.</p>
   <article class="lab m-chair" id="lab" aria-label="3D demos">
     <div class="lab-pick" role="group" aria-label="Choose a demo"><button type="button" data-model="seatrack" aria-pressed="true"><b aria-hidden="true">01</b>SEATRACK chair</button><button type="button" data-model="robot" aria-pressed="false"><b aria-hidden="true">02</b>SaltTech robot</button><button type="button" data-model="quakescape" aria-pressed="false"><b aria-hidden="true">03</b>QuakEscape planner</button><button type="button" data-model="quercetin" aria-pressed="false"><b aria-hidden="true">04</b>Quercetin molecule</button><button type="button" data-model="shallot" aria-pressed="false"><b aria-hidden="true">05</b>Shallot game</button></div>
@@ -473,7 +439,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 </section>
 
 <section class="pro play" id="balatro" aria-labelledby="h-bal">
-  <div class="top r"><h2 id="h-bal">Balatro Assist</h2><i></i><a class="t m pk-way" href="#packet/hop-7">Packet Mode<span class="sr">: Balatro Assist</span></a><span class="m b">C, playable</span></div>
+  <div class="top r"><h2 id="h-bal">Balatro Assist</h2><i></i><a class="t m pk-way" href="#packet/hop-6">Packet Mode<span class="sr">: Balatro Assist</span></a><span class="m b">C, playable</span></div>
   <div class="play-head r"><p>A poker-hand scorer inspired by the game Balatro. This is the real C program, compiled to WebAssembly and running in a terminal on this page.</p><button class="btn pri" type="button" id="tw-play">Play Balatro Assist</button></div>
   <div class="tw" id="tw">
           <div class="tw-bar"><span class="tw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="tw-title">~/balatro</span>
@@ -495,7 +461,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 </section>
 
 <section class="pro" id="playground" aria-labelledby="h-pg">
-  <div class="top r"><h2 id="h-pg">Try two security basics</h2><i></i><a class="t m pk-way" href="#packet/hop-6">Packet Mode<span class="sr">: encrypted tunnel</span></a></div>
+  <div class="top r"><h2 id="h-pg">Try two security basics</h2><i></i><a class="t m pk-way" href="#packet/hop-5">Packet Mode<span class="sr">: encrypted tunnel</span></a></div>
   <p class="lede r">Small demos of ideas I’m learning about. They run entirely in your browser, and nothing you type leaves this page.</p>
   <div class="tools2">
     <div class="tool" data-spot><h3>Password strength</h3><p>Estimates entropy, the statistics behind how hard a password is to guess, and how long a brute-force attack might take.</p>
@@ -526,7 +492,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
 
 <div id="about">
 <section class="pro" aria-labelledby="h-about">
-  <div class="top r"><h2 id="h-about">About me</h2><i></i><a class="t m pk-way" href="#packet/hop-8">Packet Mode<span class="sr">: about me</span></a></div>
+  <div class="top r"><h2 id="h-about">About me</h2><i></i><a class="t m pk-way" href="#packet/hop-7">Packet Mode<span class="sr">: about me</span></a></div>
   <div class="story">
     <blockquote class="r">Rejection is redirection.</blockquote>
     <div class="r">
@@ -595,7 +561,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
     <p class="lead">I’m looking for an entry-level internship, on-site or remote.</p>
     <div class="contact-actions">
       <a class="go m" data-magnet href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#go"/></svg></span>Send me an email</a>
-      <a class="m pk-pill" href="#packet/hop-12"><svg class="i" aria-hidden="true"><use href="#net"/></svg>See this in Packet Mode<span class="sr">: contact</span></a>
+      <a class="m pk-pill" href="#packet/hop-11"><svg class="i" aria-hidden="true"><use href="#net"/></svg>See this in Packet Mode<span class="sr">: contact</span></a>
     </div></div>
   <ul class="ways r">
     <li><a data-magnet=".ring" href="mailto:kurtenca05@gmail.com"><span class="ring"><svg class="i" aria-hidden="true"><use href="#mail"/></svg></span>kurtenca05@gmail.com</a></li>
@@ -620,7 +586,7 @@ html:not(.js) .in-copy p,#inside.no3d .in-copy p,.calm-only{display:none}
   if (!('IntersectionObserver' in window)) return;
   // mark the section being read in the menu
   const links = [...document.querySelectorAll('.nav nav a')];
-  const spy = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) links.forEach(a => a.hash === '#' + (['inside', 'balatro', 'playground', 'security'].includes(e.target.id) ? 'try' : e.target.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin:'-45% 0px -50% 0px'});
+  const spy = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) links.forEach(a => a.hash === '#' + (['balatro', 'playground', 'security'].includes(e.target.id) ? 'try' : e.target.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('main>section,#about').forEach(s => spy.observe(s));
 })();
 </script>

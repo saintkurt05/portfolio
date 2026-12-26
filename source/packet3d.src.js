@@ -1,4 +1,4 @@
-// Packet Mode: the 3D network of twelve hops. Built into packet3d.js, which loads only when a visitor opens Packet Mode.
+// Packet Mode: the 3D network of eleven hops. Built into packet3d.js, which loads only when a visitor opens Packet Mode.
 // The words, buttons and addresses are in packet.js; this file only draws.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -7,9 +7,9 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { V, mat, mesh, box, robot } from './salt-robot.src.js';
 
-const TOTAL = 12, LAST = TOTAL - 1, LONG = LAST / 4, HOPS = Array.from({ length: TOTAL }, (_, i) => V(Math.sin(i * 1.9) * 8, Math.cos(i * 1.3) * 1.8, i * -26));
+const TOTAL = 11, LAST = TOTAL - 1, LONG = LAST / 4, HOPS = Array.from({ length: TOTAL }, (_, i) => V(Math.sin(i * 1.9) * 8, Math.cos(i * 1.3) * 1.8, i * -26));
 // where the packet waits at each hop
-const STOP = [V(0, 0, 0), V(0, 0, .6), V(-1.7, 1.5, .8), V(0, 1.9, .4), V(.4, 1.6, 0), V(0, 0, 0), V(-2.1, .1, 1.5), V(1.5, 1.2, .4), V(1.6, 1.6, 0), V(0, 0, 0), V(0, .1, 0), V(0, 0, 2.1)];
+const STOP = [V(0, 0, 0), V(0, 0, .6), V(-1.7, 1.5, .8), V(.4, 1.6, 0), V(0, 0, 0), V(-2.1, .1, 1.5), V(1.5, 1.2, .4), V(1.6, 1.6, 0), V(0, 0, 0), V(0, .1, 0), V(0, 0, 2.1)];
 const tau = Math.PI * 2, clamp = THREE.MathUtils.clamp, glow = (color, o = {}) => new THREE.MeshBasicMaterial({ color, ...o });
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, spread = n => (rnd() - .5) * n;   // the same network every time
 
@@ -68,11 +68,6 @@ const papers = () => {
   });
   g.rotation.y = -.25; return { g, tick: (t, n) => sheets.forEach((m, i) => { const a = i - 2; m.position.set(a * .62 * n, -Math.abs(a) * .16 + Math.sin(t * .8 + i) * .06, -a * .34); m.rotation.set(0, .1, -a * .13 * n); }) };
 };
-const apart = () => {
-  const g = new THREE.Group(), r = robot(), to = { cover: [0, 1.15, 0], shield: [0, .78, 0], uno: [0, .5, 0], bt: [0, .62, .34], wires: [0, .3, 0], brush: [.55, 0, 0], wedge: [.26, 0, 0], motor0: [0, -.32, 0], motor1: [0, -.32, 0], wheel0: [0, 0, -.42], wheel1: [0, 0, .42] }; r.part.extra.visible = false;
-  const turn = new THREE.Group(); turn.add(r.bot); turn.scale.setScalar(1.7); turn.position.y = -.9; g.add(turn); const ring = new THREE.Mesh(new THREE.TorusGeometry(2.3, .016, 8, 120), glow('#3b82f6')); ring.rotation.x = Math.PI / 2; ring.position.y = -1.3; g.add(ring); g.rotation.x = .2;
-  return { g, tick: (t, n) => { const k = n * (.85 + Math.sin(t * .7) * .15); for (const [name, v] of Object.entries(to)) r.part[name]?.position.set(v[0] * k, v[1] * k, v[2] * k); turn.rotation.y = .7 + Math.sin(t * .3) * .5; } };
-};
 // "Rejection is redirection": a path that keeps bouncing off walls and still gets there
 const redirect = () => {
   const g = new THREE.Group(), pts = [[-2.1, -1.5], [.95, -.95], [-.95, -.05], [.95, .75], [-.2, 1.25], [1.6, 1.75]].map(p => V(p[0], p[1], 0)), wall = mat('#122044', { roughness: .4, metalness: .3 }), edge = new THREE.LineBasicMaterial({ color: '#3b82f6' });
@@ -115,7 +110,7 @@ window.KurtPacket = function (host, { onLost = () => {} } = {}) {
   const dust = many(new THREE.IcosahedronGeometry(.022, 0), glow('#64748b'), 1700); for (let i = 0; i < 1700; i++) { o.position.copy(route.getPoint(rnd())).add(V(spread(30), spread(18), spread(12))); o.scale.setScalar(.5 + rnd() * 1.5); o.updateMatrix(); dust.setMatrixAt(i, o.matrix); }
   const PULSES = 260, pulses = many(new THREE.SphereGeometry(.05, 8, 6), glow('#93c5fd'), PULSES), way = Array.from({ length: PULSES }, (_, i) => ({ twig: i % 3 ? twigs[i % twigs.length] : null, at: rnd(), v: i % 3 ? .12 + rnd() * .2 : (.008 + rnd() * .012) / LONG }));
   const packet = new THREE.Group(), heart = new THREE.Mesh(new THREE.OctahedronGeometry(.17), glow('#dbeafe')), shell = new THREE.Mesh(new THREE.IcosahedronGeometry(.3, 0), glow('#3b82f6', { wireframe: true })); packet.add(heart, shell); scene.add(packet); const TAIL = 26, tail = many(new THREE.SphereGeometry(.07, 8, 6), glow('#3b82f6'), TAIL);
-  const hops = [handshake(), projects(), papers(), apart(), device(), tunnel(), rack(), redirect(), steps(), orbits(), crown(), server()]; hops.forEach((h, i) => { h.g.position.copy(HOPS[i]); scene.add(h.g); });
+  const hops = [handshake(), projects(), papers(), device(), tunnel(), rack(), redirect(), steps(), orbits(), crown(), server()]; hops.forEach((h, i) => { h.g.position.copy(HOPS[i]); scene.add(h.g); });
 
   const composer = new EffectComposer(renderer), bloom = new UnrealBloomPass(new THREE.Vector2(2, 2), .55, .45, .34); composer.addPass(new RenderPass(scene, cam)); composer.addPass(bloom); composer.addPass(new OutputPass());
   let want = 0, now = 0, speed = 0, on = false, raf = 0, last = 0, time = 0, mx = 0, my = 0, px = 0, py = 0, full = Math.min(devicePixelRatio || 1, 1.5), ratio = full, level = 0, seen = 0, sum = 0, before = 0;
